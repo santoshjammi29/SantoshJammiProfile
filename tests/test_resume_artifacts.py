@@ -48,12 +48,17 @@ class ResumeArtifacts(unittest.TestCase):
                 expected = compact(text.read_text())
                 directory = text.parent
                 pdf = PdfReader(directory / "resume.pdf")
-                self.assertEqual(len(pdf.pages), 2 if directory.name == "general" else 1)
+                self.assertEqual(len(pdf.pages), 2)
+                entry = json.loads((directory / "resume.json").read_text())
+                self.assertEqual(pdf.pages[1].extract_text().splitlines()[0], entry["pageBreakBefore"])
+                self.assertGreater(len(pdf.pages[1].extract_text().split()), 200)
                 self.assertTrue(all(page.extract_text().strip() for page in pdf.pages))
                 pdf_text = compact(" ".join(re.sub(r"^-[ \t]*", "", page.extract_text(), flags=re.M)
                                             for page in pdf.pages))
                 docx = Document(directory / "resume.docx")
-                expected_links = json.loads((directory / "resume.json").read_text())["links"]
+                expected_links = entry["links"]
+                page_breaks = [paragraph.text for paragraph in docx.paragraphs if paragraph.paragraph_format.page_break_before]
+                self.assertEqual(page_breaks, [entry["pageBreakBefore"]])
                 docx_links = [link.url for paragraph in docx.paragraphs for link in paragraph.hyperlinks]
                 self.assertEqual(docx_links, expected_links)
                 pdf_links = [annotation.get_object()["/A"]["/URI"] for page in pdf.pages

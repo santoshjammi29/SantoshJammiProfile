@@ -65,6 +65,10 @@ export function validateContent(data) {
   for (const id of ['general', ...roleOrder]) {
     if (!resume.variants[id]) throw new Error(`Missing résumé data for ${id}`);
     requireRefs(resume.variants[id].priorities, highlights, `${id} résumé priorities`);
+    requireRefs(resume.variants[id].projects, projects, id + ' résumé projects', (project) => (
+      project.public && ['implemented', 'research'].includes(project.evidence)
+      && (id === 'general' || project.roles.includes(id))
+    ));
   }
   index(history.education, 'education');
   index(history.achievements, 'achievements');

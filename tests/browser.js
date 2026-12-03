@@ -148,6 +148,12 @@ try {
     await resume.waitForLoadState();
     assert.equal(resume.url(), new URL(href, page.url()).href);
     assert.ok(await resume.getByRole('heading', { name: 'Professional experience' }).isVisible());
+    assert.ok(await resume.getByRole('heading', { name: 'Engineering focus' }).isVisible());
+    await accessibility(resume, 'Résumé ' + href);
+    if (screenshots) {
+      const id = new URL(resume.url()).pathname.split('/').filter(Boolean).at(-1);
+      await resume.screenshot({ path: join(screenshots, 'resume-' + id + '.png'), fullPage: true });
+    }
     await resume.close();
   }
   await navigate(page, 'roles/ai-data-engineer/');
@@ -164,7 +170,7 @@ try {
   const pdf = await page.request.get(root + 'resume/ai-data-engineer/resume.pdf');
   assert.equal(pdf.headers()['content-type'], 'application/pdf');
   assert.doesNotMatch(pdf.headers()['content-disposition'] ?? '', /attachment/i);
-  assert.equal(await page.getByRole('link', { name: 'Download DOCX' }).getAttribute('download'), '');
+  assert.equal(await page.getByRole('link', { name: 'Download DOCX' }).getAttribute('download'), 'Santosh-Jammi-ai-data-engineer.docx');
   assert.match((await page.request.get(root + 'resume/ai-data-engineer/resume.docx')).headers()['content-type'], /wordprocessingml/);
   assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.md')).text(), /^# Santosh Jammi/);
   assert.equal((await (await page.request.get(root + 'resume/ai-data-engineer/resume.json')).json()).id, 'ai-data-engineer');
@@ -173,7 +179,7 @@ try {
   assert.equal(await page.locator('.site-header').isVisible(), false);
   assert.equal(await page.locator('.resume-tools').isVisible(), false);
   assert.equal(await page.locator('.resume-sheet').isVisible(), true);
-  if (screenshots) await page.pdf({ path: join(screenshots, 'html-print.pdf') });
+  if (screenshots) await page.pdf({ path: join(screenshots, 'html-print.pdf'), preferCSSPageSize: true });
   await page.emulateMedia({ media: 'screen' });
 
   await navigate(page, 'match/?role=ai-data-engineer');
@@ -221,6 +227,15 @@ try {
   await mobile.setViewportSize({ width: 320, height: 700 });
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
+  await mobile.setViewportSize({ width: 390, height: 844 });
+  await navigate(mobile, 'resume/ai-data-engineer/');
+  assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await accessibility(mobile, 'Résumé mobile');
+  if (screenshots) await mobile.screenshot({ path: join(screenshots, 'resume-mobile.png'), fullPage: true });
+  await mobile.setViewportSize({ width: 320, height: 700 });
+  await navigate(mobile, 'resume/');
+  assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
   const fallback = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   await navigate(fallback, 'match/');
   assert.equal(await fallback.locator('textarea').isDisabled(), true);
@@ -244,7 +259,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Lab reflows at ' + width);
   }
   assert.deepEqual(errors, []);
-  console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 18 axe checks.');
+  console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 28 axe checks.');
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.close(resolve));

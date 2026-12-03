@@ -17,10 +17,15 @@ test('each role has its own public route, evidence matrix, and résumé', () => 
   assert.equal(resumeVariants(data).length, 9);
   const variants = resumeVariants(data);
   assert.equal(new Set(variants.map(({ summary }) => summary)).size, 9);
-  const highlights = (variant) => variant.sections.find(([name]) => name.startsWith('Selected work at'))[1];
+  const highlights = (variant) => variant.sections.filter(([name]) => name.startsWith('Selected work at') || name === 'Additional professional work')
+    .flatMap(([, values]) => values);
   for (const variant of variants) {
     const expected = content.resume.variants[variant.id].priorities.map((id) => content.resume.highlights[id]);
     assert.deepEqual(highlights(variant), expected);
+    assert.equal(variant.positioning, content.resume.variants[variant.id].positioning);
+    assert.deepEqual(variant.sections.find(([name]) => name === 'Engineering focus')[1], content.resume.variants[variant.id].scope);
+    const examples = variant.sections.find(([name]) => name === 'Selected personal engineering projects')[1];
+    assert.ok(examples.length >= 2 && examples.every((value) => /(?:Tested local implementation|Reference design)\./.test(value)));
   }
 });
 
@@ -37,6 +42,7 @@ test('rejects schema failures, invalid references, and unsafe canonical URLs', (
     (copy) => { copy.projects[0].source = 'missing.py'; },
     (copy) => { copy.resume.variants['ai-data-engineer'].priorities.push('unknown'); },
     (copy) => { copy.resume.certifications.push('unknown'); },
+    (copy) => { copy.resume.variants['ai-data-engineer'].projects[0] = 'lakehouse'; },
   ]) {
     const copy = structuredClone(content);
     invalid(copy);

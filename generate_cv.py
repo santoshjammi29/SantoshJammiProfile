@@ -19,10 +19,18 @@ from docx.shared import Inches, Pt, RGBColor
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import HRFlowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer
 
-INK = "#172033"
-ACCENT = "#383779"
+INK = "#17283D"
+MUTED = "#4A6074"
+RULE = "#D8E0E8"
+ACCENTS = {
+    "indigo": "#244C79",
+    "teal": "#096759",
+    "orange": "#874006",
+    "purple": "#65428E",
+    "blue": "#215C9B",
+}
 
 
 def sections(entry):
@@ -30,34 +38,60 @@ def sections(entry):
         yield title, values, bool(options and options[0])
 
 
+def lead_phrase(title, value):
+    styled = {"Core competencies", "Professional experience", "Engineering focus", "Selected personal engineering projects"}
+    first, separator, rest = value.partition(" — ")
+    return (first, separator + rest) if title in styled and separator else ("", value)
+
+
 def create_pdf(entry, path):
-    compact = entry["id"] != "general"
+    general = entry["id"] == "general"
+    accent = colors.HexColor(ACCENTS[entry["accent"]])
+    ink = colors.HexColor(INK)
+    muted = colors.HexColor(MUTED)
     styles = {
-        "Name": ParagraphStyle("Name", fontName="Helvetica-Bold", fontSize=22, leading=26, textColor=colors.HexColor(INK)),
-        "Subtitle": ParagraphStyle("Subtitle", fontSize=12, leading=15, textColor=colors.HexColor(ACCENT), spaceAfter=6),
-        "Heading": ParagraphStyle("Heading", fontName="Helvetica-Bold", fontSize=11, leading=15, spaceBefore=6 if compact else 11,
-                                  spaceAfter=3 if compact else 4, keepWithNext=True, textColor=colors.HexColor(INK)),
-        "Body": ParagraphStyle("Body", fontSize=10.5, leading=12.5 if compact else 14,
-                               spaceAfter=3 if compact else 5, textColor=colors.HexColor(INK)),
+        "Name": ParagraphStyle("Name", fontName="Helvetica-Bold", fontSize=29, leading=33, textColor=ink),
+        "Subtitle": ParagraphStyle("Subtitle", fontName="Helvetica-Bold", fontSize=14, leading=17, textColor=accent, spaceAfter=3),
+        "Positioning": ParagraphStyle("Positioning", fontSize=11, leading=14, textColor=muted, spaceAfter=8),
+        "Contact": ParagraphStyle("Contact", fontSize=9, leading=11, textColor=accent, spaceAfter=0),
+        "Heading": ParagraphStyle("Heading", fontName="Helvetica-Bold", fontSize=11.5 if general else 12, leading=15, spaceBefore=9 if general else 11,
+                                  spaceAfter=4, keepWithNext=True, textColor=accent),
+        "Body": ParagraphStyle("Body", fontSize=10.5 if general else 11, leading=13.1 if general else 14.4, spaceAfter=4, textColor=ink),
+        "Note": ParagraphStyle("Note", fontSize=9.5, leading=12, spaceAfter=3, textColor=muted),
     }
-    styles["Bullet"] = ParagraphStyle("Bullet", parent=styles["Body"], leftIndent=11, bulletIndent=0)
-    story = [Paragraph(escape(entry["name"]), styles["Name"]), Paragraph(escape(entry["headline"]), styles["Subtitle"])]
+    styles["Bullet"] = ParagraphStyle("Bullet", parent=styles["Body"], leftIndent=12, bulletIndent=1)
+    story = [
+        Paragraph(escape(entry["name"]), styles["Name"]),
+        Paragraph(escape(entry["headline"]), styles["Subtitle"]),
+        Paragraph(escape(entry["positioning"]), styles["Positioning"]),
+    ]
     for url in entry["links"]:
         clean = escape(url, {'"': '&quot;'})
-        story.append(Paragraph(f'<link href="{clean}">{clean}</link>', styles["Body"]))
-    story.append(Spacer(1, 4))
+        story.append(Paragraph(f'<link href="{clean}">{clean}</link>', styles["Contact"]))
+    story.extend([Spacer(1, 9), HRFlowable(width="100%", thickness=0.6, color=colors.HexColor(RULE))])
     for title, values, bullet in sections(entry):
+        if title == entry["pageBreakBefore"]:
+            story.append(PageBreak())
         story.append(Paragraph(escape(title), styles["Heading"]))
+        style = styles["Note" if title == "Source note" else "Bullet" if bullet else "Body"]
         for value in values:
-            paragraph = Paragraph(escape(value), styles["Bullet" if bullet else "Body"],
-                                  bulletText="-" if bullet else None)
+            lead, rest = lead_phrase(title, value)
+            text = (f"<b>{escape(lead)}</b>" if lead else "") + escape(rest)
+            paragraph = Paragraph(text, style, bulletText="-" if bullet else None)
             story.append(KeepTogether([paragraph]) if bullet else paragraph)
     document = SimpleDocTemplate(str(path), pagesize=A4, title=f'{entry["name"]} - {entry["headline"]}',
-                                 author=entry["name"], leftMargin=46 if compact else 54, rightMargin=46 if compact else 54,
-                                 topMargin=40 if compact else 50, bottomMargin=40 if compact else 50,
-                                 invariant=1)
-    document.build(story)
+                                 author=entry["name"], leftMargin=47, rightMargin=47,
+                                 topMargin=43, bottomMargin=40, invariant=1)
 
+    def frame(canvas, doc):
+        canvas.saveState()
+        canvas.setFillColor(accent)
+        canvas.rect(doc.leftMargin, A4[1] - 34, 46, 3, stroke=0, fill=1)
+        canvas.setStrokeColor(colors.HexColor(RULE))
+        canvas.line(doc.leftMargin, 29, A4[0] - doc.rightMargin, 29)
+        canvas.restoreState()
+
+    document.build(story, onFirstPage=frame, onLaterPages=frame)
 
 def add_docx_link(paragraph, url):
     relationship = paragraph.part.relate_to(url, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
@@ -70,7 +104,8 @@ def add_docx_link(paragraph, url):
 
 
 def create_docx(entry, path):
-    compact = entry["id"] != "general"
+    body_size = 10.5 if entry["id"] == "general" else 11
+    accent = ACCENTS[entry["accent"]]
     doc = Document()
     doc.core_properties.author = entry["name"]
     doc.core_properties.last_modified_by = entry["name"]
@@ -78,27 +113,53 @@ def create_docx(entry, path):
     page = doc.sections[0]
     page.page_width = Inches(8.27)
     page.page_height = Inches(11.69)
-    page.left_margin = page.right_margin = Inches(0.64 if compact else 0.75)
-    page.top_margin = page.bottom_margin = Inches(0.56 if compact else 0.7)
-    for name, size, color in (("Normal", 11, INK), ("List Bullet", 11, INK), ("Title", 22, INK),
-                              ("Subtitle", 12, ACCENT), ("Heading 1", 12, INK)):
-        style = doc.styles[name]
+    page.left_margin = page.right_margin = Inches(0.65)
+    page.top_margin = Inches(0.6)
+    page.bottom_margin = Inches(0.54)
+    styles = doc.styles
+    for name in ("Positioning", "Contact Line", "Source Note"):
+        styles.add_style(name, styles["Normal"].type).base_style = styles["Normal"]
+    for name, size, color in (("Normal", body_size, INK), ("List Bullet", body_size, INK), ("Title", 29, INK),
+                              ("Subtitle", 14, accent), ("Heading 1", 11.5, accent), ("Positioning", 11, MUTED),
+                              ("Contact Line", 9, accent), ("Source Note", 9.5, MUTED)):
+        style = styles[name]
         style.font.name = "Arial"
         style.font.size = Pt(size)
         style.font.color.rgb = RGBColor.from_string(color[1:])
-        style.paragraph_format.space_after = Pt(3 if compact else 4)
+        style.paragraph_format.space_before = Pt(0)
+        style.paragraph_format.space_after = Pt(3)
         style.paragraph_format.keep_together = True
-        style.paragraph_format.line_spacing = 1.06 if compact else 1.12
-    doc.styles["Heading 1"].paragraph_format.space_before = Pt(8 if compact else 11)
-    doc.styles["Heading 1"].paragraph_format.keep_with_next = True
+        style.paragraph_format.line_spacing = 1.07
+    styles["Title"].font.bold = True
+    styles["Subtitle"].font.bold = True
+    styles["Positioning"].paragraph_format.space_after = Pt(8)
+    styles["Contact Line"].paragraph_format.space_after = Pt(0)
+    styles["Heading 1"].paragraph_format.space_before = Pt(9)
+    styles["Heading 1"].paragraph_format.keep_with_next = True
     doc.add_paragraph(entry["name"], "Title")
     doc.add_paragraph(entry["headline"], "Subtitle")
+    doc.add_paragraph(entry["positioning"], "Positioning")
     for url in entry["links"]:
-        add_docx_link(doc.add_paragraph(), url)
+        contact = doc.add_paragraph(style="Contact Line")
+        add_docx_link(contact, url)
+    rule = OxmlElement("w:pBdr")
+    bottom = OxmlElement("w:bottom")
+    for field, value in (("val", "single"), ("sz", "6"), ("space", "7"), ("color", RULE[1:])):
+        bottom.set(qn(f"w:{field}"), value)
+    rule.append(bottom)
+    contact._p.get_or_add_pPr().append(rule)
+    contact.paragraph_format.space_after = Pt(9)
     for title, values, bullet in sections(entry):
-        doc.add_heading(title, level=1)
+        heading = doc.add_heading(title, level=1)
+        if title == entry["pageBreakBefore"]:
+            heading.paragraph_format.page_break_before = True
+        style = "Source Note" if title == "Source note" else "List Bullet" if bullet else "Normal"
         for value in values:
-            doc.add_paragraph(value, "List Bullet" if bullet else "Normal")
+            lead, rest = lead_phrase(title, value)
+            paragraph = doc.add_paragraph(style=style)
+            if lead:
+                paragraph.add_run(lead).bold = True
+            paragraph.add_run(rest)
     buffer = BytesIO()
     doc.save(buffer)
     with ZipFile(buffer) as original, ZipFile(path, "w", compression=ZIP_DEFLATED) as zipped:
@@ -111,19 +172,19 @@ def create_brand_assets(profile, output):
     name, identity, summary = (profile[key] for key in ("name", "identity", "summary"))
     initials = "".join(word[0].upper() for word in name.split()[:2])
     font = ImageFont.load_default
-    mark = Image.new("RGB", (64, 64), "#33298c")
+    mark = Image.new("RGB", (64, 64), "#234568")
     ImageDraw.Draw(mark).text((32, 32), initials, font=font(30), fill="white", anchor="mm")
     mark.save(output / "mark.png", optimize=True)
 
-    social = Image.new("RGB", (1200, 630), "#12172d")
+    social = Image.new("RGB", (1200, 630), "#102236")
     draw = ImageDraw.Draw(social)
-    draw.rounded_rectangle((70, 70, 149, 149), radius=16, fill="#392f9c")
+    draw.rounded_rectangle((70, 70, 149, 149), radius=16, fill="#234568")
     draw.text((109, 111), initials, font=font(34), fill="white", anchor="mm")
-    draw.text((174, 89), name, font=font(40), fill="#eeeaff")
+    draw.text((174, 89), name, font=font(40), fill="#dcedff")
     title = "\n".join(wrap(identity, width=24))
     font_size = max(38, min(93, 240 // len(title.splitlines()))) if title else 38
     draw.multiline_text((70, 213), title, font=font(font_size), fill="#f6f6ff", spacing=3)
-    draw.multiline_text((74, 475), "\n".join(wrap(summary, width=56)), font=font(33), fill="#c4cbe3", spacing=7)
+    draw.multiline_text((74, 475), "\n".join(wrap(summary, width=56)), font=font(33), fill="#c6d6e6", spacing=7)
     social.save(output / "social.png", optimize=True)
 
 

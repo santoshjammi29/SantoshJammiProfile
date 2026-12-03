@@ -2,7 +2,7 @@ import { labDirectory, labPages } from './lab-pages.js';
 import { knowledgePages, privacyPage, changelogPage } from './knowledge.js';
 import { cdcLab } from './cdc-lab.js';
 import { evidenceLabels } from './content.js';
-import { html, route, items, link, tags, header, section, card, resumeFormats, newTab, diagram, controls, select, copyBlock } from './templates.js';
+import { html, route, items, link, tags, header, section, card, resumeFilename, resumeFormats, newTab, diagram, controls, select, copyBlock } from './templates.js';
 
 const labels = (roles) => roles.map((role) => [role.id, role.name]);
 const evidenceChoices = (records) => Object.entries(evidenceLabels).filter(([key]) => records.some((record) => record.evidence === key));
@@ -14,7 +14,7 @@ function projectCard(project, root) {
 
 function roleCard(role, root) {
   return card(role.name, root + route('roles', role.id), role.headline, '', '<span class="card-arrow" aria-hidden="true">↗</span>',
-    `data-filter-item data-role="${role.id}"`);
+    `data-filter-item data-role="${role.id}" data-accent="${role.accent}"`);
 }
 
 function skillCard(skill, root, role) {
@@ -51,9 +51,16 @@ function experiencePage({ history, resume }) {
 function home({ profile, roles, projects }) {
   return `<section class="hero">
   <div class="hero-main"><p class="kicker">${html(profile.name)}</p><h1>${html(profile.identity)}</h1><p class="hero-summary">${html(profile.summary)}</p><div class="hero-actions">${link('experience/', 'View experience', 'class="button primary"')}${link('resume/', 'View résumés', 'class="button secondary"')}${link('engineering-lab/', 'Try the engineering lab', 'class="button secondary"')}</div></div>
-  <aside class="hero-aside" aria-label="Portfolio focus"><p>Engineering focus</p><ul><li><strong><a href="case-studies/cdc-replay/">Reliable pipelines</a></strong><span>Replay, reconcile, and recover</span></li><li><strong><a href="case-studies/release-promotion/">Automated delivery</a></strong><span>Build once, promote by digest</span></li><li><strong><a href="case-studies/retrieval-evaluation/">AI data infrastructure</a></strong><span>Index, retrieve, and evaluate</span></li></ul></aside>
+  <aside class="hero-aside" aria-label="Featured case studies">
+    <p class="hero-aside-title">Featured case studies</p>
+    <ul>
+      <li><span class="case-tag">CDC</span><div><strong><a href="case-studies/cdc-replay/">Reliable data pipelines</a></strong><span>Replay, reconcile, and recover</span></div></li>
+      <li><span class="case-tag">CI/CD</span><div><strong><a href="case-studies/release-promotion/">Automated delivery</a></strong><span>Build once, promote by digest</span></div></li>
+      <li><span class="case-tag">RAG</span><div><strong><a href="case-studies/retrieval-evaluation/">AI data infrastructure</a></strong><span>Index, retrieve, and evaluate</span></div></li>
+    </ul>
+  </aside>
 </section>
-<section class="section"><div class="section-heading"><div><h2>Primary career tracks</h2><p>Role-specific competencies, projects, and résumés.</p></div>${link('roles/', 'All eight tracks →')}</div><div class="grid role-grid">${roles.filter((role) => role.priority === 'primary').map((role) => roleCard(role, '')).join('')}</div></section>
+<section class="section"><div class="section-heading"><div><h2>Primary career tracks</h2><p>Role-specific competencies, projects, and résumés.</p></div>${link('roles/', 'All eight tracks →')}</div><div class="grid role-grid career-cards">${roles.filter((role) => role.priority === 'primary').map((role) => roleCard(role, '')).join('')}</div></section>
 <section class="section"><div class="section-heading"><div><h2>Selected engineering work</h2><p>Executable references with sources and tests.</p></div>${link('projects/', 'Project directory →')}</div><div class="grid">${projects.filter((project) => project.evidence === 'implemented').map((project) => projectCard(project, '')).join('')}</div></section>
 <section class="section callout"><div><h2>Review a job description</h2><p>Compare role requirements with the evidence in this portfolio. Pasted text stays in your browser.</p></div>${link('match/', 'Open job matcher', 'class="button secondary"')}</section>`;
 }
@@ -115,12 +122,30 @@ function projectCase(project) {
     + section('Results and lessons', `<p>${html(project.result)}</p><p>${html(lessons)}</p>`);
 }
 
+function resumeLine(value, emphasize) {
+  const separator = value.indexOf(' — ');
+  return emphasize && separator > 0
+    ? `<strong>${html(value.slice(0, separator))}</strong>${html(value.slice(separator))}`
+    : html(value);
+}
+
 export function resumePage(variant, root) {
-  return `<article class="resume-sheet"><h1>${html(variant.name)}</h1><p class="resume-headline">${html(variant.headline)}</p>
-<div class="download-links resume-contact">${variant.links.map((url) => link(url, url)).join('')}</div>
-<h2>Professional summary</h2><p>${html(variant.summary)}</p>
-${variant.sections.map(([title, values, list]) => `<section><h2>${html(title)}</h2>${list ? items(values) : values.map((value) => `<p>${html(value)}</p>`).join('')}</section>`).join('')}
-</article><div class="resume-tools">${resumeFormats(root, variant.id)}<button type="button" data-print class="quiet">Print résumé</button></div>`;
+  const blocks = variant.sections.map(([title, values, list]) => {
+    const body = list
+      ? `<ul>${values.map((value) => `<li>${resumeLine(value, true)}</li>`).join('')}</ul>`
+      : values.map((value) => `<p>${resumeLine(value, title === 'Professional experience')}</p>`).join('');
+    return `<section class="resume-section${title === variant.pageBreakBefore ? ' resume-page-break' : ''}">
+      <h2>${html(title)}</h2>${body}</section>`;
+  }).join('');
+  return `<div class="resume-tools" role="group" aria-label="Résumé download and print options">
+  ${resumeFormats(root, variant.id)}<button type="button" data-print class="quiet">Print résumé</button></div>
+<article class="resume-sheet">
+<header class="resume-heading"><h1>${html(variant.name)}</h1><p class="resume-headline">${html(variant.headline)}</p>
+<p class="resume-positioning">${html(variant.positioning)}</p>
+<div class="download-links resume-contact">${variant.links.map((url) => link(url, url)).join('')}</div></header>
+<section class="resume-section resume-summary"><h2>Professional summary</h2><p>${html(variant.summary)}</p></section>
+${blocks}
+</article>`;
 }
 
 export function pages(data, variants, recruiter) {
@@ -156,14 +181,14 @@ export function pages(data, variants, recruiter) {
     + `<div class="grid">${projects.map((project) => projectCard(project, '../')).join('')}</div>`);
   for (const project of projects) add(route('case-studies', project.id), project.name, project.summary, projectCase(project));
   add('resume/', 'Résumés', 'Read the general résumé or one of eight role-specific editions.',
-    header('Résumés', 'Open a résumé in a new tab or download the PDF or editable Word version.')
-    + `<div class="grid">${variants.map((variant) => {
+    header('Résumés', 'Choose the general résumé or an edition tailored to a role. Open the full version or download PDF and editable Word files.')
+    + `<div class="grid resume-index">${variants.map((variant) => {
       const url = '../' + route('resume', variant.id);
-      const downloads = `<ul class="download-links"><li>${link(url + 'resume.pdf', 'PDF', `download aria-label="${html(variant.label)} PDF"`)}</li>
-        <li>${link(url + 'resume.docx', 'DOCX', `download aria-label="${html(variant.label)} DOCX"`)}</li></ul>`;
-      return card(variant.label, url, variant.summary, '', downloads, '', newTab);
+      const downloads = `<ul class="download-links"><li>${link(url + 'resume.pdf', 'PDF', `download="${resumeFilename(variant.id, 'pdf')}" aria-label="${html(variant.label)} PDF"`)}</li>
+        <li>${link(url + 'resume.docx', 'DOCX', `download="${resumeFilename(variant.id, 'docx')}" aria-label="${html(variant.label)} DOCX"`)}</li></ul>`;
+      return card(variant.label, url, variant.summary, variant.positioning, downloads, `data-accent="${variant.accent}"`, newTab);
     }).join('')}</div>`);
-  for (const variant of variants) add(route('resume', variant.id), `${variant.label} résumé`.replace('résumé résumé', 'résumé'), variant.summary, resumePage(variant, '../../'));
+  for (const variant of variants) add(route('resume', variant.id), `${variant.label} résumé`.replace('résumé résumé', 'résumé'), variant.summary, resumePage(variant, '../../'), variant.accent);
   add('blog/', 'Technical writing', 'Explore engineering notes, case studies and the Modern Data Engineer learning portal.',
     header('Technical writing', 'Architecture decisions and reproducible experiments from the portfolio.')
     + section('Articles', `<div class="grid">${knowledge.map((article) => card(article.title, '../' + article.path, article.description, 'Article')).join('')}</div>`)

@@ -95,11 +95,15 @@ export function card(title, url, description, label, footer = '', attributes = '
   return `<article class="card" ${attributes}>${label ? `<p class="card-label">${html(label)}</p>` : ''}<h3>${link(url, title, linkAttributes)}</h3><p>${html(description)}</p>${footer}</article>`;
 }
 
+export function resumeFilename(id, extension) {
+  return 'Santosh-Jammi-' + id + '.' + extension;
+}
+
 export function resumeFormats(root, id) {
   const base = root + route('resume', id);
   return `<ul class="download-links">
     <li>${link(base + 'resume.pdf', 'Open PDF', newTab)}</li>
-    <li>${link(base + 'resume.docx', 'Download DOCX', 'download')}</li>
+    <li>${link(base + 'resume.docx', 'Download DOCX', `download="${resumeFilename(id, 'docx')}"`)}</li>
     <li>${link(base + 'resume.txt', 'Open plain text', newTab)}</li>
     <li>${link(base + 'resume.md', 'Download Markdown', 'download')}</li>
     <li>${link(base + 'resume.json', 'Download JSON', 'download')}</li>

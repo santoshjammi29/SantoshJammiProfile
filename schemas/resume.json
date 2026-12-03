@@ -13,12 +13,15 @@
       "type": "object", "minProperties": 9, "maxProperties": 9,
       "additionalProperties": {
         "type": "object",
-        "required": ["summary", "competencies", "priorities"],
+        "required": ["summary", "competencies", "priorities", "positioning", "scope", "projects"],
         "additionalProperties": false,
         "properties": {
           "summary": {"$ref": "#/definitions/text"},
           "competencies": {"$ref": "#/definitions/list"},
-          "priorities": {"$ref": "#/definitions/list"}
+          "priorities": {"$ref": "#/definitions/list"},
+          "positioning": {"$ref": "#/definitions/text"},
+          "scope": {"type": "array", "$ref": "#/definitions/list", "minItems": 2, "maxItems": 2},
+          "projects": {"type": "array", "$ref": "#/definitions/list", "minItems": 2, "maxItems": 3}
         }
       }
     }

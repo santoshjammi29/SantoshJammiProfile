@@ -53,9 +53,30 @@ jobs:
           "$RUNNER_TEMP/portfolio-audit/bin/pip" install pip-audit==2.10.1
           "$RUNNER_TEMP/portfolio-audit/bin/pip-audit" -r requirements.txt
       - name: Run the Chromium accessibility and subpath smoke suite
+        env:
+          PORTFOLIO_SCREENSHOTS: ${{ runner.temp }}/portfolio-design
         run: |
           npx playwright install --with-deps chromium
           npm run test:browser
+      - name: Check Word and browser print pagination
+        env:
+          REVIEW_DIR: ${{ runner.temp }}/portfolio-design
+        run: |
+          sudo apt-get install -y --no-install-recommends libreoffice-writer
+          for resume in dist/resume/*/resume.docx; do
+            role="$(basename "$(dirname "$resume")")"
+            mkdir -p "$REVIEW_DIR/word/$role"
+            libreoffice -env:UserInstallation="file://$RUNNER_TEMP/portfolio-lo" --headless \
+              --convert-to pdf --outdir "$REVIEW_DIR/word/$role" "$resume"
+          done
+          python3 tests/check_print_layout.py "$REVIEW_DIR"
+      - name: Store visual review screenshots
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: portfolio-visual-review
+          path: ${{ runner.temp }}/portfolio-design/
+          if-no-files-found: error
+          retention-days: 7
       - name: Store the preview artifact for review
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
