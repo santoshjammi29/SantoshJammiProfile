@@ -165,8 +165,8 @@ if (matchForm) {
       const details = element('details', '', resultPanel);
       element('summary', 'Extracted job requirements', details);
       for (const [key, values] of Object.entries(result.groups)) list(labels[key], values, details);
-      const resume = element('a', 'Read the matching résumé', resultPanel);
-      resume.href = root + `resume/${result.role.id}/`;
+      const resume = element('a', 'Read the résumé', resultPanel);
+      resume.href = root + 'resume/';
       resume.target = '_blank';
       resume.rel = 'noopener';
       if (result.role.highlights?.length) list('Owner-reported work to review for this track', result.role.highlights, resultPanel);

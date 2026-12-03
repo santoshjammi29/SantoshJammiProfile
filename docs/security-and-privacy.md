@@ -4,7 +4,7 @@
 
 Publish only the generated `dist/` directory. Its contents come from explicitly selected templates and files. Builds reject invalid role and evidence references, project source filenames outside the lab pattern, and credentials without issuer evidence. The artifact checker enumerates allowed paths and inspects text, PDFs and DOCX. Private sibling repository details and old planning pages are outside the published tree. Job input is processed in local memory and is excluded from URLs, local storage and outbound requests. The matcher loads its analysis module and sanitized evidence catalogue from the site origin. A document policy blocks native form submissions and limits scripts and network connections to that origin.
 
-The public résumés use a reviewed set of details from the owner-supplied résumé alongside the shared chronology. They exclude direct contact details and the client name. Employment, reported outcomes and listed certifications carry self-reported provenance. Credential badges in the wider site still require issuer verification. Personal project examples have their own section.
+The public résumé uses a reviewed set of details from the owner-supplied résumé alongside the shared chronology. It excludes direct contact details and the client name. Employment, reported outcomes and listed certifications carry self-reported provenance. Credential badges in the wider site still require issuer verification. Personal project examples have their own section.
 
 ## Historical exposure
 

@@ -5,7 +5,6 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
-import re
 from textwrap import wrap
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -350,13 +349,8 @@ def main():
     data = json.load(sys.stdin)
     register_pdf_fonts()
     create_brand_assets(data["profile"], args.output.parent)
-    for entry in data["variants"]:
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", entry["id"]):
-            raise ValueError("Invalid résumé variant")
-        dest = args.output / entry["id"]
-        dest.mkdir(parents=True, exist_ok=True)
-        create_pdf(entry, dest / "resume.pdf")
-        create_docx(entry, dest / "resume.docx")
+    create_pdf(data["resume"], args.output / "resume.pdf")
+    create_docx(data["resume"], args.output / "resume.docx")
 
 
 if __name__ == "__main__":

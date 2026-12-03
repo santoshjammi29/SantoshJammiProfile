@@ -66,5 +66,7 @@ jobs:
           grep -q 'class="hero-main"' /tmp/portfolio-home.html
           curl --fail --silent --show-error --retry 3 "$base/roles/ai-data-engineer/" -o /tmp/portfolio-role.html
           grep -q 'Competency matrix' /tmp/portfolio-role.html
-          curl --fail --silent --show-error --retry 3 "$base/resume/general/resume.pdf" -o /tmp/portfolio-resume.pdf
+          curl --fail --silent --show-error --retry 3 "$base/resume/" -o /tmp/portfolio-resume.html
+          grep -q 'class="resume-sheet"' /tmp/portfolio-resume.html
+          curl --fail --silent --show-error --retry 3 "$base/resume/resume.pdf" -o /tmp/portfolio-resume.pdf
           test "$(head -c 5 /tmp/portfolio-resume.pdf)" = '%PDF-'

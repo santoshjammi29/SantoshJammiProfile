@@ -18,7 +18,7 @@ const nav = [
 ];
 
 const collections = {
-  roles: 'Career tracks', recruiter: 'Recruiter kit', 'case-studies': 'Case studies', resume: 'Résumés', blog: 'Writing', 'engineering-lab': 'Engineering lab',
+  roles: 'Career tracks', recruiter: 'Recruiter kit', 'case-studies': 'Case studies', resume: 'Résumé', blog: 'Writing', 'engineering-lab': 'Engineering lab',
 };
 
 export const contentPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'";
@@ -95,18 +95,10 @@ export function card(title, url, description, label, footer = '', attributes = '
   return `<article class="card" ${attributes}>${label ? `<p class="card-label">${html(label)}</p>` : ''}<h3>${link(url, title, linkAttributes)}</h3><p>${html(description)}</p>${footer}</article>`;
 }
 
-export function resumeFilename(id, extension) {
-  return 'Santosh-Jammi-' + id + '.' + extension;
-}
-
-export function resumeFormats(root, id) {
-  const base = root + route('resume', id);
+export function resumeFormats() {
   return `<ul class="download-links">
-    <li>${link(base + 'resume.pdf', 'Open PDF', newTab)}</li>
-    <li>${link(base + 'resume.docx', 'Download DOCX', `download="${resumeFilename(id, 'docx')}"`)}</li>
-    <li>${link(base + 'resume.txt', 'Open plain text', newTab)}</li>
-    <li>${link(base + 'resume.md', 'Download Markdown', 'download')}</li>
-    <li>${link(base + 'resume.json', 'Download JSON', 'download')}</li>
+    <li>${link('resume.pdf', 'Open PDF', newTab)}</li>
+    <li>${link('resume.docx', 'Download DOCX', 'download="Santosh-Jammi-Resume.docx"')}</li>
   </ul>`;
 }
 

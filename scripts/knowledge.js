@@ -79,7 +79,7 @@ export function privacyPage() {
 export function changelogPage() {
   return header('Changelog', 'Major changes to the portfolio and its technical content.')
     + section('December 2026', items([
-      'Added a recruiter-facing experience page and direct PDF and Word downloads for all nine résumés.',
+      'Consolidated the résumé into one page with matching PDF and Word downloads.',
       'Added interactive engineering labs, original technical articles and an RSS feed.',
       'Added a privacy page and page hierarchy for articles, roles, labs and cases.',
     ]));

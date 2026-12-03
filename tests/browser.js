@@ -136,45 +136,26 @@ try {
   await page.getByRole('button', { name: 'Copy LinkedIn About' }).click();
   await page.getByText('Copied to clipboard.', { exact: true }).waitFor();
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /retrieval pipelines/);
-  await navigate(page, 'resume/');
-  const resumeLinks = page.locator('.card h3 a');
-  assert.equal(await resumeLinks.count(), roleOrder.length + 1);
-  for (const link of await resumeLinks.all()) {
-    assert.equal(await link.getAttribute('download'), null);
-    const href = await link.getAttribute('href');
-    const opened = page.waitForEvent('popup');
-    await link.click();
-    const resume = await opened;
-    await resume.waitForLoadState();
-    assert.equal(resume.url(), new URL(href, page.url()).href);
-    assert.ok(await resume.getByRole('heading', { name: 'Professional experience' }).isVisible());
-    assert.ok(await resume.getByRole('heading', { name: 'Selected Projects' }).isVisible());
-    await accessibility(resume, 'Résumé ' + href);
-    if (screenshots) {
-      const id = new URL(resume.url()).pathname.split('/').filter(Boolean).at(-1);
-      await resume.screenshot({ path: join(screenshots, 'resume-' + id + '.png'), fullPage: true });
-    }
-    await resume.close();
-  }
-  await navigate(page, 'roles/ai-data-engineer/');
-  const opened = page.waitForEvent('popup');
-  await page.getByRole('link', { name: 'Open role résumé' }).click();
-  const resume = await opened;
-  await resume.waitForLoadState();
-  assert.equal(resume.url(), root + 'resume/ai-data-engineer/');
-  await resume.close();
-  await navigate(page, 'resume/ai-data-engineer/');
+  await page.getByRole('link', { name: 'View résumé', exact: true }).click();
+  assert.equal(page.url(), root + 'resume/');
+  assert.equal(await page.locator('.resume-sheet').count(), 1);
+  assert.ok(await page.getByRole('heading', { name: 'Professional experience' }).isVisible());
+  assert.ok(await page.getByRole('heading', { name: 'Selected Projects' }).isVisible());
+  await accessibility(page, 'Résumé');
+  if (screenshots) await page.screenshot({ path: join(screenshots, 'resume.png'), fullPage: true });
   const pdfLink = page.getByRole('link', { name: 'Open PDF' });
   assert.equal(await pdfLink.getAttribute('target'), '_blank');
   assert.equal(await pdfLink.getAttribute('download'), null);
-  const pdf = await page.request.get(root + 'resume/ai-data-engineer/resume.pdf');
+  const pdf = await page.request.get(root + 'resume/resume.pdf');
   assert.equal(pdf.headers()['content-type'], 'application/pdf');
   assert.doesNotMatch(pdf.headers()['content-disposition'] ?? '', /attachment/i);
-  assert.equal(await page.getByRole('link', { name: 'Download DOCX' }).getAttribute('download'), 'Santosh-Jammi-ai-data-engineer.docx');
-  assert.match((await page.request.get(root + 'resume/ai-data-engineer/resume.docx')).headers()['content-type'], /wordprocessingml/);
-  assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.md')).text(), /^# Santosh Jammi/);
-  assert.equal((await (await page.request.get(root + 'resume/ai-data-engineer/resume.json')).json()).id, 'ai-data-engineer');
-  assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.txt')).text(), /LLM Evaluation Lab/);
+  assert.equal(await page.getByRole('link', { name: 'Download DOCX' }).getAttribute('download'), 'Santosh-Jammi-Resume.docx');
+  assert.match((await page.request.get(root + 'resume/resume.docx')).headers()['content-type'], /wordprocessingml/);
+  for (const retired of [...roleOrder.map((id) => `resume/${id}/`), 'resume/general/', 'public-resume/', 'resume.pdf', 'Santosh_Jammi_CV.docx']) {
+    const response = await page.request.get(root + retired);
+    assert.equal(response.status(), 404, retired);
+    assert.match(await response.text(), /View the current résumé/);
+  }
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('.resume-job-heading h3').first().evaluate((heading) => getComputedStyle(heading).color),
@@ -193,6 +174,7 @@ try {
   await page.getByRole('button', { name: 'Compare requirements' }).click();
   await page.getByText('Comparison ready.').waitFor();
   assert.match(await page.locator('#match-results').innerText(), /Python \(required\)/);
+  assert.equal(await page.getByRole('link', { name: 'Read the résumé' }).getAttribute('href'), '../resume/');
   assert.match(await page.locator('#match-results').innerText(), /LLM Evaluation Lab/);
   assert.ok(requestUrls.some(([url]) => url === root + 'matcher-data.json'));
   for (const [url, method, body] of requestUrls) {
@@ -232,7 +214,7 @@ try {
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
   await mobile.setViewportSize({ width: 390, height: 844 });
-  await navigate(mobile, 'resume/ai-data-engineer/');
+  await navigate(mobile, 'resume/');
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await accessibility(mobile, 'Résumé mobile');
   if (screenshots) await mobile.screenshot({ path: join(screenshots, 'resume-mobile.png'), fullPage: true });
@@ -244,8 +226,8 @@ try {
   await navigate(fallback, 'match/');
   assert.equal(await fallback.locator('textarea').isDisabled(), true);
   assert.ok(await fallback.getByRole('navigation', { name: 'Main' }).isVisible());
-  await navigate(fallback, 'public-resume/');
-  assert.ok(await fallback.getByRole('link', { name: 'View general résumé' }).isVisible());
+  await navigate(fallback, 'resume/');
+  assert.ok(await fallback.getByRole('heading', { name: 'Professional Summary' }).isVisible());
   assert.equal((await page.request.get(root + 'private/history.json')).status(), 404);
   assert.equal((await page.request.get(root + '%2e%2e%2fREADME.md')).status(), 404);
   const missing = await page.request.get(root + 'roles/invalid/');

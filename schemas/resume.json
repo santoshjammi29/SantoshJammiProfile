@@ -7,7 +7,8 @@
     "employmentTitle",
     "certifications",
     "highlights",
-    "variants",
+    "overview",
+    "roleBriefs",
     "projectEvidence",
     "location",
     "languages",
@@ -33,57 +34,6 @@
       "minProperties": 1,
       "additionalProperties": {
         "$ref": "#/definitions/text"
-      }
-    },
-    "variants": {
-      "type": "object",
-      "minProperties": 9,
-      "maxProperties": 9,
-      "additionalProperties": {
-        "type": "object",
-        "required": [
-          "summary",
-          "competencies",
-          "priorities",
-          "positioning",
-          "projects",
-          "credentials"
-        ],
-        "additionalProperties": false,
-        "properties": {
-          "summary": {
-            "$ref": "#/definitions/text"
-          },
-          "competencies": {
-            "$ref": "#/definitions/list"
-          },
-          "priorities": {
-            "$ref": "#/definitions/list",
-            "type": "array",
-            "minItems": 6,
-            "maxItems": 9
-          },
-          "positioning": {
-            "$ref": "#/definitions/text"
-          },
-          "projects": {
-            "type": "array",
-            "$ref": "#/definitions/list",
-            "minItems": 2,
-            "maxItems": 3
-          },
-          "credentials": {
-            "type": "array",
-            "$ref": "#/definitions/list",
-            "maxItems": 6
-          },
-          "wording": {
-            "type": "object",
-            "additionalProperties": {
-              "$ref": "#/definitions/text"
-            }
-          }
-        }
       }
     },
     "projectEvidence": {
@@ -134,6 +84,50 @@
           }
         }
       }
+    },
+    "overview": {
+      "type": "object",
+      "required": [
+        "summary",
+        "competencies",
+        "priorities",
+        "projects"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "$ref": "#/definitions/text"
+        },
+        "competencies": {
+          "$ref": "#/definitions/list"
+        },
+        "priorities": {
+          "$ref": "#/definitions/list",
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 9
+        },
+        "projects": {
+          "type": "array",
+          "$ref": "#/definitions/list",
+          "minItems": 2,
+          "maxItems": 3
+        },
+        "wording": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/text"
+          }
+        }
+      }
+    },
+    "roleBriefs": {
+      "type": "object",
+      "minProperties": 8,
+      "maxProperties": 8,
+      "additionalProperties": {
+        "$ref": "#/definitions/brief"
+      }
     }
   },
   "definitions": {
@@ -148,6 +142,35 @@
       },
       "uniqueItems": true,
       "minItems": 1
+    },
+    "brief": {
+      "type": "object",
+      "required": [
+        "summary",
+        "competencies",
+        "priorities"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "$ref": "#/definitions/text"
+        },
+        "competencies": {
+          "$ref": "#/definitions/list"
+        },
+        "priorities": {
+          "$ref": "#/definitions/list",
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 9
+        },
+        "wording": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/text"
+          }
+        }
+      }
     }
   }
 }

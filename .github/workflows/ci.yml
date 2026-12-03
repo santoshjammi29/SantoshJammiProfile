@@ -63,12 +63,9 @@ jobs:
           REVIEW_DIR: ${{ runner.temp }}/portfolio-design
         run: |
           sudo apt-get install -y --no-install-recommends libreoffice-writer
-          for resume in dist/resume/*/resume.docx; do
-            role="$(basename "$(dirname "$resume")")"
-            mkdir -p "$REVIEW_DIR/word/$role"
-            libreoffice -env:UserInstallation="file://$RUNNER_TEMP/portfolio-lo" --headless \
-              --convert-to pdf --outdir "$REVIEW_DIR/word/$role" "$resume"
-          done
+          mkdir -p "$REVIEW_DIR/word"
+          libreoffice -env:UserInstallation="file://$RUNNER_TEMP/portfolio-lo" --headless \
+            --convert-to pdf --outdir "$REVIEW_DIR/word" dist/resume/resume.docx
           python3 tests/check_print_layout.py "$REVIEW_DIR"
       - name: Store visual review screenshots
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
@@ -77,22 +74,13 @@ jobs:
           path: ${{ runner.temp }}/portfolio-design/
           if-no-files-found: error
           retention-days: 7
-      - name: Prepare application-ready résumés
-        run: |
-          destination="$RUNNER_TEMP/portfolio-resumes"
-          mkdir -p "$destination"
-          for variant in dist/resume/*/resume.pdf; do
-            directory="$(dirname "$variant")"
-            role="$(basename "$directory")"
-            for extension in pdf docx txt; do
-              cp "$directory/resume.$extension" "$destination/Santosh-Jammi-$role.$extension"
-            done
-          done
       - name: Store the résumé downloads
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
           name: portfolio-resumes
-          path: ${{ runner.temp }}/portfolio-resumes/
+          path: |
+            dist/resume/resume.pdf
+            dist/resume/resume.docx
           if-no-files-found: error
           retention-days: 7
       - name: Store the preview artifact for review

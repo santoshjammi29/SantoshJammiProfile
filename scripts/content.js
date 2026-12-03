@@ -64,19 +64,16 @@ export function validateContent(data) {
     (row) => row.id !== resume.employment);
   requireRefs(resume.certifications, credentials, 'résumé certifications');
   const highlights = new Map(Object.entries(resume.highlights));
-  for (const id of ['general', ...roleOrder]) {
-    if (!resume.variants[id]) throw new Error(`Missing résumé data for ${id}`);
-    const selection = resume.variants[id];
-    requireRefs(selection.priorities, highlights, id + ' résumé priorities');
+  for (const [id, selection] of [['resume', resume.overview], ...roleOrder.map((role) => [role, resume.roleBriefs[role]])]) {
+    if (!selection) throw new Error(`Missing professional highlights for ${id}`);
+    requireRefs(selection.priorities, highlights, id + ' priorities');
     const selectedHighlights = new Map(selection.priorities.map((key) => [key, resume.highlights[key]]));
-    requireRefs(Object.keys(selection.wording ?? {}), selectedHighlights, id + ' résumé wording');
-    requireRefs(selection.credentials, credentials, id + ' résumé credentials',
-      (credential) => resume.certifications.includes(credential.id));
-    requireRefs(selection.projects, projects, id + ' résumé projects', (project) => (
-      project.public && ['implemented', 'research'].includes(project.evidence)
-      && (id === 'general' || project.roles.includes(id)) && Object.hasOwn(resume.projectEvidence, project.id)
-    ));
+    requireRefs(Object.keys(selection.wording ?? {}), selectedHighlights, id + ' wording');
   }
+  requireRefs(resume.overview.projects, projects, 'résumé projects', (project) => (
+    project.public && ['implemented', 'research'].includes(project.evidence)
+    && Object.hasOwn(resume.projectEvidence, project.id)
+  ));
   index(history.education, 'education');
   index(history.achievements, 'achievements');
   if (roleOrder.some((id) => !roles.has(id))) throw new Error('All eight distinct roles are required.');

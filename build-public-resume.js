@@ -4,14 +4,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, publicContent, repoFile, siteUrl } from './scripts/content.js';
 import { pages } from './scripts/pages.js';
-import { resumeMarkdown, resumeText, resumeVariants, resumeWork } from './scripts/resumes.js';
-import { contentPolicy, header, html, layout, link, newTab } from './scripts/templates.js';
+import { publicResume, resumeWork } from './scripts/resumes.js';
+import { contentPolicy, header, html, layout, link } from './scripts/templates.js';
 
 const data = publicContent(loadContent());
 const canonical = siteUrl(process.env.SITE_URL ?? data.profile.siteUrl);
-const variants = resumeVariants(data);
+data.profile = { ...data.profile, siteUrl: canonical };
+const resume = publicResume(data);
 const recruiter = JSON.parse(readFileSync(repoFile('content/recruiter.json'), 'utf8'));
-const records = pages(data, variants, recruiter);
+const records = pages(data, resume, recruiter);
 const root = fileURLToPath(repoFile(''));
 const output = join(root, 'dist');
 const stage = mkdtempSync(join(root, '.portfolio-build-'));
@@ -31,16 +32,6 @@ function copy(source, path = source) {
   copyFileSync(repoFile(source), destination);
 }
 
-function legacyRésumé() {
-  const path = 'public-resume/';
-  const markup = header('Public résumé', 'Choose a role-specific résumé or open the general version.')
-    + `<div class="hero-actions">${link('../resume/general/', 'View general résumé', `class="button primary" ${newTab}`)}${link('../resume/', 'Browse all résumés', 'class="button secondary"')}</div>`;
-  const alias = layout({ profile: data.profile, canonical, path, title: 'Public résumé', description: 'Find the sanitized general résumé and role variants.', body: markup })
-    .replace('<head>', '<head>\n<meta name="robots" content="noindex">')
-    .replace(`href="${html(new URL(path, canonical).href)}"`, `href="${html(new URL('resume/general/', canonical).href)}"`);
-  write(path + 'index.html', alias);
-}
-
 try {
   for (const record of records) write(record.path + 'index.html', layout({ profile: data.profile, canonical, ...record }));
   const matcher = {
@@ -52,28 +43,18 @@ try {
     projects: data.projects.map(({ id, name, roles, evidence }) => ({ id, name, roles, evidence })),
   };
   write('matcher-data.json', JSON.stringify(matcher));
-  for (const variant of variants) {
-    const directory = `resume/${variant.id}/`;
-    write(directory + 'resume.txt', resumeText(variant));
-    write(directory + 'resume.md', resumeMarkdown(variant));
-    write(directory + 'resume.json', JSON.stringify(variant, null, 2) + '\n');
-  }
   const result = spawnSync(process.env.PORTFOLIO_PYTHON ?? 'python3', [
     fileURLToPath(repoFile('generate_cv.py')), '--output', join(next, 'resume'),
-  ], { input: JSON.stringify({ profile: data.profile, variants }), encoding: 'utf8', maxBuffer: 1024 * 1024 });
+  ], { input: JSON.stringify({ profile: data.profile, resume }), encoding: 'utf8', maxBuffer: 1024 * 1024 });
   if (result.status !== 0) throw new Error(result.stderr || result.error?.message || 'Résumé rendering failed.');
-  legacyRésumé();
-  for (const [alias, name] of [['resume.pdf', 'resume.pdf'], ['Santosh_Jammi_CV.docx', 'resume.docx']]) {
-    copyFileSync(join(next, 'resume/general', name), join(next, alias));
-    copyFileSync(join(next, 'resume/general', name), join(next, 'public-resume', alias));
-  }
   for (const file of ['app.js', 'style.css']) copy(file);
   copy('src/matcher.js', 'matcher.js');
   for (const file of ['ai-analytics.js', 'browser.js', 'catalogue.js', 'data.js', 'ops.js', 'shared.js', 'spark.js']) {
     copy('src/labs/' + file, 'labs/' + file);
   }
   const errorPage = header('Page not found', 'This page may have moved. Use search or return to the portfolio.')
-    + '<p>' + link(new URL('search/', canonical).href, 'Search the portfolio') + '</p>';
+    + '<p>' + link(new URL('search/', canonical).href, 'Search the portfolio') + ' · '
+    + link(new URL('resume/', canonical).href, 'View the current résumé') + '</p>';
   write('404.html', layout({ profile: data.profile, canonical, path: '404.html', title: 'Page not found',
     description: 'Find the portfolio page you were looking for.', body: errorPage, app: false, noIndex: true, absoluteLinks: true }));
   write('_headers', [
@@ -111,7 +92,7 @@ try {
     if (existsSync(previous)) renameSync(previous, output);
     throw error;
   }
-  console.log(`Built ${records.length} pages and ${variants.length} résumé variants in dist/.`);
+  console.log(`Built ${records.length} pages and one résumé in dist/.`);
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }

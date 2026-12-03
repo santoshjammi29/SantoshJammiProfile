@@ -1,7 +1,7 @@
 {
   "umbrella": "Data, Cloud & AI Engineering | Reliable data systems, automated delivery, and retrieval evaluation",
   "messages": {
-    "Recruiter introduction": "Hi [Name],\n\nI’m interested in [role]. The work on [specific requirement] stood out. My portfolio includes a reference project and tests for [relevant topic]. I’ve linked the project and role-specific résumé below.\n\nWould you be available for a short discussion?\n\nThanks,\nSantosh",
+    "Recruiter introduction": "Hi [Name],\n\nI’m interested in [role]. The work on [specific requirement] stood out. My portfolio includes a reference project and tests for [relevant topic]. I’ve linked the project and résumé below.\n\nWould you be available for a short discussion?\n\nThanks,\nSantosh",
     "Engineering collaboration": "Hi [Name],\n\nI read your work on [topic]. I’m exploring [related engineering question] and would value your feedback on [specific design choice]. I can share the code and a small test fixture.\n\nThanks,\nSantosh",
     "Global remote profile": "I’m interested in remote engineering work on data platforms, deployment reliability, and AI data infrastructure. I document architecture decisions, operational boundaries, and the evidence behind each design. I’m happy to discuss time-zone overlap and team communication expectations."
   },
