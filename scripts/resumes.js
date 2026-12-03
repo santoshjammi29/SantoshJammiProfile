@@ -7,40 +7,50 @@ export function resumeVariants({ profile, roles, history, resume }) {
   const rows = [{ id: 'general', name: 'General résumé', accent: 'indigo' }, ...roles];
   const current = history.experience.find(({ id }) => id === resume.employment);
   const earlier = history.experience.filter(({ id }) => id !== resume.employment).flatMap((row) => {
-    const roles = resume.earlierRoles[row.id] ?? [];
-    return roles.map((job, index) => ({
-      heading: roles.length === 1 ? job.title + ' — ' + row.organization : job.title,
-      ...(roles.length > 1 ? { employer: index === 0 ? row.organization : '', nested: true } : {}),
+    const items = resume.earlierRoles[row.id] ?? [];
+    return items.map((job, index) => ({
+      heading: items.length === 1 ? job.title + ', ' + row.organization : job.title,
+      ...(items.length > 1 ? { employer: index === 0 ? row.organization : '', nested: true } : {}),
       detail: [job.dates, job.location].join('\n'),
       bullets: job.bullets,
     }));
   });
+  const education = [
+    ...history.education.map((row) => ({
+      heading: row.qualification + ', ' + row.organization,
+      detail: [row.dates, 'Visakhapatnam, India'].join('\n'),
+      bullets: [],
+    })),
+    ...resume.earlierEducation.map((row) => ({
+      heading: row.qualification + ', ' + row.organization,
+      detail: [row.dates, row.location].join('\n'),
+      bullets: [],
+    })),
+  ];
   return rows.map((role) => {
-    const selection = resume.variants[role.id];
+    const variant = resume.variants[role.id];
     const professional = current ? [{
-      heading: [current.title ?? resume.employmentTitle, current.organization].join(' — '),
+      heading: [current.title ?? resume.employmentTitle, current.organization].join(', '),
       detail: [current.dates, resume.location].join('\n'),
       bullets: resumeWork(resume, role.id),
     }] : [];
     const links = [profile.siteUrl, profile.github, profile.linkedin];
     const contact = ['Portfolio', 'GitHub', 'LinkedIn'].map((label, index) => ({ label, url: links[index] }));
     return {
-      id: role.id, label: role.name, name: profile.name, summary: selection.summary, accent: role.accent,
+      id: role.id, label: role.name, name: profile.name, summary: variant.summary, accent: role.accent,
       headline: role.id === 'general' ? resume.employmentTitle : role.name,
-      positioning: selection.positioning,
+      positioning: variant.positioning,
       links, contact, location: resume.location,
-      summaryBullets: selection.summary.split(/(?<=[.!?]) (?=[A-Z])/),
-      pageBreakBefore: 'Technical Skills',
+      summaryBullets: variant.summary.split(/(?<=[.!?]) (?=[A-Z])/),
+      pageBreakBefore: 'Skills',
       sections: [
         ['Professional Experience', [...professional, ...earlier], 'groups'],
-        ['Technical Skills', selection.competencies, 'skills'],
-        ['Certifications (self-reported)', selection.credentials.map((id) =>
-          resume.credentialNames[id] + ' — ' + id.toUpperCase()), 'credentials'],
-        ['Languages', resume.languages],
-        ['Education', [
-          ...history.education.map((row) => [row.qualification, row.organization, row.dates].join(' — ')),
-          ...(role.id === 'general' ? resume.earlierEducation : []),
-        ]],
+        ['Certifications', variant.credentials.map((id) =>
+          resume.credentialNames[id] + ' — ' + id.toUpperCase().replace('-', ' ')), 'credentials'],
+        ['Skills', variant.skillsSummary, 'prose'],
+        ['Technical Skills', variant.competencies, 'skills'],
+        ['Languages', resume.languages, 'inline'],
+        ['Education', education, 'groups'],
       ].filter(([, lines]) => lines.length),
     };
   });
@@ -62,7 +72,7 @@ export function resumeMarkdown({ name, headline, contact, location, summaryBulle
       '', '## ' + escape(heading), '',
       ...type === 'groups' ? lines.flatMap((group) => [
         ...(group.employer ? ['**' + escape(group.employer) + '**', ''] : []), '### ' + escape(group.heading), '', ...(group.detail ? [escape(group.detail), ''] : []), ...group.bullets.map(bullet), ...group.url ? ['', '<' + group.url + '>'] : [], '',
-      ]) : ['skills', 'credentials'].includes(type) ? lines.map(bullet) : [lines.map(escape).join('\n\n')],
+      ]) : ['skills', 'credentials'].includes(type) ? lines.map(bullet) : type === 'prose' ? [lines.map(escape).join(' ')] : [lines.map(escape).join(' · ')],
     ]), '',
   ].join('\n');
 }

@@ -63,9 +63,9 @@ class ResumeArtifacts(unittest.TestCase):
                 for heading in ["Professional Summary", *(section[0] for section in entry["sections"])]:
                     pdf_text = pdf_text.replace(heading.upper(), heading, 1)
                 docx = Document(directory / "resume.docx")
-                skills, credentials = docx.tables
-                self.assertEqual(len(skills.columns), 2)
+                credentials, skills = docx.tables
                 self.assertEqual(len(credentials.columns), 3)
+                self.assertEqual(len(skills.columns), 2)
                 expected_links = entry["links"]
                 page_breaks = [paragraph.text for paragraph in docx.paragraphs if paragraph.paragraph_format.page_break_before]
                 self.assertEqual(page_breaks, [entry["pageBreakBefore"]])
@@ -83,7 +83,7 @@ class ResumeArtifacts(unittest.TestCase):
                 docx_text = compact(" ".join(docx_parts)).replace(" · ", " ")
                 html = ResumeParser()
                 html.feed((directory / "index.html").read_text())
-                html_text = compact(" ".join(html.parts))
+                html_text = compact(" ".join(html.parts)).replace(" · ", " ")
                 display = expected
                 for item in entry["contact"]:
                     display = display.replace(item["url"], item["label"], 1)
@@ -95,15 +95,18 @@ class ResumeArtifacts(unittest.TestCase):
                 self.assertEqual(docx_text, display)
                 self.assertEqual(html_text, display)
                 self.assertIsNone(forbidden.search(expected))
-                self.assertIn("Senior Data Engineer — Tata Consultancy Services", expected)
-                self.assertIn("Certifications (self-reported)", expected)
+                self.assertIn("Senior Data Engineer, Tata Consultancy Services", expected)
+                self.assertIn("Certifications", expected)
+                self.assertNotIn("self-reported", expected.lower())
                 self.assertRegex(expected, r"Professional Experience Senior Data Engineer")
                 self.assertNotIn("Selected Projects", expected)
-                self.assertLess(expected.index("Professional Experience"), expected.index("Technical Skills"))
+                self.assertLess(expected.index("Professional Experience"), expected.index("Certifications"))
+                self.assertLess(expected.index("Certifications"), expected.index("Skills"))
+                self.assertLess(expected.index("Skills"), expected.index("Technical Skills"))
                 self.assertIn("Infosys Limited Technology Analyst", expected)
                 self.assertEqual(expected.count("Infosys Limited"), 1)
                 self.assertGreaterEqual(len(entry["summaryBullets"]), 2)
-                self.assertIn("English — Duolingo English Test 140/160", expected)
+                self.assertIn("English — Duolingo - 140/160", expected)
                 for fact in private_facts:
                     self.assertNotIn(fact, expected)
         root = resumes.parent

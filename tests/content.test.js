@@ -22,12 +22,14 @@ test('each role has its own public route, evidence matrix, and résumé', () => 
     assert.match(experience[1].heading, /Larsen & Toubro/);
     assert.deepEqual(experience.slice(2).map(({ heading }) => heading.split(' — ')[0]),
       ['Technology Analyst', 'Senior System Engineer', 'System Engineer']);
-    assert.match(experience[0].heading, /Senior Data Engineer — Tata Consultancy Services/);
+    assert.match(experience[0].heading, /Senior Data Engineer, Tata Consultancy Services/);
     assert.deepEqual(experience[0].bullets, resumeWork(content.resume, variant.id));
     assert.ok(experience[0].bullets.length >= 6);
     assert.equal(variant.sections.some(([name]) => name === 'Selected Projects'), false);
+    const skillsSummary = variant.sections.find(([name]) => name === 'Skills')[1];
+    assert.equal(skillsSummary.length, 6);
     const skills = variant.sections.find(([name]) => name === 'Technical Skills')[1];
-    assert.equal(skills.length, 6);
+    assert.equal(skills.length, 4);
   }
 });
 
@@ -64,8 +66,8 @@ test('projection suppresses unverified titles, outcomes, credentials and private
     .map(({ heading }) => heading);
   assert.ok(variants.every((variant) => JSON.stringify(chronology(variant)) === JSON.stringify(chronology(variants[0]))));
   assert.doesNotMatch(text, /demo-private|Larsen|FinOps Specialist/i);
-  assert.match(text, /Senior Data Engineer — Tata Consultancy Services/);
-  assert.match(text, /Certifications \(self-reported\)/);
+  assert.match(text, /Senior Data Engineer, Tata Consultancy Services/);
+  assert.match(text, /"Certifications"/);
   assert.equal(result.history.experience.length, 2);
   copy.history.experience[0].verification = 'verified';
   copy.history.experience[0].title = 'Verified test title';

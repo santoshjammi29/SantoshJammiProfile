@@ -22,7 +22,7 @@ const articles = [
       ['Problem', 'Rebuilding a deployment artifact for UAT or production can bring in new inputs. An approval on a previous build then no longer identifies the bytes being released.'],
       ['Decision', 'Build once and record the digest. Pass an immutable version across Dev, Test, UAT and production. Set approval on the protected environment and capture the deployment payload digest, commit and change reference in the release record.'],
       ['Failure to test', 'Pass a different artifact to a later environment and verify promotion stops. Test a matching artifact with an approval missing for that environment. Approval in UAT should not count as production approval.'],
-      ['Recovery', 'A previously verified DACPAC or application artifact may be incompatible with the current database. Inspect schema drift and backward compatibility before choosing an application rollback. Select a reviewed roll-forward if state transitions cannot be safely reversed.'],
+      ['Recovery', 'A previously verified DACPAC or application artifact may be incompatible with the current database. Inspect schema drift and backward compatibility before choosing an application rollback. Use a reviewed roll-forward if state transitions cannot be safely reversed.'],
     ],
     reference: 'https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops',
   },
@@ -44,7 +44,7 @@ const articles = [
     category: 'AI data engineering', compatibility: 'Tenant-scoped retrieval and relevance evaluation patterns.',
     sections: [
       ['Problem', 'A high ranking score can mask missing evidence or retrieval from the wrong tenant. For regulated data, an irrelevant result and an unauthorized result require different responses.'],
-      ['Decision', 'Filter by tenant and select the latest document revision. A delete removes that document from the candidate list. Keep relevance labels outside the data indexed by the retriever. Calculate Recall@K, reciprocal rank and nDCG after filtering.'],
+      ['Decision', 'Filter by tenant and retrieve the latest document revision. A delete removes that document from the candidate list. Keep relevance labels outside the data indexed by the retriever. Calculate Recall@K, reciprocal rank and nDCG after filtering.'],
       ['Failure to test', 'Index a matching document for a second tenant and a matching deleted document for the first tenant. Neither should be returned. Verify a duplicate ID does not earn credit twice.'],
       ['Trade-off', 'A small labeled corpus is repeatable and easy to debug, while production authorization behavior and latency should be validated on approved representative data before release.'],
     ],

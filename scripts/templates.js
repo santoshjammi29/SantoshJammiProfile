@@ -13,7 +13,7 @@ export const header = (title, intro) => `<div class="page-intro"><h1>${html(titl
 export const section = (title, content, classes = '') => `<section class="section ${classes}"><h2>${html(title)}</h2>${content}</section>`;
 
 const nav = [
-  ['experience/', 'Experience'], ['roles/', 'Tracks'], ['blog/', 'Writing'], ['search/', 'Search'],
+  ['experience/', 'Experience'], ['roles/', 'Tracks'], ['skills/', 'Skills'], ['match/', 'Matcher'], ['blog/', 'Writing'], ['search/', 'Search'],
 ];
 
 const collections = {
@@ -84,7 +84,7 @@ ${structuredData ? `<script type="application/ld+json">${structuredData}</script
   </div>
 </header>
 <main class="wrap main" id="main">${breadcrumb}${body}</main>
-<footer class="site-footer"><div class="wrap footer-content"><p><strong>${html(profile.name)}</strong><br>${html(profile.identity)}</p><nav aria-label="Footer">${link(root + 'skills/', 'Skills')}${link(root + 'match/', 'Job matcher')}${link(root + 'contact/', 'Contact')}${link(root + 'privacy/', 'Privacy')}${link(root + 'changelog/', 'Changelog')}${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}</nav></div></footer>
+<footer class="site-footer"><div class="wrap footer-content"><p><strong>${html(profile.name)}</strong><br>${html(profile.identity)}</p><nav aria-label="Footer">${link(root + 'skills/', 'Skills')}${link(root + 'match/', 'Job matcher')}${link(root + 'recruiter/', 'Recruiter kit')}${link(root + 'contact/', 'Contact')}${link(root + 'privacy/', 'Privacy')}${link(root + 'changelog/', 'Changelog')}${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}</nav></div></footer>
 </body>
 </html>
 `;

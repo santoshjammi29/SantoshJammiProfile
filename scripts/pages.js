@@ -22,9 +22,8 @@ function skillCard(skill, root, role) {
 
 function employmentDetails(row, resume, open = false) {
   const title = row.title ?? (row.id === resume.employment ? resume.employmentTitle : null);
-  const label = row.verification === 'verified' ? 'Verified' : 'Owner-reported';
   return `<details${open ? ' open' : ''}><summary>${html(row.organization)} <span>${html(row.dates)}</span></summary>
-    <p>${title ? `<strong>${html(title)}</strong> · ` : ''}${label}</p>
+    ${title ? `<p><strong>${html(title)}</strong></p>` : ''}
     ${row.highlights?.length ? items(row.highlights) : ''}
     ${(resume.earlierRoles[row.id] ?? []).map((job) => `<h3>${html(job.title)}</h3>
       <p>${html(job.dates)} · ${html(job.location)}</p>${items(job.bullets)}`).join('')}</details>`;
@@ -33,101 +32,135 @@ function employmentDetails(row, resume, open = false) {
 function experiencePage({ history, resume }) {
   const current = history.experience.find(({ id }) => id === resume.employment);
   const highlights = resumeWork(resume, 'general');
-  return header('Professional experience', 'Career history and selected work from the public résumé.')
+  return header('Professional experience', 'Career chronology and enterprise delivery across Azure, Microsoft Fabric, and Databricks.')
     + section('Employment history', history.experience.map((row) => employmentDetails(row, resume, true)).join(''))
-    + (current ? section('Selected work at ' + current.organization,
-      '<p>These responsibilities and outcomes come from the owner-supplied résumé.</p>' + items(highlights)) : '')
+    + (current ? section('Key accomplishments at ' + current.organization,
+      '<p>Core engineering leadership, lakehouse delivery, FinOps, and governance outcomes.</p>' + items(highlights)) : '')
     + `<div class="hero-actions">${link('../resume/', 'Browse résumés', 'class="button primary"')}${link('../contact/', 'Contact', 'class="button secondary"')}</div>`;
 }
 
 function home({ profile, roles }) {
+  const pillars = [
+    ['Medallion Lakehouse & Delta', 'Bronze, Silver, and Gold pipelines managing 5TB+ data with PySpark CDC sequencing, ACID Delta MERGE, and Iceberg / UniForm.'],
+    ['Microsoft Fabric & Direct Lake', 'Zero-copy Direct Lake semantic models over OneLake shortcuts with F64 memory guardrails (25 GB ceiling) for executive BI.'],
+    ['Cloud FinOps & Compute Tuning', 'Reduced pipeline latency by 40% and lowered monthly cloud spend by sizing ADF from 32 to 8 DIUs and compacting Parquet files.'],
+    ['EU BFSI Governance & DataOps', 'Basel IV, IRB, and IFRS 9 lineage in Microsoft Purview with ODCS schema contracts, GDPR sovereignty, and 4-stage YAML CI/CD.'],
+  ];
   return `<section class="hero">
-  <div class="hero-main"><p class="kicker">${html(profile.name)}</p><h1>${html(profile.identity)}</h1><p class="hero-summary">${html(profile.summary)}</p><div class="hero-actions">${link('experience/', 'View experience', 'class="button primary"')}${link('resume/', 'View résumés', 'class="button secondary"')}</div></div>
-  <aside class="hero-aside" aria-label="Featured résumés">
-    <p class="hero-aside-title">Featured résumés</p>
+  <div class="hero-main"><p class="kicker">${html(profile.name)}</p><h1>${html(profile.identity)}</h1><p class="hero-summary">${html(profile.summary)}</p>
+    <ul class="hero-metrics" aria-label="Career highlights">
+      <li><strong>8+ Years</strong><span>Data &amp; Cloud Engineering</span></li>
+      <li><strong>5TB+ Estate</strong><span>Medallion Lakehouse</span></li>
+      <li><strong>40% Faster</strong><span>Cloud FinOps &amp; Tuning</span></li>
+      <li><strong>99.9% SLA</strong><span>EU BFSI Production</span></li>
+    </ul>
+    <div class="hero-actions">${link('resume/', 'Browse 9 résumés', 'class="button primary"')}${link('experience/', 'View experience', 'class="button secondary"')}</div></div>
+  <aside class="hero-aside" aria-label="Featured résumé editions">
+    <p class="hero-aside-title">Featured résumé editions</p>
     <ul>
       <li><span class="case-tag">ALL</span><div><strong><a href="resume/general/">General résumé</a></strong><span>End-to-end Azure &amp; Fabric delivery</span></div></li>
       <li><span class="case-tag">ARCH</span><div><strong><a href="resume/data-architect/">Technical Data Architect</a></strong><span>Regulated lakehouse &amp; FinOps design</span></div></li>
       <li><span class="case-tag">AI</span><div><strong><a href="resume/ai-data-engineer/">AI Data Engineer</a></strong><span>Governed retrieval &amp; RAG ingestion</span></div></li>
+      <li><span class="case-tag">BI</span><div><strong><a href="resume/analytics-engineer/">Analytics / Fabric Engineer</a></strong><span>Direct Lake &amp; semantic modeling</span></div></li>
     </ul>
   </aside>
 </section>
-<section class="section"><div class="section-heading"><div><h2>Primary career tracks</h2><p>Role-specific competencies and résumés.</p></div>${link('roles/', 'All eight tracks →')}</div><div class="grid role-grid career-cards">${roles.filter((role) => role.priority === 'primary').map((role) => roleCard(role, '')).join('')}</div></section>
-<section class="section callout"><div><h2>Review a job description</h2><p>Compare role requirements with the evidence in this portfolio. Pasted text stays in your browser.</p></div>${link('match/', 'Open job matcher', 'class="button secondary"')}</section>`;
+<section class="section"><div class="section-heading"><div><h2>Architectural focus</h2><p>Production capabilities across Azure, Databricks, and Microsoft Fabric.</p></div>${link('experience/', 'Full career history →')}</div>
+  <div class="grid impact-grid">${pillars.map(([title, copy]) => `<article class="card"><h3>${html(title)}</h3><p>${html(copy)}</p></article>`).join('')}</div></section>
+<section class="section"><div class="section-heading"><div><h2>Primary career tracks</h2><p>Role-specific competencies, interview guides, and tailored résumés.</p></div>${link('roles/', 'All eight tracks →')}</div><div class="grid role-grid career-cards">${roles.filter((role) => role.priority === 'primary').map((role) => roleCard(role, '')).join('')}</div></section>
+<section class="section callout"><div><h2>Review a job description</h2><p>Compare role requirements against documented skills and experience. Pasted text stays in your browser.</p></div>${link('match/', 'Open job matcher', 'class="button secondary"')}</section>`;
 }
 
 function rolePage(data, role) {
   const root = '../../';
   const history = data.history.experience.filter((row) => role.experience.includes(row.id));
-  const certs = data.history.certifications.filter((row) => role.credentials.includes(row.id));
+  const variant = data.resume.variants[role.id];
+  const roleCerts = variant.credentials.map((id) => `${data.resume.credentialNames[id]} (${id.toUpperCase()})`);
   const interview = role.interview.map(({ question, outline }) => `<details><summary>${html(question)}</summary><p>${html(outline)}</p></details>`).join('');
   const matrix = Object.entries(role.groups).map(([group, ids]) =>
     `<details class="matrix-group"><summary>${html(group)} <span>${ids.length} skills</span></summary><div class="skill-grid">${ids.map((id) => skillCard(data.skills.find((skill) => skill.id === id), root, role)).join('')}</div></details>`).join('');
   return header(role.name, role.headline)
     + `<p class="lede">${html(role.summary)}</p><p>${html(role.description)}</p><div class="hero-actions">${link(root + route('resume', role.id), 'Open role résumé', `class="button primary" ${newTab}`)}${link(root + `match/?role=${role.id}`, 'Match a job description', 'class="button secondary"')}${link(root + route('recruiter', role.id), 'Open recruiter brief', 'class="button secondary"')}</div>`
-    + section('Responsibilities', items(role.responsibilities))
-    + section('Competency matrix', `<p>Core and complementary skills for this target track. Each entry shows its evidence level and searchable terminology.</p>${matrix}`)
+    + `<div class="role-overview-grid">${section('Responsibilities', items(role.responsibilities), 'overview-card')}${section('Certifications & study paths', `<h3>Relevant credentials</h3>${items(roleCerts)}<h3>Target certification paths</h3><ul>${role.certificationTargets.map(({ name, url }) => `<li>${link(url, name)}</li>`).join('')}</ul>`, 'overview-card')}</div>`
+    + section('Competency matrix', `<p>Core and complementary skills for this target track.</p>${matrix}`)
     + section('Professional timeline', history.map((row) => employmentDetails(row, data.resume)).join('') + `<p>${link(root + 'experience/', 'View full experience')}</p>`)
-    + section('Credential mapping', `<h3>Published credentials</h3>${certs.length ? `<ul>${certs.map((row) => `<li>${link(row.url, row.name)}</li>`).join('')}</ul>` : '<p>Issuer verification is pending.</p>'}
-      <h3>Relevant study and certification paths</h3><ul>${role.certificationTargets.map(({ name, url }) => `<li>${link(url, name)}</li>`).join('')}</ul>`)
     + section('Interview preparation', interview)
-    + section('Learning roadmap', items(role.roadmap, 'ol') + `<p><strong>Development priority</strong> ${html(role.gap)}</p>`)
+    + section('Learning roadmap', items(role.roadmap, 'ol') + `<p><strong>Development priority:</strong> ${html(role.gap)}</p>`)
     + section('LinkedIn draft', role.linkedin.headlines.map((line) => copyBlock(line, 'Copy LinkedIn headline')).join('') + copyBlock(role.linkedin.about, 'Copy LinkedIn About'));
 }
 
 function recruiterRole(data, role, variant) {
   const root = '../../';
-  const selection = data.resume.variants[role.id];
+  const currentVariant = data.resume.variants[role.id];
   const employment = data.history.experience.filter(({ id }) => role.experience.includes(id));
-  const verifiedCredentials = data.history.certifications.filter(({ id }) => role.credentials.includes(id));
+  const roleCerts = currentVariant.credentials.map((id) => `${data.resume.credentialNames[id]} (${id.toUpperCase()})`);
   return header('Hiring for ' + role.name, variant.summary)
     + `<div class="hero-actions">
       ${link(root + route('resume', role.id), 'View résumé', 'class="button primary"')}
       ${link(root + route('resume', role.id) + 'resume.pdf', 'Download PDF', 'class="button secondary" download')}
       ${link(data.profile.linkedin, 'Contact on LinkedIn', 'class="button secondary"')}</div>`
-    + section('Relevant competencies', items(selection.competencies))
-    + section('Selected professional work', '<p>These examples come from the owner-supplied résumé.</p>'
-      + items(resumeWork(data.resume, role.id)))
+    + section('Relevant competencies', items(currentVariant.competencies))
+    + section('Key accomplishments', items(resumeWork(data.resume, role.id)))
     + (employment.length ? section('Career history', employment.map((row) => employmentDetails(row, data.resume)).join('')) : '')
-    + (verifiedCredentials.length ? section('Verified credentials',
-      '<ul>' + verifiedCredentials.map(({ url, name }) => '<li>' + link(url, name) + '</li>').join('') + '</ul>') : '')
+    + (roleCerts.length ? section('Certifications', items(roleCerts)) : '')
     + `<p>${link(root + route('roles', role.id), 'Explore the competency matrix and interview questions')}</p>`;
 }
 
 function resumeLine(value, emphasize) {
-  const separator = value.indexOf(' — ');
-  return emphasize && separator > 0
-    ? `<strong>${html(value.slice(0, separator))}</strong>${html(value.slice(separator))}`
+  if (!emphasize) return html(value);
+  const colon = value.indexOf(': ');
+  const dash = value.indexOf(' — ');
+  if (colon > 0 && (dash === -1 || colon < dash)) {
+    return `<strong>${html(value.slice(0, colon + 1))}</strong>${html(value.slice(colon + 1))}`;
+  }
+  return dash > 0
+    ? `<strong>${html(value.slice(0, dash))}</strong>${html(value.slice(dash))}`
     : html(value);
 }
 
-export function resumePage(variant, root) {
+export function resumePage(variant, root, allVariants = []) {
   const list = (values, emphasize = false) => `<ul>${values.map((value) => `<li>${resumeLine(value, emphasize)}</li>`).join('')}</ul>`;
+  const switcher = allVariants.length ? `<nav class="resume-switcher" aria-label="Switch résumé edition">${allVariants.map((item) =>
+    link(root + route('resume', item.id), item.id === 'general' ? 'General' : item.label, item.id === variant.id ? 'aria-current="page"' : '')).join('')}</nav>` : '';
   const blocks = variant.sections.map(([title, values, type]) => {
     let body;
     if (type === 'groups') {
       body = values.map(({ heading, employer, nested, detail, bullets, url }) => {
-        const separator = title === 'Professional Experience' && !nested ? heading.indexOf(' — ') : -1;
+        const separator = !nested ? heading.indexOf(', ') : -1;
         const headingText = separator > 0
-          ? `${html(heading.slice(0, separator + 3))}<em>${html(heading.slice(separator + 3))}</em>`
+          ? `${html(heading.slice(0, separator + 2))}<em>${html(heading.slice(separator + 2))}</em>`
           : html(heading);
         return `${employer ? `<h3 class="resume-employer">${html(employer)}</h3>` : ''}
           <div class="resume-group${nested ? ' resume-nested' : ''}">
           <div class="resume-job-heading"><h3>${headingText}</h3>${detail ? `<p>${detail.split('\n').map((line) => `<span>${html(line)}</span>`).join('')}</p>` : ''}</div>
-          ${list(bullets, title === 'Professional Experience')}${url ? `<p class="resume-project-link">${link(url, url)}</p>` : ''}</div>`;
+          ${bullets.length ? list(bullets, title === 'Professional Experience') : ''}${url ? `<p class="resume-project-link">${link(url, url)}</p>` : ''}</div>`;
       }).join('');
     } else if (type === 'credentials' || type === 'skills') {
       body = `<div class="resume-grid resume-grid-${type}">${values.map((value) => {
         const separator = value.indexOf(' — ');
         return `<div><strong>${html(value.slice(0, separator))}</strong><p>${html(value.slice(separator + 3))}</p></div>`;
       }).join('')}</div>`;
+    } else if (type === 'prose') {
+      body = `<p class="resume-skills-prose">${values.map((value) => {
+        const separator = value.indexOf(' — ');
+        return separator > 0
+          ? `<strong>${html(value.slice(0, separator))}</strong>${html(value.slice(separator))}`
+          : html(value);
+      }).join(' ')}</p>`;
+    } else if (type === 'inline') {
+      body = `<p class="resume-inline-list">${values.map((value) => {
+        const separator = value.indexOf(' — ');
+        return separator > 0
+          ? `<strong>${html(value.slice(0, separator))}</strong>${html(value.slice(separator, separator + 3))}<em>${html(value.slice(separator + 3))}</em>`
+          : `<strong>${html(value)}</strong>`;
+      }).join(' · ')}</p>`;
     } else {
       body = values.map((value) => `<p>${html(value)}</p>`).join('');
     }
     return `<section class="resume-section${title === variant.pageBreakBefore ? ' resume-page-break' : ''}">
       <h2>${html(title)}</h2>${body}</section>`;
   }).join('');
-  return `<div class="resume-tools" role="group" aria-label="Résumé download and print options">
+  return `${switcher}<div class="resume-tools" role="group" aria-label="Résumé download and print options">
   ${resumeFormats(root, variant.id)}<button type="button" data-print class="quiet">Print résumé</button></div>
 <article class="resume-sheet">
 <header class="resume-heading"><div class="resume-title-line"><h1>${html(variant.name)}</h1><p class="resume-headline">${html(variant.headline)}</p></div>
@@ -143,7 +176,7 @@ export function pages(data, variants, recruiter) {
   const result = [];
   const add = (path, title, description, body, accent) => result.push({ path, title, description, body, accent });
   add('', profile.identity, profile.summary, home(data));
-  add('experience/', 'Professional experience', 'Review career history and selected professional work.', experiencePage(data));
+  add('experience/', 'Professional experience', 'Review career history and enterprise delivery outcomes.', experiencePage(data));
   add('privacy/', 'Privacy', 'How the portfolio handles job descriptions, browser preferences and external links.', privacyPage());
   add('changelog/', 'Changelog', 'Review major portfolio releases.', changelogPage());
   const knowledge = knowledgePages();
@@ -165,9 +198,9 @@ export function pages(data, variants, recruiter) {
         <li>${link(url + 'resume.docx', 'DOCX', `download="${resumeFilename(variant.id, 'docx')}" aria-label="${html(variant.label)} DOCX"`)}</li></ul>`;
       return card(variant.label, url, variant.summary, variant.positioning, downloads, `data-accent="${variant.accent}"`, newTab);
     }).join('')}</div>`);
-  for (const variant of variants) add(route('resume', variant.id), `${variant.label} résumé`.replace('résumé résumé', 'résumé'), variant.summary, resumePage(variant, '../../'), variant.accent);
-  add('blog/', 'Technical writing', 'Explore engineering notes and the Modern Data Engineer learning portal.',
-    header('Technical writing', 'Architecture notes and engineering deep dives from the portfolio.')
+  for (const variant of variants) add(route('resume', variant.id), `${variant.label} résumé`.replace('résumé résumé', 'résumé'), variant.summary, resumePage(variant, '../../', variants), variant.accent);
+  add('blog/', 'Technical writing', 'Explore technical articles and the Modern Data Engineer learning portal.',
+    header('Technical writing', 'Architecture articles and engineering deep dives from the portfolio.')
     + section('Articles', `<div class="grid">${knowledge.map((article) => card(article.title, '../' + article.path, article.description, 'Article')).join('')}</div>`)
     + section('Learning portal', `<p>${link(profile.writing, 'Modern Data Engineer')}</p>`));
   add('contact/', 'Contact', 'Connect with Santosh Jammi for engineering work and open-source collaboration.',
@@ -189,11 +222,11 @@ export function pages(data, variants, recruiter) {
   add('search/', 'Search the portfolio', 'Search role pages, skills, articles and résumés.',
     header('Search the portfolio', 'Find experience, a track, skill, or résumé.')
     + controls('Search the portfolio', '')
-    + `<div class="grid" data-filter-list>${card('Professional experience', '../experience/', 'Career history and selected work in data platforms and DataOps.', '', '', 'data-filter-item')}${knowledge
+    + `<div class="grid" data-filter-list>${card('Professional experience', '../experience/', 'Career history and enterprise outcomes in data platforms and DataOps.', '', '', 'data-filter-item')}${knowledge
       .map(({ path, title, description }) => card(title, '../' + path, description, '', '', 'data-filter-item')).join('')}
       ${roles.map((role) => roleCard(role, '../')).join('')}${variants.map((variant) => card(variant.label, '../' + route('resume', variant.id), variant.summary, 'Résumé', '', 'data-filter-item', newTab)).join('')}${skills.map((skill) => skillCard(skill, '../')).join('')}</div>`);
-  add('match/', 'Job description matcher', 'Compare requirements with documented engineering evidence on this device.',
-    header('Job description matcher', 'A heuristic comparison against this portfolio’s evidence. Pasted job descriptions stay in your browser.')
+  add('match/', 'Job description matcher', 'Compare requirements with documented engineering skills on this device.',
+    header('Job description matcher', 'Compare role requirements against documented engineering skills and experience. Pasted job descriptions stay in your browser.')
     + `<form id="match-form" class="match-form"><fieldset disabled>${select('target', 'Target track', [['auto', 'Suggest a track automatically'], ...roleChoices]).replace('<option value="">All</option>', '')}
 <label>Job description<textarea name="description" rows="10" maxlength="30000" required placeholder="Paste the role responsibilities and qualifications"></textarea></label>
 <button class="button primary" type="submit">Compare requirements</button></fieldset><p id="match-status" role="status"></p></form><div id="match-results"></div><noscript><p>Enable JavaScript to compare requirements locally.</p></noscript>`);

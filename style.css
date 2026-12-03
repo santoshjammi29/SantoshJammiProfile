@@ -83,7 +83,7 @@ button:disabled { cursor: wait; }
   transform: translateY(-150%);
 }
 .skip:focus { transform: translateY(0); }
-.site-header { background: var(--surface); border-bottom: 1px solid var(--stroke); }
+.site-header { position: sticky; top: 0; z-index: 4; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--stroke); }
 .bar { min-height: 73px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 750; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .brand span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #244568; color: #fff; font-size: .84rem; letter-spacing: -.04em; }
@@ -122,6 +122,10 @@ button:disabled { cursor: wait; }
 .hero .kicker { color: #9be0cc; }
 .hero h1, .page-intro h1 { margin: 0; line-height: 1.03; letter-spacing: -.052em; font-size: clamp(2.45rem, 5.8vw, 5.05rem); font-weight: 770; max-width: 14ch; }
 .hero-summary { color: var(--hero-soft); font-size: clamp(1rem, 2vw, 1.19rem); max-width: 44ch; margin: 21px 0 0; }
+.hero-metrics { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 22px 0 0; }
+.hero-metrics li { padding: 10px 12px; border: 1px solid var(--hero-line); border-radius: 10px; background: var(--hero-inset); }
+.hero-metrics strong { display: block; color: #a9e5d5; font-size: .98rem; line-height: 1.25; }
+.hero-metrics span { display: block; color: var(--hero-soft); font-size: .78rem; margin-top: 2px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border-radius: 9px; border: 1px solid var(--stroke); font-weight: 720; text-decoration: none; }
 .primary { background: #254e79; color: #fff; border-color: #254e79; }
@@ -157,6 +161,11 @@ button:disabled { cursor: wait; }
 .section-heading p { margin: 0; color: var(--soft); }
 .section-heading > a { font-weight: 700; font-size: .9rem; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.impact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.role-overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(24px, 4vw, 40px); }
+.role-overview-grid .overview-card { margin-top: 0; padding: 20px; border: 1px solid var(--stroke); border-radius: var(--radius); background: var(--surface); }
+.role-overview-grid .overview-card h2 { font-size: 1.2rem; margin-bottom: 10px; }
+.role-overview-grid .overview-card h3 { font-size: .95rem; margin: 14px 0 6px; color: var(--accent); }
 .role-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .card { position: relative; min-width: 0; padding: 20px; border: 1px solid var(--stroke); border-radius: var(--radius); background: var(--surface); }
 .card:hover { border-color: var(--accent); }
@@ -238,6 +247,10 @@ summary span { margin-left: 8px; font-weight: 460; color: var(--soft); }
   background: var(--surface);
   font-weight: 720;
 }
+.resume-switcher { max-width: 930px; margin: 0 auto 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.resume-switcher a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border: 1px solid var(--stroke); border-radius: 999px; background: var(--surface); color: var(--soft); font-size: .83rem; font-weight: 650; text-decoration: none; }
+.resume-switcher a:hover { border-color: var(--accent); color: var(--accent); }
+.resume-switcher a[aria-current="page"] { background: var(--accent-wash); border-color: var(--accent); color: var(--accent); }
 .resume-tools { max-width: 930px; margin: 0 auto 14px; display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
 .resume-tools ul { margin: 0; gap: 6px; }
 .resume-tools li:first-child a { color: var(--accent); background: var(--accent-wash); border-color: transparent; }
@@ -272,6 +285,8 @@ summary span { margin-left: 8px; font-weight: 460; color: var(--soft); }
 .resume-grid strong { display: block; line-height: 1.25; }
 .resume-grid p { margin: 2px 0 0; }
 .resume-grid-credentials p { font-style: italic; }
+.resume-skills-prose { line-height: 1.62; }
+.resume-inline-list em { font-style: italic; }
 .resume-employer { margin: .85rem 0 .3rem; font-size: 1rem; }
 .resume-nested { padding-inline-start: .85rem; border-inline-start: 1px solid var(--stroke); }
 .resume-job-heading h3 em { font-weight: 500; }
@@ -306,11 +321,12 @@ summary span { margin-left: 8px; font-weight: 460; color: var(--soft); }
   .main-nav a { padding: 7px 3px; }
   .main { padding-block: 20px 40px; }
   .hero { grid-template-columns: minmax(0, 1fr); border-radius: 17px; }
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-aside { padding: 15px 18px; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid, .role-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
-  .grid, .skill-grid, .match-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid, .impact-grid, .role-overview-grid, .skill-grid, .match-grid { grid-template-columns: minmax(0, 1fr); }
   .brand { gap: 6px; font-size: .91rem; }
   .nav-resume, .menu-toggle { padding-inline: 8px; }
   .theme-toggle { min-width: 36px; padding-inline: 7px; }
@@ -322,7 +338,7 @@ summary span { margin-left: 8px; font-weight: 460; color: var(--soft); }
 @media print {
   @page { size: A4; margin: 11mm; }
   body { color: #151d25; background: #fff; font-size: 9.5pt; line-height: 1.19; }
-  .site-header, .site-footer, .skip, .breadcrumb, .resume-tools, .clipboard-status { display: none !important; }
+  .site-header, .site-footer, .skip, .breadcrumb, .resume-switcher, .resume-tools, .clipboard-status { display: none !important; }
   .wrap { width: 100%; padding: 0; }
   .resume-sheet { --ink: #15283d; --soft: #415166; color: #151d25; background: #fff; border: 0; border-radius: 0; padding: 0; max-width: none; box-shadow: none; }
   .resume-heading { margin-bottom: 6pt; }

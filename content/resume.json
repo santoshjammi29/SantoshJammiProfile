@@ -1,5 +1,5 @@
 {
-  "source": "Owner-supplied FlowCV résumé and verified career profile, 3 December 2026",
+  "source": "FlowCV canonical career profile, 3 December 2026",
   "employment": "tcs",
   "employmentTitle": "Senior Data Engineer",
   "certifications": [
@@ -11,27 +11,33 @@
     "az-900"
   ],
   "highlights": {
-    "leadership": "Technical & onsite leadership — Primary technical POC for onsite Product Owners and Architects; led discovery and offshore delivery for 5+ senior engineers with zero schedule slippage.",
-    "cutover": "Netherlands onsite cutover — Led onsite technical execution in the Netherlands (Q4 2024), coordinating dependency sequencing, release risk, and production cutover runbooks across engineering and product teams.",
-    "lakehouse": "Medallion lakehouse & open formats — Designed Bronze, Silver, and Gold pipelines across a 5 TB+ EU banking estate on Azure, Databricks, and Fabric with PySpark CDC sequencing, ACID Delta MERGE, and Iceberg / UniForm interoperability.",
-    "ingestion": "Batch & CDC pipelines — Built resilient batch and change data capture (CDC) pipelines in Azure Data Factory, PySpark, and ADLS Gen2 with primary-key/timestamp windowing, automated retries, and Self-Hosted Integration Runtimes.",
-    "performance": "Cloud FinOps & compute tuning — Cut pipeline latency by 40% and lowered monthly cloud spend by downsizing ADF Mapping Data Flows from 32 to 8 DIUs, tuning IR concurrency, and compacting ADLS Gen2 Parquet files.",
-    "fabric": "Microsoft Fabric Direct Lake & BI — Built zero-copy Direct Lake semantic models over OneLake shortcuts, enforcing F64 memory guardrails (25 GB ceiling) to eliminate refresh failures and deliver sub-second executive dashboards.",
-    "ai": "Enterprise GenAI & RAG pipelines — Engineered automated document preparation, chunking, and embedding pipelines for Azure AI Search and Azure OpenAI RAG workloads with semantic caching and GDPR access controls.",
-    "contracts": "Data contracts & schema quarantine — Enforced Open Data Contract Standard (ODCS) validation before Bronze ingestion, routing schema drift to dead-letter quarantine to protect curated datasets and 99.9% platform SLAs.",
-    "release": "Azure DevOps CI/CD automation — Automated multi-stage Azure DevOps YAML pipelines across Dev, QA, UAT, and Production with PR approvals, build validation, Key Vault integration, and documented rollback playbooks.",
-    "regulatory": "EU banking & regulatory lineage — Built auditable pipelines for Basel IV capital calculations, IRB credit-risk updates, and IFRS 9 reporting with Microsoft Purview lineage and strict GDPR data sovereignty."
+    "leadership": "Onsite Leadership: Primary technical point of contact for Product Owners and Architects. Facilitated requirement discovery, managed offshore delivery of 5+ engineers, and ensured zero schedule slippage.",
+    "cutover": "Netherlands Cutover: Led onsite technical execution in the Netherlands (Q4 2024), coordinating dependency sequencing, release risk, and production cutover runbooks across engineering and product teams.",
+    "lakehouse": "Lakehouse and Idempotency: Designed a robust Medallion Architecture (Bronze/Silver/Gold) managing 5TB+ data across Azure, Databricks, and Fabric. Implemented idempotent ETL, PySpark CDC sequencing, Delta MERGE, and Iceberg / UniForm to ensure 100% consistency.",
+    "ingestion": "Batch & CDC Pipelines: Built resilient batch and change data capture (CDC) pipelines in Azure Data Factory, PySpark, and ADLS Gen2 with primary-key/timestamp windowing, automated retries, and Self-Hosted Integration Runtimes.",
+    "performance": "Cloud FinOps: Led compute optimization (32 to 8 DIUs, Parallelism), compacted ADLS Gen2 Parquet files, and resolved Integration Runtime bottlenecks, reducing data latency by 40% and delivering significant cloud cost savings.",
+    "fabric": "Fabric and Power BI: Architected resilient Microsoft Fabric Direct Lake semantic models over OneLake, managing F64 capacity guardrails (25 GB threshold) to eliminate refresh failures and ensure high availability for C-level dashboards.",
+    "ai": "GenAI & RAG Pipelines: Engineered automated data preparation, document chunking, and embedding ingestion pipelines for Azure AI Search and Azure OpenAI RAG workloads with semantic caching and GDPR access controls.",
+    "contracts": "Data Contracts & Quarantine: Enforced Open Data Contract Standard (ODCS) schema checks ahead of Bronze ingestion, routing breaking schema drift to dead-letter quarantine to protect curated datasets and 99.9% platform SLAs.",
+    "release": "DevOps and Schema Evolution: Automated multi-stage CI/CD via Azure DevOps YAML across Dev, QA, UAT, and Production with PR approvals, Key Vault secrets, rollback strategies, and schema evolution governance.",
+    "regulatory": "EU Banking & Lineage: Built auditable data preparation pipelines for Basel IV capital calculations, IRB credit-risk updates, and IFRS 9 reporting with Microsoft Purview lineage and strict GDPR data sovereignty."
   },
   "variants": {
     "general": {
-      "summary": "Senior Data Engineer and Technical Lead with 8+ years of experience, including 5+ years leading engineering squads and direct stakeholder engagements. Designs scalable Medallion Lakehouse platforms across 5 TB+ estates on Microsoft Azure, Microsoft Fabric (DP-600), and Azure Databricks. Specializes in Cloud FinOps, reducing pipeline latency by 40% through ADF DIU right-sizing (32 to 8 DIUs), Parquet compaction, and Fabric F64 Direct Lake tuning. Delivers EU banking platforms for Basel IV, IRB, and IFRS 9 with GDPR compliance, Purview lineage, and automated 4-stage Azure DevOps CI/CD.",
+      "summary": "Strategic Lead Data Engineer with 8+ years of experience and a proven 5-year track record of leading high-performance engineering teams and managing direct stakeholder engagements. Expert in designing scalable Medallion Lakehouse architectures across 5TB+ estates on Microsoft Azure, Microsoft Fabric (DP-600), and Azure Databricks. Specializes in Cloud FinOps, reducing data latency by 40% and cutting cloud spend through ADF compute tuning (32 to 8 DIUs), Parquet compaction, and Fabric F64 capacity governance. Deep domain expertise in the EU BFSI sector, ensuring strict GDPR compliance, Purview lineage, and Basel IV / IFRS 9 readiness with 99.9% system reliability.",
+      "skillsSummary": [
+        "Data Modeling & Warehousing — Dimensional Modeling (Kimball, Inmon), Data Vault 2.0, Star/Snowflake Schemas, SCD Type 1 & 2, Medallion Architecture.",
+        "ETL/ELT & Data Pipelines — ADF (Mapping Data Flows, Activities, Triggers), PySpark, Apache Airflow, CDC Sequencing, Idempotent Pipeline Design.",
+        "Databases — Azure SQL Database, SQL Server, Azure Cosmos DB, T-SQL (Advanced), Query Optimization, Stored Procedures, Indexing, Performance Tuning.",
+        "Cloud Platform (Azure) — Microsoft Fabric (OneLake, Direct Lake, F64), Azure Databricks, ADLS Gen2, Azure Synapse Analytics, Azure Monitor, KQL, ARM Templates.",
+        "DevOps & Governance — Azure DevOps, Multi-Stage YAML, Git, CI/CD, Azure Key Vault, Microsoft Purview, ODCS Data Contracts, GDPR, Data Quality.",
+        "Leadership & Delivery — Agile Methodologies (Scrum, Kanban), Solution Design, Data Architecture, Technical Leadership, Offshore Squad Management, Stakeholder Alignment."
+      ],
       "competencies": [
-        "Microsoft Fabric & Azure Platform — Microsoft Fabric (DP-600), OneLake & Shortcuts, Direct Lake Mode, F64 Capacity Planning, Azure Data Factory (ADF), ADLS Gen2, Azure Synapse Analytics, Azure SQL, Azure Monitor / KQL.",
-        "Lakehouse, Spark & Big Data — Azure Databricks, Apache Spark, PySpark, Delta Lake (ACID MERGE INTO, Liquid Clustering, Time Travel, OPTIMIZE/VACUUM), Apache Iceberg / UniForm, Parquet Compaction, Batch & CDC Ingestion.",
-        "Data Modeling & Analytics — Medallion Architecture (Bronze/Silver/Gold), Kimball Dimensional Modeling, Star & Snowflake Schemas, Slowly Changing Dimensions (SCD Type 1 & 2), Power BI (PL-300), DAX, Row-Level Security (RLS).",
-        "Cloud FinOps & Performance — ADF DIU & Parallelism Sizing (32 to 8 DIUs), Self-Hosted Integration Runtime Tuning, Small File Elimination, Fabric Capacity Unit Smoothing, T-SQL Query & Index Optimization.",
-        "GenAI & Search Readiness — Azure OpenAI Integration, Azure AI Search Vector Ingestion, Document Chunking & Embedding Prep, Semantic Caching, Microsoft Fabric Copilot Readiness, Metadata Lineage.",
-        "DataOps, Security & Governance — Azure DevOps Multi-Stage YAML CI/CD, Git Branch Policies, Azure Key Vault, ODCS Data Contracts, Microsoft Purview Audit Lineage, GDPR, Basel IV / IRB / IFRS 9 Compliance."
+        "Core Architecture — Medallion Architecture, Data Mesh, Cloud FinOps, Disaster Recovery (DR), Governance, Stakeholder Management.",
+        "DevOps & Code — Azure DevOps, CI/CD (YAML), Git Branching, Automated Rollbacks, Key Vault, Schema Evolution.",
+        "Big Data & Azure Cloud — Synapse, ADF, Stream Analytics, ADLS Gen2, Azure Databricks, PySpark, Delta Lake, Event Hubs, Azure SQL.",
+        "Modern Stack — Microsoft Fabric (OneLake, Direct Lake), Apache Iceberg / UniForm, Azure OpenAI & AI Search, Power BI, DAX."
       ],
       "priorities": [
         "leadership",
@@ -51,20 +57,26 @@
         "az-900"
       ],
       "wording": {
-        "leadership": "Onsite technical leadership — Primary technical contact for Product Owners and Architects; led discovery and an onshore/offshore squad of 5+ engineers, directing the Q4 2024 Netherlands banking cutover.",
-        "lakehouse": "Medallion lakehouse & open formats — Designed Bronze, Silver, and Gold pipelines across a 5 TB+ EU banking estate on Azure and Fabric using PySpark CDC sequencing, ACID Delta MERGE, and Iceberg / UniForm.",
-        "performance": "Cloud FinOps & latency reduction — Cut ADF Mapping Data Flow compute from 32 to 8 DIUs, tuned IR concurrency, and compacted ADLS Gen2 Parquet files, cutting latency by 40% and lowering cloud spend."
+        "leadership": "Onsite Leadership: Primary technical point of contact for Product Owners and Architects. Facilitated requirement discovery, managed offshore delivery of 5+ engineers, led Q4 2024 Netherlands cutover, and ensured zero schedule slippage.",
+        "lakehouse": "Lakehouse and Idempotency: Designed a robust Medallion Architecture (Bronze/Silver/Gold) managing 5TB+ data across Azure and Fabric. Implemented idempotent ETL, PySpark CDC sequencing, Delta MERGE, and Iceberg / UniForm for 100% consistency.",
+        "performance": "Cloud FinOps: Led compute optimization (32 to 8 DIUs, Parallelism), compacted ADLS Gen2 Parquet files, and resolved Integration Runtime bottlenecks, reducing data latency by 40% and delivering significant cloud cost savings."
       }
     },
     "senior-data-engineer": {
-      "summary": "Senior Data Engineer with 8+ years of experience building fault-tolerant, idempotent batch and CDC pipelines for regulated enterprise workloads. Expert in PySpark, Azure Data Factory, SQL, and Delta Lake, deterministically sequencing late updates and deletes across 5 TB+ Medallion estates. Slashed ADF compute from 32 to 8 DIUs and reduced latency by 40% through Parquet compaction, Liquid Clustering, and Integration Runtime tuning. Experienced technical lead managing 5+ engineer squads, ODCS schema contracts, and EU banking production cutovers.",
+      "summary": "Senior Data Engineer with 8+ years of experience building fault-tolerant, idempotent batch and CDC data pipelines for regulated enterprise workloads. Expert in PySpark, Azure Data Factory, SQL, and Delta Lake, deterministically sequencing late-arriving updates and deletes across 5TB+ Medallion estates. Specializes in Cloud FinOps and storage internals, downsizing ADF compute from 32 to 8 DIUs and cutting pipeline latency by 40% via Parquet compaction and Liquid Clustering. Experienced technical lead managing 5+ engineer squads, ODCS schema contracts, and production cutovers in EU banking.",
+      "skillsSummary": [
+        "Ingestion & Orchestration — Azure Data Factory (Mapping Data Flows, Self-Hosted IR), PySpark, Batch & CDC Ingestion, Incremental Watermarking, Retry & Backfill Design.",
+        "Lakehouse & Storage — Delta Lake (ACID MERGE INTO, Time Travel, Liquid Clustering, Z-Ordering, OPTIMIZE/VACUUM), Apache Iceberg / UniForm, ADLS Gen2, Parquet Compaction.",
+        "SQL & Data Modeling — Advanced T-SQL, ANSI SQL, Window Functions, Stored Procedures, Index Tuning, Kimball Dimensional Modeling, Star/Snowflake Schemas, SCD Type 2.",
+        "Reliability & Contracts — Idempotent Pipeline Design, Deterministic CDC Sequencing, Tombstone Retention, ODCS Data Contracts, Dead-Letter Quarantine, Automated Reconciliation.",
+        "FinOps & Performance — ADF DIU & Parallelism Tuning (32 to 8 DIUs), Spark Partition & Shuffle Tuning, Memory Management, Small File Remediation, SLA Monitoring.",
+        "DataOps & Governance — Azure DevOps Multi-Stage YAML CI/CD, Git Branch Policies, Azure Key Vault, Microsoft Purview Audit Lineage, GDPR, Basel IV & IFRS 9 Pipelines."
+      ],
       "competencies": [
-        "Ingestion & Orchestration — Azure Data Factory (ADF), Mapping Data Flows, Self-Hosted Integration Runtimes, PySpark, Batch & CDC Ingestion, Incremental Watermarking, Automated Retry & Backfill Design.",
-        "Lakehouse & Storage Internals — Delta Lake (ACID MERGE INTO, Time Travel, Liquid Clustering, Z-Ordering, OPTIMIZE/VACUUM), Apache Iceberg / UniForm, ADLS Gen2, Parquet Compaction & Small File Remediation.",
-        "SQL & Data Modeling — Advanced T-SQL, ANSI SQL, Window Functions, Stored Procedure & Index Tuning, Kimball Dimensional Modeling, Star & Snowflake Schemas, Slowly Changing Dimensions (SCD Type 1 & 2).",
-        "Reliability & Data Quality — Idempotent Pipeline Design, Deterministic CDC Ordering, Tombstone Retention, ODCS Data Contracts, Dead-Letter Quarantine, Automated Reconciliation & Data Cleansing.",
-        "FinOps & Performance Tuning — ADF DIU & Parallelism Optimization (32 to 8 DIUs), Spark Partition & Shuffle Tuning, Executor Memory Management, SLA Monitoring, Fabric F64 Capacity Guardrails.",
-        "DataOps & Governance — Azure DevOps Multi-Stage YAML CI/CD, Git Branch Policies, Azure Key Vault, Microsoft Purview Audit Lineage, GDPR Data Sovereignty, Basel IV & IFRS 9 Regulatory Pipelines."
+        "Pipeline Engineering — Azure Data Factory, PySpark, Batch & CDC Ingestion, Idempotency, Retry & Backfill Design.",
+        "Lakehouse & SQL — Delta Lake, ACID MERGE INTO, Liquid Clustering, ADLS Gen2, Advanced T-SQL, Kimball Modeling.",
+        "Performance & FinOps — DIU Right-Sizing (32 to 8), Parquet Compaction, Integration Runtime Tuning, Spark Partitioning.",
+        "Reliability & DataOps — ODCS Data Contracts, Schema Quarantine, Azure DevOps YAML CI/CD, Purview Lineage, GDPR."
       ],
       "priorities": [
         "lakehouse",
@@ -84,19 +96,25 @@
         "ai-900"
       ],
       "wording": {
-        "lakehouse": "Lakehouse engineering & CDC ordering — Sequenced late-arriving CDC events and deletes by primary key and timestamp in PySpark ahead of ACID Delta MERGE across a 5 TB+ Medallion estate on Azure and Fabric.",
-        "contracts": "Data contracts & schema quarantine — Enforced Open Data Contract Standard (ODCS) checks before Bronze ingestion, routing breaking schema drift to dead-letter quarantine to uphold 99.9% platform SLAs."
+        "lakehouse": "Lakehouse & CDC Ordering: Sequenced late-arriving CDC events and deletes by primary key and timestamp in PySpark ahead of ACID Delta MERGE across a 5TB+ Medallion estate on Azure and Fabric.",
+        "contracts": "Data Contracts & Quarantine: Enforced Open Data Contract Standard (ODCS) validation before Bronze ingestion, routing incompatible schema drift to dead-letter quarantine to uphold 99.9% platform SLAs."
       }
     },
     "devops-engineer": {
-      "summary": "Senior Data Engineer and Azure DataOps Specialist with 8+ years of experience automating controlled CI/CD delivery for regulated data platforms. Designs multi-stage Azure DevOps YAML pipelines enforcing build validation, trunk-based Git approvals, Key Vault secret isolation, and gated Dev-to-Production promotion. Led the Q4 2024 Netherlands banking production cutover across engineering, architecture, and product stakeholders. Combines release governance with hands-on Azure Data Factory, SQL/DACPAC, Databricks, and Microsoft Fabric deployment automation.",
+      "summary": "Senior Data Engineer and Azure DataOps Specialist with 8+ years of experience automating controlled CI/CD delivery for regulated enterprise data platforms. Designs multi-stage Azure DevOps YAML pipelines enforcing build validation, trunk-based Git policies, PR approvals, Key Vault secret isolation, and gated Dev-to-Production promotion. Led the Q4 2024 Netherlands banking production cutover across engineering, architecture, and product stakeholders. Combines release governance rigor with hands-on Azure Data Factory, SQL/DACPAC, Databricks, and Microsoft Fabric deployment automation.",
+      "skillsSummary": [
+        "CI/CD & Automation — Azure DevOps Pipelines, Multi-Stage YAML, Reusable Templates, GitHub Actions, Automated Build Validation, Trunk-Based Git Branching & PR Policies.",
+        "Release Controls — Dev / QA / UAT / Production Environment Gates, Change Approval Workflows, Release Runbooks, Production Cutover Planning, Rollback & Schema Evolution.",
+        "Identity & Security — Azure Key Vault, Service Principals, Managed Identities, OIDC / Workload Identity Federation, Role-Based Access Control (RBAC), Entra ID.",
+        "Data Deployments — Azure Data Factory CI/CD, SQL Server / DACPAC Deployments, Azure Databricks Automation, Microsoft Fabric Deployment Pipelines & Workspaces.",
+        "Observability & SRE — Azure Monitor, Kusto Query Language (KQL), Pipeline SLA Alerting, Incident Triage, Dead-Letter Quarantine, 99.9% Platform Availability.",
+        "Platform & FinOps — Cloud Compute Sizing (ADF 32 to 8 DIUs), Self-Hosted Integration Runtime Operations, Infrastructure Governance, GDPR & Audit Traceability."
+      ],
       "competencies": [
-        "CI/CD & Release Automation — Azure DevOps Pipelines, Multi-Stage YAML, Reusable Templates, GitHub Actions, Automated Build Validation, Artifact Promotion, Trunk-Based Git Branching & PR Policies.",
-        "Release Gates & Governance — Dev / QA / UAT / Production Environment Gates, Change Approval Workflows, Release Runbooks, Production Cutover Planning, Rollback & Forward-Only Schema Evolution Controls.",
-        "Identity & Secret Management — Azure Key Vault, Service Principals, Managed Identities, OIDC / Workload Identity Federation, Role-Based Access Control (RBAC), Microsoft Entra ID.",
-        "Data Platform Deployments — Azure Data Factory CI/CD, SQL Server / DACPAC Schema Deployments, Azure Databricks Automation, Microsoft Fabric Deployment Pipelines & Workspace Governance.",
-        "Observability & Reliability — Azure Monitor, Kusto Query Language (KQL), Pipeline SLA Alerting, Incident Triage, Dead-Letter Schema Quarantine, 99.9% Production Availability.",
-        "Platform Engineering & FinOps — Cloud Compute Sizing (ADF 32 to 8 DIUs), Self-Hosted Integration Runtime Operations, Infrastructure Governance, GDPR & EU Banking Audit Traceability."
+        "CI/CD & Release Gates — Azure DevOps Multi-Stage YAML, GitHub Actions, PR Approvals, Dev/QA/UAT/Prod Gates, Rollbacks.",
+        "Identity & Secrets — Azure Key Vault, Managed Identities, Service Principals, OIDC Federation, Entra ID RBAC.",
+        "Data Platform DataOps — ADF CI/CD, SQL DACPAC / Schema Evolution, Databricks & Fabric Deployment Pipelines.",
+        "Monitoring & FinOps — Azure Monitor, KQL, SLA Alerting, Self-Hosted IR Operations, DIU Sizing (40% Latency Cut)."
       ],
       "priorities": [
         "release",
@@ -116,20 +134,26 @@
         "pl-300"
       ],
       "wording": {
-        "release": "Multi-stage CI/CD automation — Engineered Azure DevOps YAML pipelines promoting validated builds across Dev, QA, UAT, and Production with PR approvals, environment gates, Key Vault secrets, and rollback playbooks.",
-        "cutover": "Onsite production cutover (Netherlands) — Directed Q4 2024 technical cutover execution onsite in the Netherlands, coordinating release readiness, change windows, and recovery runbooks across 5+ squads.",
-        "contracts": "Upstream contract & drift gates — Added ODCS schema checks and dead-letter quarantine ahead of Bronze ingestion to isolate incompatible upstream changes before production impact."
+        "release": "Multi-Stage CI/CD: Automated Azure DevOps YAML pipelines promoting validated builds across Dev, QA, UAT, and Production with PR approvals, environment gates, Key Vault secrets, and rollback playbooks.",
+        "cutover": "Netherlands Production Cutover: Directed Q4 2024 technical cutover execution onsite in the Netherlands, coordinating release readiness, change windows, and recovery runbooks across 5+ squads.",
+        "contracts": "Upstream Contract Gates: Integrated ODCS schema validation and dead-letter quarantine ahead of Bronze ingestion to isolate incompatible changes before downstream pipeline impact."
       }
     },
     "databricks-engineer": {
-      "summary": "Senior Data Engineer with 8+ years of experience specializing in PySpark, Delta Lake internals, and Medallion Lakehouse architecture on Microsoft Azure and Fabric. Designs deterministic CDC pipelines, Liquid Clustering, Parquet compaction, and ACID MERGE INTO workflows across 5 TB+ regulated banking datasets. Combines Spark and ADLS Gen2 storage optimization—delivering a 40% latency reduction—with Microsoft Purview lineage, Unity Catalog governance concepts, and Azure DevOps CI/CD. Proven technical lead guiding 5+ engineers through discovery and production cutover.",
+      "summary": "Senior Data Engineer with 8+ years of experience specializing in PySpark, Delta Lake internals, and Medallion Lakehouse architecture on Microsoft Azure and Fabric. Designs deterministic CDC pipelines, Liquid Clustering, Parquet compaction, and ACID MERGE INTO workflows across 5TB+ regulated banking datasets. Combines Spark and ADLS Gen2 storage tuning—delivering a 40% latency reduction—with Microsoft Purview lineage, Unity Catalog governance concepts, and Azure DevOps CI/CD. Proven technical lead guiding 5+ engineers through discovery and production cutover.",
+      "skillsSummary": [
+        "Apache Spark & PySpark — PySpark DataFrames, Spark SQL, Window Functions, Adaptive Query Execution (AQE), Join Strategy & Skew Tuning, Partition Pruning, Execution Plan Analysis.",
+        "Delta Lake & Open Formats — Delta Lake (ACID MERGE INTO, Time Travel, Deletion Vectors, Liquid Clustering, Z-Ordering, OPTIMIZE / VACUUM), Apache Iceberg & Delta UniForm.",
+        "Lakehouse & CDC Patterns — Bronze / Silver / Gold Medallion Architecture, Deterministic CDC Sequencing, Idempotent Batch & Incremental Loads, Late-Data & Tombstone Handling.",
+        "Databricks & Azure — Azure Databricks, Azure Data Factory, ADLS Gen2, Microsoft Fabric OneLake, Azure Key Vault, Self-Hosted Integration Runtimes, Azure SQL.",
+        "Governance & Contracts — Microsoft Purview Lineage, Unity Catalog 3-Tier Governance Principles, ODCS Schema Enforcement, Row/Column-Level Security (RLS/CLS), GDPR.",
+        "DataOps & FinOps — Azure DevOps Multi-Stage YAML CI/CD, Parquet Compaction & Small File Remediation, Compute & DIU Right-Sizing (32 to 8 DIUs, 40% Latency Cut)."
+      ],
       "competencies": [
-        "Apache Spark & PySpark — PySpark DataFrames, Spark SQL, Window Functions, Adaptive Query Execution (AQE), Join Strategy & Skew Tuning, Partition Pruning, Physical Execution Plan Analysis.",
-        "Delta Lake & Open Table Formats — Delta Lake (ACID MERGE INTO, Time Travel, Deletion Vectors, Liquid Clustering, Z-Ordering, OPTIMIZE / VACUUM), Apache Iceberg & Delta UniForm Interoperability.",
-        "Lakehouse & Ingestion Patterns — Bronze / Silver / Gold Medallion Architecture, Deterministic CDC Sequencing, Idempotent Batch & Incremental Loads, Late-Data & Tombstone Handling.",
-        "Databricks & Azure Ecosystem — Azure Databricks, Azure Data Factory, ADLS Gen2, Microsoft Fabric OneLake, Azure Key Vault, Self-Hosted Integration Runtimes, Azure SQL.",
-        "Governance & Data Contracts — Microsoft Purview Lineage, Unity Catalog 3-Tier Governance Principles, ODCS Schema Enforcement, Row/Column-Level Security (RLS/CLS), GDPR Compliance.",
-        "DataOps & Cloud FinOps — Azure DevOps Multi-Stage YAML CI/CD, Parquet Compaction & Small File Remediation, Compute & DIU Right-Sizing (32 to 8 DIUs, 40% Latency Reduction)."
+        "Spark & Execution — PySpark, Spark SQL, AQE, Join & Skew Optimization, Window Functions, Partition Pruning.",
+        "Delta Lake Internals — ACID MERGE INTO, Liquid Clustering, Z-Ordering, OPTIMIZE / VACUUM, Iceberg / UniForm.",
+        "Azure & Databricks — Azure Databricks, ADLS Gen2, Azure Data Factory, OneLake, Self-Hosted Integration Runtimes.",
+        "Governance & DataOps — Unity Catalog Concepts, Microsoft Purview Lineage, ODCS Contracts, Azure DevOps YAML CI/CD."
       ],
       "priorities": [
         "lakehouse",
@@ -149,19 +173,25 @@
         "pl-300"
       ],
       "wording": {
-        "lakehouse": "Delta Lake & Liquid Clustering — Led Bronze/Silver/Gold delivery across 5 TB+ on Azure and Fabric; sequenced late CDC updates/deletes in PySpark ahead of Delta MERGE and applied Liquid Clustering on high-churn Silver tables.",
-        "performance": "Spark, Parquet & FinOps tuning — Resolved Small File bottlenecks via ADLS Gen2 Parquet compaction and compute right-sizing (32 to 8 ADF DIUs), cutting processing latency by 40% while lowering monthly cloud spend."
+        "lakehouse": "Delta Lake & Liquid Clustering: Led Bronze/Silver/Gold delivery across 5TB+ on Azure and Fabric; sequenced late CDC updates/deletes in PySpark ahead of Delta MERGE and applied Liquid Clustering on high-churn tables.",
+        "performance": "Spark, Parquet & FinOps: Resolved Small File bottlenecks via ADLS Gen2 Parquet compaction and compute right-sizing (32 to 8 DIUs), cutting latency by 40% while lowering monthly cloud spend."
       }
     },
     "ai-data-engineer": {
       "summary": "Senior Data Engineer with 8+ years of experience building governed, production-grade data foundations for enterprise Analytics, GenAI, and RAG workloads on Microsoft Azure. Experienced preparing structured and document datasets for vector search in Azure AI Search and Azure OpenAI, paired with semantic caching and Microsoft Fabric Copilot readiness. Applies version-aware CDC, ODCS schema contracts, Microsoft Purview lineage, and GDPR access controls so AI retrieval stays accurate and tenant-safe. Proven leader of 5+ engineer squads delivering regulated EU banking platforms at 99.9% SLA.",
-      "competencies": [
-        "GenAI & RAG Data Foundations — Azure AI Search Vector Ingestion, Azure OpenAI Integration, Document Parsing & Semantic Chunking Prep, Embedding Pipeline Orchestration, Semantic Caching.",
-        "Metadata, Lineage & Access Controls — Revision-Aware Document Indexing, Deletion Propagation, Row-Level Security (RLS), GDPR Data Sovereignty, Microsoft Purview Audit Lineage.",
-        "Ingestion & Lakehouse Pipelines — PySpark, Python, SQL, Azure Data Factory, Batch & CDC Sequencing, Medallion Bronze/Silver/Gold, Delta Lake ACID MERGE INTO, ADLS Gen2.",
-        "Data Quality & Schema Contracts — ODCS Data Contract Validation, Dead-Letter Quarantine, Automated Data Cleansing (+20% Model Accuracy), Idempotent Replay & Reconciliation.",
-        "Microsoft Fabric & Search Analytics — Microsoft Fabric (DP-600), OneLake & Shortcuts, Direct Lake Mode, Fabric Copilot Readiness, Azure SQL, Power BI Semantic Governance.",
+      "skillsSummary": [
+        "GenAI & RAG Foundations — Azure AI Search Vector Ingestion, Azure OpenAI Integration, Document Parsing & Semantic Chunking Prep, Embedding Pipeline Orchestration, Semantic Caching.",
+        "Metadata & Access Controls — Revision-Aware Document Indexing, Deletion Propagation, Row-Level Security (RLS), GDPR Data Sovereignty, Microsoft Purview Audit Lineage.",
+        "Ingestion & Lakehouse — PySpark, Python, SQL, Azure Data Factory, Batch & CDC Sequencing, Medallion Bronze/Silver/Gold, Delta Lake ACID MERGE INTO, ADLS Gen2.",
+        "Quality & Schema Contracts — ODCS Data Contract Validation, Dead-Letter Quarantine, Automated Data Cleansing (+20% Accuracy), Idempotent Replay & Reconciliation.",
+        "Microsoft Fabric & Analytics — Microsoft Fabric (DP-600), OneLake & Shortcuts, Direct Lake Mode, Fabric Copilot Readiness, Azure SQL, Power BI Semantic Governance.",
         "DataOps & Cloud FinOps — Azure DevOps Multi-Stage YAML CI/CD, Key Vault Secret Management, Compute & DIU Optimization (40% Latency Reduction), 99.9% Platform SLA."
+      ],
+      "competencies": [
+        "GenAI & Vector Search — Azure AI Search, Azure OpenAI, Document Chunking Prep, Embedding Pipelines, Semantic Caching.",
+        "Governance & Privacy — Revision-Aware Indexing, Deletion Propagation, GDPR Sovereignty, Purview Lineage, RLS / RBAC.",
+        "Data & Lakehouse Core — Python, PySpark, SQL, Azure Data Factory, Delta Lake MERGE, ODCS Data Contracts.",
+        "Fabric & DataOps — Microsoft Fabric Copilot Readiness, OneLake, Direct Lake, Azure DevOps YAML CI/CD, Key Vault."
       ],
       "priorities": [
         "ai",
@@ -181,20 +211,26 @@
         "az-900"
       ],
       "wording": {
-        "ai": "Enterprise GenAI & RAG ingestion — Built automated data preparation, metadata tagging, and chunking pipelines for Azure AI Search and Azure OpenAI retrieval, enforcing semantic caching and GDPR audit controls.",
-        "lakehouse": "Version-aware lakehouse curation — Delivered Bronze/Silver/Gold pipelines across 5 TB+ using PySpark windowing and Delta MERGE so clean, latest-version records feed downstream AI and analytics indexes.",
-        "contracts": "AI-ready data contracts — Enforced ODCS schema validation and dead-letter quarantine before Bronze ingestion so malformed upstream payloads never corrupt vector indexes or curated tables."
+        "ai": "GenAI & RAG Ingestion: Built automated data preparation, metadata tagging, and chunking pipelines for Azure AI Search and Azure OpenAI retrieval, enforcing semantic caching and GDPR audit controls.",
+        "lakehouse": "Version-Aware Lakehouse: Delivered Bronze/Silver/Gold pipelines across 5TB+ using PySpark windowing and Delta MERGE so clean, latest-version records feed downstream AI and analytics indexes.",
+        "contracts": "AI-Ready Data Contracts: Enforced ODCS schema validation and dead-letter quarantine before Bronze ingestion so malformed upstream payloads never corrupt vector indexes or curated tables."
       }
     },
     "azure-data-engineer": {
       "summary": "Microsoft-certified Senior Azure Data Engineer (DP-203, DP-600, PL-300, AI-900, DP-900, AZ-900) with 8+ years of experience designing and operating regulated cloud data platforms on Microsoft Azure. Deep expertise across Azure Data Factory, Mapping Data Flows, Self-Hosted Integration Runtimes, ADLS Gen2, Azure Databricks, Azure Synapse, Azure SQL, and Microsoft Purview. Delivered a 40% latency reduction and recurring cloud savings via ADF DIU right-sizing (32 to 8 DIUs) and Parquet compaction. Proven technical lead managing 5+ engineer squads, GDPR compliance, and 4-stage Azure DevOps releases.",
-      "competencies": [
+      "skillsSummary": [
         "Azure Data Services — Azure Data Factory (ADF), Mapping Data Flows, Self-Hosted Integration Runtimes, ADLS Gen2, Azure Databricks, Azure Synapse Analytics, Azure SQL, SQL Server.",
         "Microsoft Fabric & BI — Microsoft Fabric (DP-600), OneLake & Shortcuts, Direct Lake Semantic Models, F64 Capacity Planning, Power BI (PL-300), DAX, Row-Level Security (RLS).",
-        "Big Data & Storage Optimization — PySpark, Delta Lake (ACID MERGE, Liquid Clustering), Parquet Compaction, Small File Remediation, Batch & CDC Ingestion, Idempotent Pipelines.",
+        "Big Data & Storage — PySpark, Delta Lake (ACID MERGE, Liquid Clustering), Parquet Compaction, Small File Remediation, Batch & CDC Ingestion, Idempotent Pipelines.",
         "Cloud FinOps & Tuning — ADF DIU Right-Sizing (32 to 8 DIUs), Integration Runtime Concurrency Tuning, T-SQL Query & Stored Procedure Optimization (+15% Efficiency), Cost Governance.",
-        "Governance & Compliance — Microsoft Purview Audit Lineage, Azure Key Vault, Entra ID / RBAC, ODCS Data Contracts, GDPR Data Sovereignty, Basel IV & IFRS 9 Regulatory Reporting.",
-        "Azure DevOps & CI/CD — Multi-Stage YAML Pipelines, Dev/QA/UAT/Prod Environment Gates, Pull-Request Policies, Automated Rollback Playbooks, Azure Monitor / Kusto Query Language (KQL)."
+        "Governance & Compliance — Microsoft Purview Audit Lineage, Azure Key Vault, Entra ID / RBAC, ODCS Data Contracts, GDPR Data Sovereignty, Basel IV & IFRS 9 Reporting.",
+        "Azure DevOps & Monitoring — Multi-Stage YAML Pipelines, Dev/QA/UAT/Prod Environment Gates, Pull-Request Policies, Automated Rollback Playbooks, Azure Monitor / KQL."
+      ],
+      "competencies": [
+        "Azure Core Platform — Azure Data Factory, Mapping Data Flows, Self-Hosted IR, ADLS Gen2, Azure Synapse, Azure SQL.",
+        "Fabric & Lakehouse — Microsoft Fabric (OneLake, Direct Lake), Azure Databricks, PySpark, Delta Lake, Power BI.",
+        "Cloud FinOps & Tuning — DIU Right-Sizing (32 to 8), Parquet Compaction, T-SQL Query Tuning, F64 Guardrails.",
+        "Governance & DevOps — Microsoft Purview, Key Vault, Entra ID RBAC, Azure DevOps YAML CI/CD, Azure Monitor / KQL."
       ],
       "priorities": [
         "ingestion",
@@ -214,19 +250,25 @@
         "ai-900"
       ],
       "wording": {
-        "ingestion": "Azure ingestion & hybrid IRs — Architected batch and CDC pipelines across Azure Data Factory, PySpark, and ADLS Gen2 with Self-Hosted Integration Runtimes, retries, and deterministic watermarking.",
-        "release": "Azure DevOps release automation — Automated multi-stage YAML promotions across Dev, QA, UAT, and Production with build validation, Key Vault secrets, PR approvals, and rollback procedures."
+        "ingestion": "Azure Hybrid Ingestion: Architected batch and CDC pipelines across Azure Data Factory, PySpark, and ADLS Gen2 with Self-Hosted Integration Runtimes, retries, and deterministic watermarking.",
+        "release": "Azure DevOps Automation: Automated multi-stage YAML promotions across Dev, QA, UAT, and Production with build validation, Key Vault secrets, PR approvals, and rollback procedures."
       }
     },
     "data-platform-engineer": {
       "summary": "Senior Data Platform Engineer with 8+ years of experience building standardized, reliable, and cost-efficient data platform capabilities on Microsoft Azure, Microsoft Fabric, and Databricks. Specializes in reusable ingestion frameworks, Open Data Contract Standard (ODCS) validation gates, automated 4-stage Azure DevOps CI/CD templates, and Cloud FinOps guardrails. Cut pipeline latency by 40% by tuning ADF compute, Integration Runtimes, and Fabric F64 capacity limits while upholding 99.9% platform availability. Experienced leading 5+ engineer squads and coordinating EU banking cutovers.",
-      "competencies": [
-        "Shared Platform Frameworks — Reusable ADF & PySpark Ingestion Templates, Bronze/Silver/Gold Medallion Standards, CDC Replay Patterns, ADLS Gen2 & OneLake Storage Architecture.",
-        "Contracts & Reliability Controls — ODCS Schema Validation Gates, Dead-Letter Quarantine Routing, Idempotency, Automated Retry & Backfill Design, 99.9% Platform SLA Management.",
-        "CI/CD & Platform Automation — Azure DevOps Multi-Stage YAML, Reusable Pipeline Templates, Environment Approvals, Azure Key Vault Integration, Automated Rollback & Schema Evolution.",
-        "FinOps & Capacity Governance — ADF DIU & Concurrency Rightsizing (32 to 8 DIUs), Fabric F64 Memory Guardrails (25 GB Limit), Parquet Compaction, Self-Hosted Integration Runtime Scaling.",
+      "skillsSummary": [
+        "Platform Frameworks — Reusable ADF & PySpark Ingestion Templates, Bronze/Silver/Gold Medallion Standards, CDC Replay Patterns, ADLS Gen2 & OneLake Storage Architecture.",
+        "Contracts & Reliability — ODCS Schema Validation Gates, Dead-Letter Quarantine Routing, Idempotency, Automated Retry & Backfill Design, 99.9% Platform SLA Management.",
+        "CI/CD & Automation — Azure DevOps Multi-Stage YAML, Reusable Pipeline Templates, Environment Approvals, Azure Key Vault Integration, Automated Rollback & Schema Evolution.",
+        "FinOps & Capacity — ADF DIU & Concurrency Rightsizing (32 to 8 DIUs), Fabric F64 Memory Guardrails (25 GB Limit), Parquet Compaction, Self-Hosted Integration Runtime Scaling.",
         "Observability & Compliance — Azure Monitor, Kusto Query Language (KQL), Microsoft Purview Lineage, Automated Data Quality Checks, GDPR & Basel IV Audit Readiness.",
-        "Cross-Functional Leadership — Technical Stakeholder Alignment, Discovery & Architecture Reviews, Offshore/Onshore Squad Delivery (5+ Engineers), Netherlands Production Cutover."
+        "Platform Leadership — Technical Stakeholder Alignment, Discovery & Architecture Reviews, Offshore/Onshore Squad Delivery (5+ Engineers), Netherlands Production Cutover."
+      ],
+      "competencies": [
+        "Platform Frameworks — Reusable ADF & PySpark Pipelines, Medallion Standards, OneLake, ADLS Gen2, Delta Lake.",
+        "Reliability & Contracts — ODCS Schema Gates, Dead-Letter Quarantine, Idempotent Backfills, 99.9% SLA Management.",
+        "CI/CD & Observability — Azure DevOps Multi-Stage YAML, Key Vault, Rollback Playbooks, Azure Monitor / KQL.",
+        "FinOps & Governance — DIU Rightsizing (40% Latency Cut), Fabric F64 Guardrails, Purview Lineage, GDPR Compliance."
       ],
       "priorities": [
         "contracts",
@@ -246,19 +288,25 @@
         "pl-300"
       ],
       "wording": {
-        "contracts": "Platform ingestion guardrails — Established a shared ODCS contract enforcement layer before Bronze ingestion, routing breaking schema drift to dead-letter quarantine to protect downstream consumers.",
-        "release": "Standardized DataOps delivery — Built reusable Azure DevOps YAML build, validation, and gated promotion pipelines across four environments with Key Vault secrets and audited rollback procedures."
+        "contracts": "Platform Ingestion Guardrails: Established a shared ODCS contract enforcement layer before Bronze ingestion, routing breaking schema drift to dead-letter quarantine to protect downstream consumers.",
+        "release": "Standardized DataOps: Built reusable Azure DevOps YAML build, validation, and gated promotion pipelines across four environments with Key Vault secrets and audited rollback procedures."
       }
     },
     "analytics-engineer": {
       "summary": "Microsoft-certified Fabric Analytics Engineer (DP-600) and Power BI Data Analyst (PL-300) with 8+ years of experience transforming raw data into governed semantic models and executive analytics. Architected zero-copy Microsoft Fabric Direct Lake semantic models over OneLake, managing F64 memory guardrails (25 GB ceiling) to eliminate refresh failures and deliver sub-second C-suite dashboards. Deep expertise in Kimball modeling, Star/Snowflake schemas, SCD Type 2, aggregation tables (+25% report speed), and Row-Level Security (RLS) across EU banking and financial reporting with Basel IV / IFRS 9 traceability.",
+      "skillsSummary": [
+        "Microsoft Fabric — Microsoft Fabric (DP-600), OneLake & Shortcuts, Direct Lake Mode, F64 Capacity & Memory Guardrails (25 GB), Microsoft Fabric Copilot Readiness.",
+        "Power BI & Semantic Layer — Power BI (PL-300), DAX Optimization, Power Query, Aggregation Tables, Incremental Refresh, Row-Level & Object-Level Security (RLS / OLS).",
+        "Dimensional Modeling — Kimball Dimensional Modeling, Star & Snowflake Schemas, Fact-Grain Validation, Slowly Changing Dimensions (SCD Type 1 & 2), Metric Governance.",
+        "Lakehouse & SQL — Delta Lake, Bronze/Silver/Gold Medallion Layers, PySpark, Advanced T-SQL, Query & Index Tuning, Stored Procedure Refactoring (+15% Efficiency).",
+        "Quality & Lineage — Automated Cleansing & Validation (+20% Accuracy), ODCS Data Contracts, Microsoft Purview Audit Lineage, Basel IV, IRB & IFRS 9 Traceability.",
+        "Delivery & FinOps — Azure Data Factory, Azure DevOps CI/CD, Parquet Compaction & Small File Remediation (40% Faster Queries), Stakeholder & Executive Alignment."
+      ],
       "competencies": [
-        "Microsoft Fabric & Semantic Modeling — Microsoft Fabric (DP-600), OneLake & Shortcuts, Direct Lake Mode, F64 Capacity & Memory Guardrails (25 GB), Microsoft Fabric Copilot Readiness.",
-        "Power BI & Analytics Engineering — Power BI (PL-300), DAX Optimization, Power Query, Aggregation Tables, Incremental Refresh, Row-Level & Object-Level Security (RLS / OLS).",
-        "Dimensional & Warehouse Modeling — Kimball Dimensional Modeling, Star & Snowflake Schemas, Fact-Grain Validation, Slowly Changing Dimensions (SCD Type 1 & 2), Metric Governance.",
-        "Lakehouse & SQL Transformation — Delta Lake, Bronze/Silver/Gold Medallion Layers, PySpark, Advanced T-SQL, Query & Index Tuning, Stored Procedure Refactoring (+15% Efficiency).",
-        "Data Quality & Regulatory Lineage — Automated Cleansing & Validation (+20% Accuracy), ODCS Data Contracts, Microsoft Purview Audit Lineage, Basel IV, IRB & IFRS 9 Traceability.",
-        "Delivery & FinOps — Azure Data Factory, Azure DevOps CI/CD, Parquet Compaction & Small File Remediation (40% Faster Queries), Stakeholder & Executive Reporting Alignment."
+        "Microsoft Fabric — OneLake & Shortcuts, Direct Lake Mode, F64 Memory Guardrails (25 GB), Fabric Copilot.",
+        "Power BI & Modeling — DAX Tuning, Aggregation Tables, Kimball Star/Snowflake Schemas, SCD Type 2, RLS / OLS.",
+        "Lakehouse & SQL — Delta Lake Gold Layers, PySpark, Advanced T-SQL, Query & Stored Procedure Optimization.",
+        "Governance & Delivery — Microsoft Purview Lineage, ODCS Contracts, Basel IV / IFRS 9, Azure DevOps CI/CD."
       ],
       "priorities": [
         "fabric",
@@ -278,20 +326,26 @@
         "az-900"
       ],
       "wording": {
-        "fabric": "Direct Lake & F64 semantic layer — Architected zero-copy Fabric semantic models in Direct Lake mode over OneLake shortcuts, governing F64 memory guardrails (25 GB threshold) to deliver sub-second executive dashboards.",
-        "lakehouse": "Curated Gold lakehouse layers — Led Bronze, Silver, and Gold Delta Lake delivery on Microsoft Fabric and Azure Databricks, reconciling late CDC updates and deletes for trusted analytical fact grains.",
-        "regulatory": "Regulatory reporting & lineage — Prepared governed datasets for Basel IV capital calculations, IRB model updates, and IFRS 9 reporting with end-to-end Microsoft Purview audit lineage."
+        "fabric": "Direct Lake & F64 Semantic Layer: Architected zero-copy Fabric semantic models in Direct Lake mode over OneLake shortcuts, governing F64 memory guardrails (25 GB threshold) to deliver sub-second executive dashboards.",
+        "lakehouse": "Curated Gold Lakehouse: Led Bronze, Silver, and Gold Delta Lake delivery on Microsoft Fabric and Azure Databricks, reconciling late CDC updates and deletes for trusted analytical fact grains.",
+        "regulatory": "Regulatory Reporting & Lineage: Prepared governed datasets for Basel IV capital calculations, IRB model updates, and IFRS 9 reporting with end-to-end Microsoft Purview audit lineage."
       }
     },
     "data-architect": {
-      "summary": "Strategic Lead Data Engineer and Technical Data Architect with 8+ years of experience, including 5+ years leading 5+ engineer squads and partnering with onsite Product Owners and Enterprise Architects. Designs Medallion Lakehouse and Microsoft Fabric architectures across 5 TB+ estates, aligning Delta Lake / Apache Iceberg UniForm, ODCS data contracts, and zero-copy Direct Lake serving with business goals. Cloud FinOps leader who cut latency and compute waste by 40% via ADF DIU sizing (32 to 8 DIUs), Parquet compaction, and Fabric F64 governance. Deep EU BFSI compliance across GDPR, Basel IV, IRB, IFRS 9, and Netherlands production cutovers.",
+      "summary": "Strategic Lead Data Engineer and Technical Data Architect with 8+ years of experience, including 5+ years leading 5+ engineer squads and partnering with onsite Product Owners and Enterprise Architects. Designs Medallion Lakehouse and Microsoft Fabric architectures across 5TB+ estates, aligning Delta Lake / Apache Iceberg UniForm, ODCS data contracts, and zero-copy Direct Lake serving with business goals. Cloud FinOps leader who cut latency and compute waste by 40% via ADF DIU sizing (32 to 8 DIUs), Parquet compaction, and Fabric F64 governance. Deep EU BFSI compliance across GDPR, Basel IV, IRB, IFRS 9, and Netherlands production cutovers.",
+      "skillsSummary": [
+        "Enterprise Architecture — Medallion Lakehouse (Bronze/Silver/Gold), Zero-Copy OneLake & Direct Lake, Data Mesh & Data Fabric Patterns, Kimball & Data Vault 2.0, SCD Type 2.",
+        "Cloud & Lakehouse — Microsoft Fabric (DP-600), Azure Data Factory, Azure Databricks, ADLS Gen2, Azure Synapse Analytics, Delta Lake ACID & UniForm, Apache Iceberg, Azure SQL.",
+        "Governance & Compliance — EU BFSI Regulatory Architecture (Basel IV, IRB, IFRS 9), GDPR Data Sovereignty, Microsoft Purview Audit Lineage, ODCS Data Contracts, Quarantine.",
+        "FinOps & Scalability — ADF DIU & Parallelism Sizing (32 to 8 DIUs), Fabric F64 Capacity & 25 GB Guardrails, Parquet Compaction & Liquid Clustering, Disaster Recovery, 99.9% SLA.",
+        "GenAI & Modern AI — Azure OpenAI & Azure AI Search RAG Data Pipelines, Vector Ingestion & Semantic Caching Architecture, Microsoft Fabric Copilot Readiness.",
+        "Leadership & DataOps — Technical POC & Discovery Lead, Onshore/Offshore Squad Governance (5+ Engineers), Netherlands Cutover, Multi-Stage Azure DevOps YAML CI/CD."
+      ],
       "competencies": [
-        "Enterprise Data Architecture — Medallion Lakehouse (Bronze/Silver/Gold), Zero-Copy OneLake & Direct Lake, Data Mesh & Data Fabric Patterns, Kimball & Data Vault 2.0 Modeling, SCD Type 2.",
-        "Cloud & Lakehouse Platforms — Microsoft Fabric (DP-600), Azure Data Factory, Azure Databricks, ADLS Gen2, Azure Synapse Analytics, Delta Lake ACID & UniForm, Apache Iceberg, Azure SQL.",
-        "Governance, Risk & Compliance — EU BFSI Regulatory Architecture (Basel IV, IRB, IFRS 9), GDPR Data Sovereignty, Microsoft Purview Audit Lineage, ODCS Data Contracts, Schema Quarantine.",
-        "Cloud FinOps & Scalability — ADF DIU & Parallelism Sizing (32 to 8 DIUs), Fabric F64 Capacity & 25 GB Memory Guardrails, Parquet Compaction & Liquid Clustering, 99.9% SLA Design.",
-        "GenAI & Modern AI Data Systems — Azure OpenAI & Azure AI Search RAG Data Pipelines, Vector Ingestion & Semantic Caching Architecture, Microsoft Fabric Copilot Readiness.",
-        "Architecture Leadership & DataOps — Technical POC & Discovery Lead, Onshore/Offshore Squad Governance (5+ Engineers), Netherlands Production Cutover, Multi-Stage Azure DevOps YAML CI/CD."
+        "Core Architecture — Medallion Lakehouse, Data Mesh, Zero-Copy Direct Lake, Cloud FinOps, Disaster Recovery, Governance.",
+        "DevOps & Code — Azure DevOps Multi-Stage YAML, CI/CD, Git Branching, Key Vault, Automated Rollbacks, Schema Evolution.",
+        "Big Data & Azure Cloud — Synapse, ADF, ADLS Gen2, Azure Databricks, PySpark, Delta Lake, Iceberg / UniForm, Azure SQL.",
+        "Modern Stack & AI — Microsoft Fabric (OneLake, Direct Lake), Azure OpenAI & AI Search RAG, Power BI, Purview Lineage."
       ],
       "priorities": [
         "leadership",
@@ -311,59 +365,70 @@
         "dp-900"
       ],
       "wording": {
-        "leadership": "Architecture & stakeholder leadership — Primary technical POC for onsite Product Owners and Architects; led discovery, trade-off reviews, and offshore delivery for 5+ senior engineers with zero slippage.",
-        "lakehouse": "5 TB+ Medallion & open formats — Architected Bronze/Silver/Gold lakehouse platforms across Azure, Databricks, and Fabric with PySpark CDC sequencing, ACID Delta MERGE, and Iceberg / UniForm.",
-        "fabric": "Zero-copy Fabric serving — Designed Direct Lake semantic models over OneLake shortcuts while enforcing F64 capacity guardrails (25 GB threshold) to eliminate refresh bottlenecks across executive reporting."
+        "leadership": "Architecture & Leadership: Primary technical POC for onsite Product Owners and Architects; led discovery, trade-off reviews, and offshore delivery for 5+ senior engineers with zero schedule slippage.",
+        "lakehouse": "5TB+ Medallion & Open Formats: Architected Bronze/Silver/Gold lakehouse platforms across Azure, Databricks, and Fabric with PySpark CDC sequencing, ACID Delta MERGE, and Iceberg / UniForm.",
+        "fabric": "Zero-Copy Fabric Serving: Designed Direct Lake semantic models over OneLake shortcuts while enforcing F64 capacity guardrails (25 GB threshold) to eliminate refresh bottlenecks across executive reporting."
       }
     }
   },
   "location": "Hyderabad, India",
   "languages": [
-    "English — Duolingo English Test 140/160 (self-reported)",
+    "English — Duolingo - 140/160",
     "Hindi"
   ],
   "earlierRoles": {
     "lti": [
       {
         "title": "Senior Data Engineer",
-        "dates": "Apr 2021 – Apr 2022",
+        "dates": "04/2021 – 04/2022",
         "location": "Bengaluru, India",
         "bullets": [
-          "ETL performance & Small File remediation — Re-engineered legacy Azure Data Factory pipelines and resolved ADLS Gen2 small-file bottlenecks via partition and Integration Runtime tuning, cutting query execution time by a reported 40%.",
-          "Power BI semantic optimization — Redesigned enterprise Power BI data models with aggregation tables and incremental refresh, improving report load speeds by a reported 25% across executive workloads."
+          "ETL Performance: Re-engineered legacy pipelines using ADF. Solved Small File Problems and cut query execution times by 40%.",
+          "Reporting: Redesigned Power BI models with aggregation tables, improving report load speeds by 25% for high availability reports."
         ]
       }
     ],
     "infosys": [
       {
         "title": "Technology Analyst",
-        "dates": "Jan 2021 – Apr 2021",
+        "dates": "01/2021 – 04/2021",
         "location": "Hyderabad, India",
         "bullets": [
-          "Data quality automation — Automated data cleansing and validation frameworks across financial reporting pipelines, improving measured data model accuracy by a reported 20%.",
-          "SaaS BI integration & security — Integrated Power BI with SaaS applications and implemented Row-Level Security (RLS) and role-based access controls for sensitive financial data."
+          "Data Quality: Improved Data models accuracy by 20% via automated data cleansing and validation frameworks.",
+          "Security: Integrated Power BI with SaaS apps, implementing Row-Level Security (RLS) for sensitive financial data."
         ]
       },
       {
         "title": "Senior System Engineer",
-        "dates": "Jan 2020 – Jan 2021",
+        "dates": "01/2020 – 01/2021",
         "location": "Hyderabad, India",
         "bullets": [
-          "T-SQL & database tuning — Developed enterprise data products on SQL Server and Azure SQL; refactored stored procedures, indexes, and T-SQL queries to boost processing efficiency by a reported 15%."
+          "Collaborated with cross-functional teams to develop high-impact data products, utilizing SQL Server and Azure services for efficient, large-scale processing.",
+          "Increased data processing efficiency by 15% through advanced T-SQL query tuning and performance optimization."
         ]
       },
       {
         "title": "System Engineer",
-        "dates": "Dec 2017 – Jan 2020",
+        "dates": "12/2017 – 01/2020",
         "location": "Hyderabad, India",
         "bullets": [
-          "Reporting & RBAC governance — Designed Power BI semantic models, Row-Level Security (RLS), and role-based access controls from data modeling through production deployment."
+          "Implemented robust data security by designing RLS and role-based access controls in Power BI. Managed the end-to-end lifecycle of reporting from modeling to deployment."
         ]
       }
     ]
   },
   "earlierEducation": [
-    "Intermediate, Mathematics, Physics and Chemistry (90%) — Narayana Junior College — May 2011 – May 2013 — Vizianagaram, India",
-    "Class 10 (90%) — New Central School — Mar 2010 – Mar 2011 — Vizianagaram, India"
+    {
+      "qualification": "Intermediate — Mathematics, Physics & Chemistry (90%)",
+      "organization": "Narayana Junior College",
+      "dates": "05/2011 – 05/2013",
+      "location": "Vizianagaram, India"
+    },
+    {
+      "qualification": "Class 10 (90%)",
+      "organization": "New Central School",
+      "dates": "03/2010 – 03/2011",
+      "location": "Vizianagaram, India"
+    }
   ]
 }

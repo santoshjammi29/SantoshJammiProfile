@@ -28,7 +28,7 @@ The preview opens at `http://127.0.0.1:4173/SantoshJammiProfile/`. Set `PREVIEW_
 ## Work with content
 
 - Edit `content/profile.json` for global identity, canonical defaults and approved contact links.
-- Edit `content/history.json` for shared chronology and qualification names. Use `content/resume.json` for reviewed, public-safe résumé summaries, reported work highlights, and role priorities. The generated résumés label career details and credentials as self-reported.
+- Edit `content/history.json` for shared chronology and qualification names. Use `content/resume.json` for public résumé summaries, work highlights, skills, and role priorities.
 - Edit `content/roles/` and `content/skills.json` together when updating career tracks or competencies. Validation checks IDs, references and evidence classes.
 
 ## Project documentation

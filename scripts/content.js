@@ -64,11 +64,11 @@ export function validateContent(data) {
   const highlights = new Map(Object.entries(resume.highlights));
   for (const id of ['general', ...roleOrder]) {
     if (!resume.variants[id]) throw new Error(`Missing résumé data for ${id}`);
-    const selection = resume.variants[id];
-    requireRefs(selection.priorities, highlights, id + ' résumé priorities');
-    const selectedHighlights = new Map(selection.priorities.map((key) => [key, resume.highlights[key]]));
-    requireRefs(Object.keys(selection.wording ?? {}), selectedHighlights, id + ' résumé wording');
-    requireRefs(selection.credentials, credentials, id + ' résumé credentials',
+    const variant = resume.variants[id];
+    requireRefs(variant.priorities, highlights, id + ' résumé priorities');
+    const priorityHighlights = new Map(variant.priorities.map((key) => [key, resume.highlights[key]]));
+    requireRefs(Object.keys(variant.wording ?? {}), priorityHighlights, id + ' résumé wording');
+    requireRefs(variant.credentials, credentials, id + ' résumé credentials',
       (credential) => resume.certifications.includes(credential.id));
   }
   index(history.education, 'education');

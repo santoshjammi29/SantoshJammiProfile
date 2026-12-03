@@ -53,7 +53,7 @@ document.addEventListener('click', async (event) => {
       await navigator.clipboard.writeText(button.dataset.copy);
       status.textContent = 'Copied to clipboard.';
     } catch {
-      status.textContent = 'Clipboard unavailable. Select the text and copy it manually.';
+      status.textContent = 'Clipboard unavailable. Highlight the text and copy it manually.';
       const range = document.createRange();
       range.selectNodeContents(button.previousElementSibling);
       const selection = getSelection();
@@ -169,7 +169,7 @@ if (matchForm) {
       resume.href = root + `resume/${result.role.id}/`;
       resume.target = '_blank';
       resume.rel = 'noopener';
-      if (result.role.highlights?.length) list('Owner-reported work to review for this track', result.role.highlights, resultPanel);
+      if (result.role.highlights?.length) list('Relevant experience for this track', result.role.highlights, resultPanel);
       if (result.role.interview?.length) list('Interview questions for this track', result.role.interview, resultPanel);
       element('p', result.buckets.demonstrated.length
         ? 'Review the matching role résumé and professional experience for documented delivery details. Compare employer-specific requirements manually.'
