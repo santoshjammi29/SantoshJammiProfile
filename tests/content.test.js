@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadContent, publicContent, siteUrl, validateContent } from '../scripts/content.js';
-import { resumeVariants } from '../scripts/resumes.js';
+import { resumeVariants, resumeWork } from '../scripts/resumes.js';
 import { analyze, skillPattern } from '../src/matcher.js';
 import { replayScenario, scenarios } from '../scripts/cdc-lab.js';
 import { html } from '../scripts/templates.js';
@@ -17,15 +17,16 @@ test('each role has its own public route, evidence matrix, and résumé', () => 
   assert.equal(resumeVariants(data).length, 9);
   const variants = resumeVariants(data);
   assert.equal(new Set(variants.map(({ summary }) => summary)).size, 9);
-  const highlights = (variant) => variant.sections.filter(([name]) => name.startsWith('Selected work at') || name === 'Additional professional work')
-    .flatMap(([, values]) => values);
   for (const variant of variants) {
-    const expected = content.resume.variants[variant.id].priorities.map((id) => content.resume.highlights[id]);
-    assert.deepEqual(highlights(variant), expected);
-    assert.equal(variant.positioning, content.resume.variants[variant.id].positioning);
-    assert.deepEqual(variant.sections.find(([name]) => name === 'Engineering focus')[1], content.resume.variants[variant.id].scope);
-    const examples = variant.sections.find(([name]) => name === 'Selected personal engineering projects')[1];
-    assert.ok(examples.length >= 2 && examples.every((value) => /(?:Tested local implementation|Reference design)\./.test(value)));
+    const experience = variant.sections.find(([name]) => name === 'Professional Experience')[1];
+    assert.equal(experience.length, 1);
+    assert.match(experience[0].heading, /Lead Data Engineer — Tata Consultancy Services/);
+    assert.deepEqual(experience[0].bullets, resumeWork(content.resume, variant.id));
+    assert.ok(experience[0].bullets.length >= 6);
+    const examples = variant.sections.find(([name]) => name === 'Selected Projects')[1];
+    assert.ok(examples.length >= 2 && examples.every((project) =>
+      /(?:Tested local implementation|Reference design)$/.test(project.heading)
+      && project.bullets.length >= 2 && project.url.startsWith(data.profile.siteUrl)));
   }
 });
 
@@ -42,6 +43,8 @@ test('rejects schema failures, invalid references, and unsafe canonical URLs', (
     (copy) => { copy.projects[0].source = 'missing.py'; },
     (copy) => { copy.resume.variants['ai-data-engineer'].priorities.push('unknown'); },
     (copy) => { copy.resume.certifications.push('unknown'); },
+    (copy) => { copy.resume.variants.general.credentials.push('unknown'); },
+    (copy) => { delete copy.resume.projectEvidence['cdc-replay']; },
     (copy) => { copy.resume.variants['ai-data-engineer'].projects[0] = 'lakehouse'; },
   ]) {
     const copy = structuredClone(content);
@@ -61,11 +64,12 @@ test('projection suppresses unverified titles, outcomes, credentials and private
   const result = publicContent(validateContent(copy));
   const variants = resumeVariants(result);
   const text = JSON.stringify(variants);
-  const chronology = (variant) => variant.sections.find(([name]) => name === 'Professional experience')[1];
+  const chronology = (variant) => variant.sections.find(([name]) => name === 'Professional Experience')[1]
+    .map(({ heading }) => heading);
   assert.ok(variants.every((variant) => JSON.stringify(chronology(variant)) === JSON.stringify(chronology(variants[0]))));
   assert.doesNotMatch(text, /demo-private|Larsen|FinOps Specialist/i);
   assert.match(text, /Lead Data Engineer — Tata Consultancy Services/);
-  assert.match(text, /Microsoft certifications reported in source résumé/);
+  assert.match(text, /Certifications \(self-reported\)/);
   assert.equal(result.history.experience.length, 2);
   copy.history.experience[0].verification = 'verified';
   copy.history.experience[0].title = 'Verified test title';

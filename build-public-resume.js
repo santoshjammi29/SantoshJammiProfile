@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, publicContent, repoFile, siteUrl } from './scripts/content.js';
 import { pages } from './scripts/pages.js';
-import { resumeMarkdown, resumeText, resumeVariants } from './scripts/resumes.js';
+import { resumeMarkdown, resumeText, resumeVariants, resumeWork } from './scripts/resumes.js';
 import { contentPolicy, header, html, layout, link, newTab } from './scripts/templates.js';
 
 const data = publicContent(loadContent());
@@ -46,7 +46,7 @@ try {
   const matcher = {
     roles: data.roles.map(({ id, name, interview }) => ({
       id, name, interview: interview.map(({ question }) => question),
-      highlights: data.resume.variants[id].priorities.map((key) => data.resume.highlights[key]),
+      highlights: resumeWork(data.resume, id),
     })),
     skills: data.skills.map(({ id, name, aliases, roles, evidence, projects }) => ({ id, name, aliases, roles, evidence, projects })),
     projects: data.projects.map(({ id, name, roles, evidence }) => ({ id, name, roles, evidence })),

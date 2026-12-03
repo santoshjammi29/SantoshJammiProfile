@@ -18,7 +18,7 @@ def check(pdf, variant):
     first, second = (normalized(page.extract_text()) for page in reader.pages)
     assert first.startswith(metadata["name"]), (pdf, "unexpected print header", first[:100])
     assert second.startswith(metadata["pageBreakBefore"]), (pdf, "unexpected page break", second[:100])
-    assert "Portfolio projects are personal implementations or labeled reference designs." in second, (pdf, "missing ending")
+    assert "Education" in second and "Raghu Engineering College" in second, (pdf, "missing ending")
     print(f"{pdf.name} ({variant}) has the expected two-page layout.")
 
 

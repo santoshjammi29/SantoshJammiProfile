@@ -64,10 +64,15 @@ export function validateContent(data) {
   const highlights = new Map(Object.entries(resume.highlights));
   for (const id of ['general', ...roleOrder]) {
     if (!resume.variants[id]) throw new Error(`Missing résumé data for ${id}`);
-    requireRefs(resume.variants[id].priorities, highlights, `${id} résumé priorities`);
-    requireRefs(resume.variants[id].projects, projects, id + ' résumé projects', (project) => (
+    const selection = resume.variants[id];
+    requireRefs(selection.priorities, highlights, id + ' résumé priorities');
+    const selectedHighlights = new Map(selection.priorities.map((key) => [key, resume.highlights[key]]));
+    requireRefs(Object.keys(selection.wording ?? {}), selectedHighlights, id + ' résumé wording');
+    requireRefs(selection.credentials, credentials, id + ' résumé credentials',
+      (credential) => resume.certifications.includes(credential.id));
+    requireRefs(selection.projects, projects, id + ' résumé projects', (project) => (
       project.public && ['implemented', 'research'].includes(project.evidence)
-      && (id === 'general' || project.roles.includes(id))
+      && (id === 'general' || project.roles.includes(id)) && Object.hasOwn(resume.projectEvidence, project.id)
     ));
   }
   index(history.education, 'education');

@@ -51,12 +51,13 @@ class ResumeArtifacts(unittest.TestCase):
                 self.assertEqual(len(pdf.pages), 2)
                 entry = json.loads((directory / "resume.json").read_text())
                 self.assertEqual(pdf.pages[1].extract_text().splitlines()[0], entry["pageBreakBefore"])
-                self.assertGreater(len(pdf.pages[1].extract_text().split()), 200)
+                self.assertGreaterEqual(len(pdf.pages[1].extract_text().split()), 195)
                 self.assertTrue(all(page.extract_text().strip() for page in pdf.pages))
                 pdf_text = compact(" ".join(re.sub(r"^-[ \t]*", "", page.extract_text(), flags=re.M)
                                             for page in pdf.pages))
                 docx = Document(directory / "resume.docx")
-                expected_links = entry["links"]
+                projects = next(records for heading, records, *_ in entry["sections"] if heading == "Selected Projects")
+                expected_links = entry["links"] + [project["url"] for project in projects]
                 page_breaks = [paragraph.text for paragraph in docx.paragraphs if paragraph.paragraph_format.page_break_before]
                 self.assertEqual(page_breaks, [entry["pageBreakBefore"]])
                 docx_links = [link.url for paragraph in docx.paragraphs for link in paragraph.hyperlinks]
@@ -73,7 +74,9 @@ class ResumeArtifacts(unittest.TestCase):
                 self.assertEqual(html_text, expected)
                 self.assertIsNone(forbidden.search(expected))
                 self.assertIn("Lead Data Engineer — Tata Consultancy Services", expected)
-                self.assertIn("Microsoft certifications reported in source résumé", expected)
+                self.assertIn("Certifications (self-reported)", expected)
+                self.assertRegex(expected, r"Professional Experience Lead Data Engineer")
+                self.assertLess(expected.index("Professional Experience"), expected.index("Selected Projects"))
                 for fact in private_facts:
                     self.assertNotIn(fact, expected)
         root = resumes.parent

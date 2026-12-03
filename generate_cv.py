@@ -22,7 +22,6 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import HRFlowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer
 
 INK = "#17283D"
-MUTED = "#4A6074"
 RULE = "#D8E0E8"
 ACCENTS = {
     "indigo": "#244C79",
@@ -34,51 +33,64 @@ ACCENTS = {
 
 
 def sections(entry):
-    for title, values, *options in [("Professional summary", [entry["summary"]]), *entry["sections"]]:
-        yield title, values, bool(options and options[0])
+    for title, values, *options in [("Professional Summary", [entry["summary"]]), *entry["sections"]]:
+        yield title, values, options[0] if options else None
+
+
+def section_lines(values, kind):
+    if kind == "groups":
+        for group in values:
+            yield group["heading"], "Group"
+            for bullet in group["bullets"]:
+                yield bullet, "Bullet"
+            if "url" in group:
+                yield group["url"], "Contact"
+    else:
+        for value in values:
+            yield value, "Bullet" if kind == "bullets" else "Body"
 
 
 def lead_phrase(title, value):
-    styled = {"Core competencies", "Professional experience", "Engineering focus", "Selected personal engineering projects"}
     first, separator, rest = value.partition(" — ")
-    return (first, separator + rest) if title in styled and separator else ("", value)
+    return (first, separator + rest) if title == "Technical Skills" and separator else ("", value)
 
 
 def create_pdf(entry, path):
     general = entry["id"] == "general"
     accent = colors.HexColor(ACCENTS[entry["accent"]])
     ink = colors.HexColor(INK)
-    muted = colors.HexColor(MUTED)
     styles = {
         "Name": ParagraphStyle("Name", fontName="Helvetica-Bold", fontSize=29, leading=33, textColor=ink),
-        "Subtitle": ParagraphStyle("Subtitle", fontName="Helvetica-Bold", fontSize=14, leading=17, textColor=accent, spaceAfter=3),
-        "Positioning": ParagraphStyle("Positioning", fontSize=11, leading=14, textColor=muted, spaceAfter=8),
+        "Subtitle": ParagraphStyle("Subtitle", fontName="Helvetica-Bold", fontSize=14, leading=17, textColor=accent, spaceAfter=7),
         "Contact": ParagraphStyle("Contact", fontSize=9, leading=11, textColor=accent, spaceAfter=0),
         "Heading": ParagraphStyle("Heading", fontName="Helvetica-Bold", fontSize=11.5 if general else 12, leading=15, spaceBefore=9 if general else 11,
                                   spaceAfter=4, keepWithNext=True, textColor=accent),
         "Body": ParagraphStyle("Body", fontSize=10.5 if general else 11, leading=13.1 if general else 14.4, spaceAfter=4, textColor=ink),
-        "Note": ParagraphStyle("Note", fontSize=9.5, leading=12, spaceAfter=3, textColor=muted),
+        "Group": ParagraphStyle("Group", fontName="Helvetica-Bold", fontSize=10.8, leading=14,
+                                  spaceBefore=5, spaceAfter=4, keepWithNext=True, textColor=ink),
     }
     styles["Bullet"] = ParagraphStyle("Bullet", parent=styles["Body"], leftIndent=12, bulletIndent=1)
     story = [
         Paragraph(escape(entry["name"]), styles["Name"]),
         Paragraph(escape(entry["headline"]), styles["Subtitle"]),
-        Paragraph(escape(entry["positioning"]), styles["Positioning"]),
     ]
     for url in entry["links"]:
         clean = escape(url, {'"': '&quot;'})
         story.append(Paragraph(f'<link href="{clean}">{clean}</link>', styles["Contact"]))
     story.extend([Spacer(1, 9), HRFlowable(width="100%", thickness=0.6, color=colors.HexColor(RULE))])
-    for title, values, bullet in sections(entry):
+    for title, values, kind in sections(entry):
         if title == entry["pageBreakBefore"]:
             story.append(PageBreak())
         story.append(Paragraph(escape(title), styles["Heading"]))
-        style = styles["Note" if title == "Source note" else "Bullet" if bullet else "Body"]
-        for value in values:
+        for value, row in section_lines(values, kind):
+            if row == "Contact":
+                clean = escape(value, {'"': '&quot;'})
+                story.append(Paragraph(f'<link href="{clean}">{clean}</link>', styles[row]))
+                continue
             lead, rest = lead_phrase(title, value)
             text = (f"<b>{escape(lead)}</b>" if lead else "") + escape(rest)
-            paragraph = Paragraph(text, style, bulletText="-" if bullet else None)
-            story.append(KeepTogether([paragraph]) if bullet else paragraph)
+            paragraph = Paragraph(text, styles[row], bulletText="-" if row == "Bullet" else None)
+            story.append(KeepTogether([paragraph]) if row == "Bullet" else paragraph)
     document = SimpleDocTemplate(str(path), pagesize=A4, title=f'{entry["name"]} - {entry["headline"]}',
                                  author=entry["name"], leftMargin=47, rightMargin=47,
                                  topMargin=43, bottomMargin=40, invariant=1)
@@ -117,11 +129,11 @@ def create_docx(entry, path):
     page.top_margin = Inches(0.6)
     page.bottom_margin = Inches(0.54)
     styles = doc.styles
-    for name in ("Positioning", "Contact Line", "Source Note"):
+    for name in ("Contact Line",):
         styles.add_style(name, styles["Normal"].type).base_style = styles["Normal"]
     for name, size, color in (("Normal", body_size, INK), ("List Bullet", body_size, INK), ("Title", 29, INK),
-                              ("Subtitle", 14, accent), ("Heading 1", 11.5, accent), ("Positioning", 11, MUTED),
-                              ("Contact Line", 9, accent), ("Source Note", 9.5, MUTED)):
+                              ("Subtitle", 14, accent), ("Heading 1", 11.5, accent),
+                              ("Heading 2", 10.8, INK), ("Contact Line", 9, accent)):
         style = styles[name]
         style.font.name = "Arial"
         style.font.size = Pt(size)
@@ -132,13 +144,15 @@ def create_docx(entry, path):
         style.paragraph_format.line_spacing = 1.07
     styles["Title"].font.bold = True
     styles["Subtitle"].font.bold = True
-    styles["Positioning"].paragraph_format.space_after = Pt(8)
+    styles["Subtitle"].paragraph_format.space_after = Pt(7)
     styles["Contact Line"].paragraph_format.space_after = Pt(0)
     styles["Heading 1"].paragraph_format.space_before = Pt(9)
     styles["Heading 1"].paragraph_format.keep_with_next = True
+    styles["Heading 2"].paragraph_format.space_before = Pt(5)
+    styles["Heading 2"].paragraph_format.keep_with_next = True
+    styles["Heading 2"].font.bold = True
     doc.add_paragraph(entry["name"], "Title")
     doc.add_paragraph(entry["headline"], "Subtitle")
-    doc.add_paragraph(entry["positioning"], "Positioning")
     for url in entry["links"]:
         contact = doc.add_paragraph(style="Contact Line")
         add_docx_link(contact, url)
@@ -149,14 +163,17 @@ def create_docx(entry, path):
     rule.append(bottom)
     contact._p.get_or_add_pPr().append(rule)
     contact.paragraph_format.space_after = Pt(9)
-    for title, values, bullet in sections(entry):
+    for title, values, kind in sections(entry):
         heading = doc.add_heading(title, level=1)
         if title == entry["pageBreakBefore"]:
             heading.paragraph_format.page_break_before = True
-        style = "Source Note" if title == "Source note" else "List Bullet" if bullet else "Normal"
-        for value in values:
-            lead, rest = lead_phrase(title, value)
+        for value, row in section_lines(values, kind):
+            style = {"Body": "Normal", "Bullet": "List Bullet", "Group": "Heading 2", "Contact": "Contact Line"}[row]
             paragraph = doc.add_paragraph(style=style)
+            if row == "Contact":
+                add_docx_link(paragraph, value)
+                continue
+            lead, rest = lead_phrase(title, value)
             if lead:
                 paragraph.add_run(lead).bold = True
             paragraph.add_run(rest)

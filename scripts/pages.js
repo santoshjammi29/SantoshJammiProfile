@@ -1,6 +1,7 @@
 import { labDirectory, labPages } from './lab-pages.js';
 import { knowledgePages, privacyPage, changelogPage } from './knowledge.js';
 import { cdcLab } from './cdc-lab.js';
+import { resumeWork } from './resumes.js';
 import { evidenceLabels } from './content.js';
 import { html, route, items, link, tags, header, section, card, resumeFilename, resumeFormats, newTab, diagram, controls, select, copyBlock } from './templates.js';
 
@@ -39,7 +40,7 @@ function employmentDetails(row, resume, open = false) {
 
 function experiencePage({ history, resume }) {
   const current = history.experience.find(({ id }) => id === resume.employment);
-  const highlights = resume.variants.general.priorities.map((id) => resume.highlights[id]);
+  const highlights = resumeWork(resume, 'general');
   return header('Professional experience', 'Career history and selected work from the public résumé.')
     + section('Employment history', history.experience.map((row) => employmentDetails(row, resume, true)).join(''))
     + (current ? section('Selected work at ' + current.organization,
@@ -102,7 +103,7 @@ function recruiterRole(data, role, variant) {
       ${link(data.profile.linkedin, 'Contact on LinkedIn', 'class="button secondary"')}</div>`
     + section('Relevant competencies', items(selection.competencies))
     + section('Selected professional work', '<p>These examples come from the owner-supplied résumé.</p>'
-      + items(selection.priorities.map((id) => data.resume.highlights[id])))
+      + items(resumeWork(data.resume, role.id)))
     + (employment.length ? section('Career history', employment.map((row) => employmentDetails(row, data.resume)).join('')) : '')
     + (verifiedCredentials.length ? section('Verified credentials',
       '<ul>' + verifiedCredentials.map(({ url, name }) => '<li>' + link(url, name) + '</li>').join('') + '</ul>') : '')
@@ -130,10 +131,15 @@ function resumeLine(value, emphasize) {
 }
 
 export function resumePage(variant, root) {
-  const blocks = variant.sections.map(([title, values, list]) => {
-    const body = list
-      ? `<ul>${values.map((value) => `<li>${resumeLine(value, true)}</li>`).join('')}</ul>`
-      : values.map((value) => `<p>${resumeLine(value, title === 'Professional experience')}</p>`).join('');
+  const list = (values, emphasize = false) => `<ul>${values.map((value) => `<li>${resumeLine(value, emphasize)}</li>`).join('')}</ul>`;
+  const blocks = variant.sections.map(([title, values, type]) => {
+    const body = type === 'groups'
+      ? values.map(({ heading, bullets, url }) => `<div class="resume-group">
+        <h3>${html(heading)}</h3>${list(bullets)}
+        ${url ? `<p class="resume-project-link">${link(url, url)}</p>` : ''}</div>`).join('')
+      : type === 'bullets'
+        ? list(values, true)
+        : values.map((value) => `<p>${html(value)}</p>`).join('');
     return `<section class="resume-section${title === variant.pageBreakBefore ? ' resume-page-break' : ''}">
       <h2>${html(title)}</h2>${body}</section>`;
   }).join('');
@@ -141,9 +147,8 @@ export function resumePage(variant, root) {
   ${resumeFormats(root, variant.id)}<button type="button" data-print class="quiet">Print résumé</button></div>
 <article class="resume-sheet">
 <header class="resume-heading"><h1>${html(variant.name)}</h1><p class="resume-headline">${html(variant.headline)}</p>
-<p class="resume-positioning">${html(variant.positioning)}</p>
 <div class="download-links resume-contact">${variant.links.map((url) => link(url, url)).join('')}</div></header>
-<section class="resume-section resume-summary"><h2>Professional summary</h2><p>${html(variant.summary)}</p></section>
+<section class="resume-section resume-summary"><h2>Professional Summary</h2><p>${html(variant.summary)}</p></section>
 ${blocks}
 </article>`;
 }

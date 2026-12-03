@@ -2,90 +2,349 @@
   "source": "Owner-supplied Lead Data Engineer résumé, December 2026",
   "employment": "tcs",
   "employmentTitle": "Lead Data Engineer",
-  "certifications": ["dp-600", "dp-203", "pl-300", "ai-900", "dp-900", "az-900"],
+  "certifications": [
+    "dp-600",
+    "dp-203",
+    "pl-300",
+    "ai-900",
+    "dp-900",
+    "az-900"
+  ],
   "highlights": {
-    "ingestion": "Built batch and change data capture (CDC) pipelines with Azure Data Factory and PySpark. Used idempotent pipeline design, automated retries and self-hosted integration runtimes where required.",
-    "performance": "Addressed the ADLS Gen2 small-file problem with automated bin-packing to target 128–256 MB Parquet files. Tuned Azure Data Factory Mapping Data Flows from 32 to 8 data integration units (DIUs). The source résumé reports a 40% reduction in query latency and compute costs for the optimization effort.",
-    "regulatory": "Built data preparation pipelines for Basel IV capital calculation and Internal Ratings-Based (IRB) credit-risk model updates for a Dutch banking client. Supported IFRS 9 lineage tracking and Microsoft Purview audit logging.",
-    "contracts": "Applied Open Data Contract Standard (ODCS) schema checks before Bronze ingestion. Routed schema drift to dead-letter quarantine so incompatible data could be investigated before it reached downstream tables.",
-    "lakehouse": "Led delivery of Bronze, Silver and Gold lakehouse pipelines on Microsoft Fabric and Azure Databricks. Used PySpark windowing by primary key and event timestamp to sequence late CDC changes and deletes before Delta Lake MERGE operations. Migrated high-churn Silver tables to Liquid Clustering to reduce rewrite overhead.",
-    "release": "Implemented trunk-based Git workflows with branch policies, required pull-request approvals and automated build validation. Built multi-stage Azure DevOps YAML pipelines with test and promotion gates across Dev, QA, UAT and Production, and used Azure Key Vault for secret integration.",
-    "cutover": "Led onsite technical execution in the Netherlands from September through November 2024. Partnered with Data Architects, Business Analysts and Product Owners on Big Room and PI Planning, risk mitigation and cutover runbooks. The source résumé reports zero downtime and zero go-live defects for the Q4 regulatory release.",
-    "leadership": "Led an onshore and offshore squad of five or more engineers. Ran standups, backlog refinement and code reviews, mentored engineers and identified data-contract drift and pipeline bottlenecks before releases.",
-    "ai": "Applied Azure AI Fundamentals concepts to prepare structured inputs for vector search ingestion in Azure AI Search. Supported data quality and GDPR compliance workflows alongside ingestion and audit controls."
+    "ingestion": "Built batch and change data capture (CDC) pipelines in Azure Data Factory and PySpark. Used idempotent processing, automated retries and self-hosted integration runtimes where required.",
+    "performance": "Compacted ADLS Gen2 Parquet files to a 128–256 MB target and right-sized Azure Data Factory Mapping Data Flows from 32 to 8 data integration units. The combined work was reported to reduce query latency and compute costs by 40%.",
+    "regulatory": "Built data preparation pipelines for Basel IV capital calculations and Internal Ratings-Based (IRB) credit-risk model updates. Supported IFRS 9 lineage and Microsoft Purview audit logging for a Dutch banking client.",
+    "contracts": "Validated data against Open Data Contract Standard (ODCS) schemas before Bronze ingestion. Routed incompatible changes to dead-letter quarantine before they reached curated datasets.",
+    "lakehouse": "Led Bronze, Silver and Gold lakehouse delivery on Microsoft Fabric and Azure Databricks. Sequenced late changes and deletes by primary key and event timestamp in PySpark before Delta MERGE, and migrated high-churn Silver tables to Liquid Clustering.",
+    "release": "Built Azure DevOps YAML CI/CD pipelines with validation and promotion gates across Dev, QA, UAT and Production. Established trunk-based Git workflows with required pull-request approvals and integrated Azure Key Vault for secrets.",
+    "cutover": "Led onsite technical execution in the Netherlands from September to November 2024. Coordinated PI Planning, release risks and cutover runbooks with engineering, architecture, business analysis and product. The Q4 release reported zero downtime and zero go-live defects.",
+    "leadership": "Led an onshore and offshore squad of five or more engineers. Mentored engineers through code review and used backlog refinement to identify schema drift and pipeline bottlenecks before releases.",
+    "ai": "Prepared structured inputs for vector search ingestion in Azure AI Search. Supported data quality and GDPR workflows alongside ingestion and audit controls."
   },
   "variants": {
     "general": {
-      "summary": "Lead Data Engineer building Azure, Databricks and Microsoft Fabric data platforms for regulated banking. Leads batch and change data capture delivery, Delta lakehouse design and controlled Azure DevOps releases. Combines pipeline reliability and cost optimization with engineering leadership, audit traceability and onsite cutover execution in the Netherlands.",
-      "competencies": ["Pipelines and storage — Azure Data Factory, ADLS Gen2, PySpark, CDC, Delta Lake and Microsoft Fabric.", "Delivery and governance — Azure DevOps YAML, Git branch policies, Key Vault, ODCS contracts, Purview and release readiness.", "Risk and analytics — Basel IV, IRB data preparation, IFRS 9 lineage, dimensional modeling and Power BI.", "AI and automation — Azure AI Search ingestion, vector search preparation, Terraform, Bicep and Entra ID."],
-      "priorities": ["regulatory", "ingestion", "lakehouse", "release", "cutover", "performance", "contracts", "leadership", "ai"],
+      "summary": "Lead Data Engineer delivering Azure, Databricks and Microsoft Fabric data platforms for regulated banking. Leads batch and CDC ingestion, Delta Lake delivery, and controlled Azure DevOps releases. Combines audit traceability and performance tuning with leadership of distributed engineering teams.",
+      "competencies": [
+        "Data engineering — Azure Data Factory, PySpark, ADLS Gen2, batch ingestion, CDC, retry handling, SQL.",
+        "Lakehouse and analytics — Azure Databricks, Microsoft Fabric, Delta Lake, medallion layers, dimensional modeling, Power BI.",
+        "Delivery and governance — Azure DevOps YAML, Git, Key Vault, data contracts, Microsoft Purview, release gates."
+      ],
+      "priorities": [
+        "regulatory",
+        "lakehouse",
+        "ingestion",
+        "performance",
+        "release",
+        "cutover",
+        "leadership",
+        "contracts",
+        "ai"
+      ],
       "positioning": "End-to-end data platform delivery",
-      "scope": ["Regulatory data delivery — Connects Basel IV and IRB data preparation to governed ingestion and IFRS 9 traceability. Worked across engineering, architecture, business analysis and product during planning and cutover.", "Engineering leadership — Led a distributed engineering squad and combined release readiness with code review, mentoring and early investigation of contract drift and bottlenecks."],
-      "projects": ["cdc-replay", "release-promotion", "ai-platform"]
+      "projects": [
+        "cdc-replay",
+        "release-promotion",
+        "ai-platform"
+      ],
+      "credentials": [
+        "dp-203",
+        "dp-600",
+        "pl-300",
+        "az-900",
+        "dp-900",
+        "ai-900"
+      ]
     },
     "senior-data-engineer": {
-      "summary": "Lead Data Engineer building batch and change data capture pipelines for regulated banking. Designs retry-safe ingestion in Azure Data Factory, sequences late events and deletes in PySpark, and protects Delta tables from incompatible changes. Works across file compaction, compute tuning and lineage so pipelines stay supportable after release.",
-      "competencies": ["Ingestion — Azure Data Factory Mapping Data Flows, PySpark, ADLS Gen2, Event Hubs, Azure Functions, retry and idempotency patterns.", "Data correctness — Primary-key CDC sequencing, Delta MERGE, schema enforcement and evolution, ODCS pre-ingestion checks and quarantine.", "Performance and modeling — Parquet compaction, ADF DIU tuning, dimensional modeling, SCD Types 1 and 2, and Data Vault 2.0."],
-      "priorities": ["ingestion", "lakehouse", "contracts", "performance", "regulatory"],
+      "summary": "Lead Data Engineer focused on reliable pipelines for regulated data. Builds repeatable Azure Data Factory and PySpark ingestion, sequences late CDC events in Delta Lake, and hardens the path from source validation through curated data. Tunes file size and compute and supports production cutovers.",
+      "competencies": [
+        "Ingestion and transformation — Azure Data Factory, PySpark, SQL, ADLS Gen2, batch and CDC, self-hosted integration runtime.",
+        "Correctness and recovery — Idempotency, retry handling, schema validation, quarantine, deterministic change ordering, Delta MERGE.",
+        "Operations — Parquet compaction, compute sizing, data lineage, release readiness, data reconciliation in portfolio projects."
+      ],
+      "priorities": [
+        "ingestion",
+        "contracts",
+        "lakehouse",
+        "performance",
+        "regulatory",
+        "cutover",
+        "leadership"
+      ],
       "positioning": "Reliable ingestion and recoverable pipelines",
-      "scope": ["Ingestion and recovery — Builds for repeated delivery and late changes. Uses primary-key and event-time ordering to determine which change can safely be merged into a curated table.", "Data trust — Validates schemas at the ingestion boundary, quarantines incompatible rows and preserves lineage for audit. This keeps data issues visible before they reach regulatory outputs."],
-      "projects": ["cdc-replay", "observability"]
+      "projects": [
+        "cdc-replay",
+        "observability",
+        "lakehouse"
+      ],
+      "credentials": [
+        "dp-203",
+        "dp-600",
+        "dp-900"
+      ],
+      "wording": {
+        "lakehouse": "Sequenced late CDC events and deletes by primary key and event timestamp in PySpark so Delta MERGE can apply the correct change. Led delivery across Bronze, Silver and Gold on Azure Databricks and Microsoft Fabric."
+      }
     },
     "devops-engineer": {
-      "summary": "Lead Data Engineer specializing in DataOps for regulated Azure data platforms. Builds multi-stage Azure DevOps YAML pipelines, enforces branch policies and review gates, and coordinates controlled promotion across delivery environments. Led onsite planning and cutover for a Q4 banking release in the Netherlands.",
-      "competencies": ["Delivery automation — Azure DevOps multi-stage YAML, Git trunk-based development, branch policies, PR approval gates and automated build and test validation.", "Release operations — Dev, QA, UAT and Production promotion, rollback planning, release runbooks, risk review and cutover coordination.", "Cloud controls — Azure Key Vault, Entra ID RBAC and service principals, Terraform and Bicep."],
-      "priorities": ["release", "cutover", "leadership", "contracts", "regulatory"],
+      "summary": "Lead Data Engineer specializing in Azure DataOps and controlled releases for regulated workloads. Builds Azure DevOps YAML pipelines, sets Git review requirements, and coordinates release readiness across four environments. Led the technical cutover for a Q4 banking release in the Netherlands.",
+      "competencies": [
+        "CI/CD — Azure DevOps Pipelines, multi-stage YAML, Git, trunk-based development, pull-request approvals, automated build validation.",
+        "Release controls — Dev, QA, UAT and Production promotion, Key Vault, environment gates, release runbooks and cutover planning.",
+        "Portfolio implementation — Artifact integrity checks, immutable promotion, rollback selection and policy-gated provisioning design."
+      ],
+      "priorities": [
+        "release",
+        "cutover",
+        "leadership",
+        "contracts",
+        "regulatory",
+        "performance",
+        "ingestion"
+      ],
       "positioning": "Controlled releases and production cutovers",
-      "scope": ["Release governance — Moves delivery checks upstream with trunk-based development, required pull-request approval and build validation. Uses test and promotion gates before production and Azure Key Vault for secret integration.", "Cutover coordination — Uses risk reviews and runbooks to align engineers, architects, business analysts and product owners on release readiness. The accompanying personal lab illustrates artifact identity and rollback decisions."],
-      "projects": ["release-promotion", "platform"]
+      "projects": [
+        "release-promotion",
+        "platform"
+      ],
+      "credentials": [
+        "az-900",
+        "dp-203",
+        "dp-600"
+      ],
+      "wording": {
+        "contracts": "Added upstream ODCS checks and quarantine routing so schema drift could be investigated before incompatible source changes reached downstream tables.",
+        "leadership": "Led a distributed squad of five or more engineers. Used review and backlog refinement to surface contract drift and pipeline bottlenecks ahead of release."
+      }
     },
     "databricks-engineer": {
-      "summary": "Lead Data Engineer delivering lakehouse pipelines across Azure Databricks and Microsoft Fabric. Applies PySpark windowing and Delta MERGE to late changes and deletes, validates schemas at Bronze ingestion and tunes high-churn Silver tables. Connects Spark transformations to Azure ingestion and governed downstream consumption.",
-      "competencies": ["Databricks and Spark — Databricks Workflows, PySpark DataFrame API, Catalyst, Adaptive Query Execution (AQE), Structured Streaming and Delta Live Tables.", "Delta Lake — MERGE, ACID, time travel, schema enforcement and controlled evolution, Liquid Clustering and medallion architecture.", "Integration and operations — ADF orchestration, ADLS Gen2 Parquet compaction, audit lineage and multi-environment release gates."],
-      "priorities": ["lakehouse", "performance", "contracts", "ingestion", "regulatory"],
+      "summary": "Lead Data Engineer delivering Azure Databricks and Microsoft Fabric lakehouse pipelines. Uses PySpark and Delta Lake for change ordering, reliable merges and curated data. Combines layout optimization, source schema checks and repeatable releases with an interest in measuring Spark execution.",
+      "competencies": [
+        "Databricks and Spark — Azure Databricks, PySpark DataFrames, SQL, window functions, partition-aware processing.",
+        "Delta Lake — Delta MERGE, medallion architecture, CDC deletes, schema validation, Liquid Clustering, Parquet compaction.",
+        "Orchestration and governance — Azure Data Factory, ADLS Gen2, Azure DevOps, Purview. Unity Catalog and Spark join comparison in portfolio work."
+      ],
+      "priorities": [
+        "lakehouse",
+        "performance",
+        "contracts",
+        "ingestion",
+        "release",
+        "regulatory",
+        "leadership"
+      ],
       "positioning": "Delta Lake design and Spark processing",
-      "scope": ["Merge correctness — Partitions event ordering by primary key and uses event timestamps to prepare updates and deletes for Delta MERGE. Links Bronze schema validation to reliable Silver processing.", "Table layout and maintenance — Applied Liquid Clustering to high-churn Silver tables and addressed small Parquet files in ADLS Gen2. The separate reference design documents replay and access checks for a Databricks workspace."],
-      "projects": ["lakehouse", "cdc-replay"]
+      "projects": [
+        "lakehouse",
+        "cdc-replay"
+      ],
+      "credentials": [
+        "dp-203",
+        "dp-600",
+        "dp-900"
+      ],
+      "wording": {
+        "lakehouse": "Led medallion delivery on Azure Databricks and Microsoft Fabric. Used PySpark windows over primary keys and event timestamps to stage late updates and deletes for Delta MERGE. Changed high-churn Silver tables to Liquid Clustering to reduce rewrite overhead."
+      }
     },
     "ai-data-engineer": {
-      "summary": "Lead Data Engineer with experience preparing structured inputs for vector search ingestion in Azure AI Search. Brings data contracts, versioned change handling and audit traceability from regulated banking. Personal implementations extend those foundations to document chunking, tenant-aware retrieval, citation checks and ranking evaluation.",
-      "competencies": ["Retrieval data preparation — Azure AI Search ingestion, structured vector search inputs and retrieval-augmented generation (RAG) preparation.", "Reliable data foundations — PySpark, Azure Data Factory, schema contracts, CDC sequencing, deletion handling and Purview audit lineage.", "Evaluation and quality — Great Expectations and Soda Core familiarity. Portfolio labs demonstrate hybrid ranking, tenant isolation, Recall@K, MRR, nDCG and source citations."],
-      "priorities": ["ai", "contracts", "lakehouse", "regulatory"],
+      "summary": "Lead Data Engineer with experience preparing structured inputs for Azure AI Search. Brings change processing, schema contracts, audit lineage and GDPR workflow support to AI ingestion. Personal projects demonstrate versioned document ingestion, tenant-scoped retrieval, citation validation and relevance evaluation.",
+      "competencies": [
+        "Professional scope — Azure AI Search input preparation, Azure Data Factory, PySpark, CDC, schema contracts, Purview audit lineage.",
+        "Retrieval project skills — Python, document chunking, revision-aware indexes, lexical and hybrid ranking, tenant filtering, extractive citations.",
+        "Evaluation — Precision@K, Recall@K, mean reciprocal rank and nDCG. Tests for deleted-document leakage, duplicate IDs and citation correctness."
+      ],
+      "priorities": [
+        "ai",
+        "contracts",
+        "ingestion",
+        "lakehouse",
+        "regulatory",
+        "release"
+      ],
       "positioning": "AI ingestion, governed retrieval and evaluation",
-      "scope": ["AI data preparation — Applies ingestion and validation practices to search-ready records. Professional work covered structured input preparation for Azure AI Search and supported data quality and GDPR workflows.", "Retrieval experiments — Personal implementations check access scope, latest document revision and deletion before returning passages. Evaluation reports retrieval quality using labeled examples and source citations."],
-      "projects": ["ai-platform", "retrieval-evaluation"]
+      "projects": [
+        "ai-platform",
+        "retrieval-evaluation"
+      ],
+      "credentials": [
+        "ai-900",
+        "dp-203",
+        "dp-900"
+      ],
+      "wording": {
+        "ai": "Prepared structured input records for vector search ingestion in Azure AI Search. Supported validation and GDPR-related workflows alongside audit controls for regulated data.",
+        "lakehouse": "Ordered late updates and deletes using PySpark windows and applied them through Delta MERGE. Brought version-aware ingestion patterns to curated data across Azure Databricks and Fabric."
+      }
     },
     "azure-data-engineer": {
-      "summary": "Lead Data Engineer delivering regulated workloads with Azure Data Factory, ADLS Gen2, Azure Databricks and PySpark. Designs reliable ingestion and tuning across orchestration, compute and storage. Uses Azure DevOps gates, Key Vault and Purview to support delivery and audit across environments.",
-      "competencies": ["Azure data services — Azure Data Factory Mapping Data Flows, self-hosted integration runtimes, ADLS Gen2, Azure Databricks, Event Hubs and Azure Functions.", "Optimization — ADF DIU tuning, runtime right-sizing and Parquet file compaction.", "Governance and infrastructure — Key Vault, Entra ID, Purview, Terraform, Bicep and gated Azure DevOps releases."],
-      "priorities": ["ingestion", "performance", "release", "regulatory", "contracts"],
+      "summary": "Lead Data Engineer building regulated data workloads on Microsoft Azure. Delivers batch and CDC ingestion with Azure Data Factory, ADLS Gen2 and PySpark, tunes storage and compute, and supports audit and multi-environment releases through Microsoft Purview and Azure DevOps.",
+      "competencies": [
+        "Azure services — Azure Data Factory, Mapping Data Flows, self-hosted integration runtime, ADLS Gen2, Azure Databricks.",
+        "Processing and optimization — PySpark, SQL, CDC, Delta Lake, idempotency, Parquet compaction, Data Integration Unit sizing.",
+        "Governance and releases — Microsoft Purview, Key Vault, Azure DevOps YAML, Git branch policies, promotion gates, cutover runbooks."
+      ],
+      "priorities": [
+        "ingestion",
+        "performance",
+        "release",
+        "contracts",
+        "regulatory",
+        "lakehouse",
+        "cutover"
+      ],
       "positioning": "Azure ingestion, performance and governance",
-      "scope": ["Azure ingestion patterns — Combines batch and CDC pipelines with automated retries and self-hosted integration runtimes where needed. Uses Parquet file layout and Data Integration Unit sizing to manage storage and compute work.", "Cloud delivery and lineage — Uses Azure DevOps for controlled promotion and Key Vault to integrate secrets. Supports Purview audit logging alongside traceable regulatory data preparation."],
-      "projects": ["release-promotion", "platform"]
+      "projects": [
+        "release-promotion",
+        "platform",
+        "lakehouse"
+      ],
+      "credentials": [
+        "dp-203",
+        "az-900",
+        "dp-900",
+        "dp-600"
+      ],
+      "wording": {
+        "release": "Automated Dev-to-Production promotions with Azure DevOps YAML, build validation and environment gates. Used Key Vault for secret integration and required Git pull-request approvals."
+      }
     },
     "data-platform-engineer": {
-      "summary": "Lead Data Engineer operating shared Azure and Fabric pipelines for regulated workloads. Establishes ingestion contracts, quarantine controls and delivery gates that govern the path from raw data to curated tables. Coordinates reliability, platform cost and operating requirements across engineering and product.",
-      "competencies": ["Platform patterns — Medallion architecture, reusable batch and CDC ingestion, retry and idempotency, ODCS contracts and dead-letter quarantine.", "Operations — Parquet compaction, compute right-sizing, release runbooks, rollback planning, promotion gates and risk review.", "Governance and delivery — Purview lineage, Key Vault, Entra ID RBAC, Terraform, Bicep and cross-functional squad leadership."],
-      "priorities": ["contracts", "release", "performance", "leadership"],
+      "summary": "Lead Data Engineer building shared Azure and Microsoft Fabric pipeline capabilities. Defines ingestion and release controls, improves storage and compute efficiency, and coordinates engineering delivery for regulated workloads. Personal projects cover tenant onboarding, resource policy and pipeline observability.",
+      "competencies": [
+        "Shared platform — Azure Data Factory, ADLS Gen2, PySpark, Databricks, Microsoft Fabric, medallion pipelines, CDC.",
+        "Reliability and governance — Versioned data contracts, schema quarantine, retry handling, performance tuning, audit lineage, release gates.",
+        "Developer platform projects — Tenant-scoped catalogue, versioned contracts, storage quotas, freshness and volume checks."
+      ],
+      "priorities": [
+        "contracts",
+        "release",
+        "performance",
+        "leadership",
+        "lakehouse",
+        "ingestion",
+        "regulatory"
+      ],
       "positioning": "Shared platforms and operational controls",
-      "scope": ["Reusable platform patterns — Applies ingestion contracts, retry handling and quarantine before downstream processing. Pairs pipeline safeguards with environment promotion controls for repeatable delivery.", "Platform operability — Works across file layout, compute right-sizing, release runbooks and audit lineage. Personal projects illustrate tenant registration, versioned contracts, quotas and first-attempt pipeline telemetry."],
-      "projects": ["platform", "observability"]
+      "projects": [
+        "platform",
+        "observability",
+        "release-promotion"
+      ],
+      "credentials": [
+        "dp-203",
+        "dp-600",
+        "az-900"
+      ],
+      "wording": {
+        "contracts": "Established an ingestion control point using ODCS schema checks before Bronze. Routed incompatible records to quarantine so teams had a common path to diagnose schema changes.",
+        "release": "Implemented common Azure DevOps build, test and promotion controls across four environments. Paired release gates with reviewed Git changes and Key Vault integration."
+      }
     },
     "analytics-engineer": {
-      "summary": "Lead Data Engineer building governed analytics data foundations across Microsoft Fabric and Azure. Prepares Basel IV and IRB data, supports IFRS 9 lineage, and delivers curated Delta layers for downstream use. Connects dimensional modeling and Power BI knowledge to quality controls and controlled release practices.",
-      "competencies": ["Fabric and modeling — Bronze, Silver and Gold pipelines, Delta Lake, Kimball star and snowflake models, SCD Types 1 and 2, and Data Vault 2.0.", "Data quality and traceability — ODCS, schema validation, Purview lineage, IFRS 9 audit support and quarantine workflows.", "Analytics delivery — Power BI, PySpark transformations and controlled releases through Azure DevOps."],
-      "priorities": ["regulatory", "lakehouse", "contracts", "performance", "release"],
+      "summary": "Lead Data Engineer building governed analytics foundations across Microsoft Fabric and Azure. Leads curated Delta data delivery and supports Basel IV, IRB and IFRS 9 data requirements. Brings dimensional modeling and Power BI knowledge together with tested examples of fact grain, metric reconciliation and tenant scope.",
+      "competencies": [
+        "Analytics engineering — Microsoft Fabric, Power BI, SQL, dimensional modeling, star schema, curated Delta tables.",
+        "Pipeline and governance — Azure Data Factory, PySpark, Bronze/Silver/Gold, schema validation, Purview lineage, controlled releases.",
+        "Portfolio analytics — Synthetic sales mart, fact uniqueness, relationship validation, tenant-scoped reconciliation and DAX filter-context exercises."
+      ],
+      "priorities": [
+        "regulatory",
+        "lakehouse",
+        "contracts",
+        "performance",
+        "release",
+        "ingestion",
+        "leadership"
+      ],
       "positioning": "Fabric analytics, modeling and trusted metrics",
-      "scope": ["Analytics-ready data — Builds and governs the path from source contracts and Bronze checks through curated data, with attention to lineage and regulatory consumption.", "Modeling and delivery — Applies dimensional modeling concepts at the serving layer and connects analytics changes to controlled release gates. A personal sales model validates fact grain, tenant scope and reconciliation in SQLite."],
-      "projects": ["fabric-analytics", "lakehouse"]
+      "projects": [
+        "fabric-analytics",
+        "lakehouse"
+      ],
+      "credentials": [
+        "dp-600",
+        "pl-300",
+        "dp-203"
+      ],
+      "wording": {
+        "lakehouse": "Led Bronze, Silver and Gold delivery on Microsoft Fabric and Azure Databricks. Produced curated Delta layers from ordered CDC changes, with explicit handling for late updates and deletes.",
+        "regulatory": "Prepared governed datasets for Basel IV calculations and IRB model updates. Supported IFRS 9 lineage and Purview audit logging so downstream regulatory work retained traceability."
+      }
     },
     "data-architect": {
-      "summary": "Lead Data Engineer who connects Azure and Microsoft Fabric architecture decisions to regulated delivery. Designs how data moves from source contracts through CDC and lakehouse layers into regulatory use. Aligns architecture, engineering, product and business stakeholders on auditability, risk and release readiness.",
-      "competencies": ["Architecture and modeling — Medallion, Delta Lake, Kimball dimensional modeling, SCD Types 1 and 2, Data Vault 2.0 and data contracts.", "Regulatory design — Basel IV data preparation, IRB risk-model updates, IFRS 9 lineage, Purview audit controls and GDPR workflows.", "Cross-functional delivery — Big Room and PI Planning, design reviews, cutover risk, Git governance and Azure DevOps promotion."],
-      "priorities": ["regulatory", "contracts", "lakehouse", "leadership"],
+      "summary": "Lead Data Engineer connecting Azure and Fabric design decisions to regulated data delivery. Covers data contracts, recoverable ingestion, Delta lakehouse layers, traceability and release governance. Has led a distributed engineering squad and worked with architects, analysts and product owners through planning and cutover.",
+      "competencies": [
+        "Data architecture — Azure Databricks, Microsoft Fabric, medallion architecture, Delta Lake, dimensional modeling, data contracts.",
+        "Governance and operating controls — Regulatory lineage, schema quarantine, Purview audit logging, GDPR workflows, Key Vault and gated delivery.",
+        "Design through execution — Azure DevOps, dependency and cutover planning, PI Planning, stakeholder alignment, architecture trade-offs in case studies."
+      ],
+      "priorities": [
+        "regulatory",
+        "lakehouse",
+        "contracts",
+        "cutover",
+        "leadership",
+        "release",
+        "performance"
+      ],
       "positioning": "Data architecture for regulated platforms",
-      "scope": ["Architecture decisions — Designs around source contracts, recoverable ingestion and a governed serving layer. Relates Basel IV, IRB and IFRS 9 use cases to lineage, validation and operational boundaries.", "Delivery and stakeholder alignment — Led engineering execution and worked with architects, analysts and product owners on planning, risk mitigation and runbooks. Personal references illustrate tenant isolation and pipeline observability."],
-      "projects": ["lakehouse", "platform", "observability"]
+      "projects": [
+        "lakehouse",
+        "platform",
+        "observability"
+      ],
+      "credentials": [
+        "dp-203",
+        "dp-600",
+        "az-900",
+        "pl-300"
+      ],
+      "wording": {
+        "lakehouse": "Led delivery of Azure Databricks and Fabric medallion layers. Applied deterministic CDC sequencing, Delta MERGE and schema boundaries to support recoverable ingestion and governed serving outputs."
+      }
     }
+  },
+  "projectEvidence": {
+    "cdc-replay": [
+      "Built a Python and SQLite replay pipeline with version-aware upserts and retained tombstones for deletes. Committed each batch identity and checkpoint atomically with its changes.",
+      "Tested duplicate delivery, late arrivals, same-version conflicts, restart recovery and transaction rollback. Reconciled 8,000 live keys after two passes over a synthetic 30,000-event workload.",
+      "Used an in-memory SQLite store for the benchmark and reconciled the output after replay in a different order. Filtered retained tombstones out of live snapshots."
+    ],
+    "release-promotion": [
+      "Built a Python release simulator that promotes one SHA-256 artifact digest through Dev, Test, UAT and Production. Required separate approvals for protected stages and rejected stage order or artifact mismatches.",
+      "Tested release identity and rollback selection. Documented the schema-compatibility check needed before reusing a previous application version.",
+      "Modeled environment-scoped approvals separately from artifact validation, so a UAT approval cannot satisfy Production. Documented schema reconciliation and roll-forward criteria for data-affecting changes."
+    ],
+    "retrieval-evaluation": [
+      "Built a tenant-scoped lexical baseline using the latest authorized document revision and explicit relevance judgments. Tests cover delete propagation, duplicate result IDs and cross-tenant exclusion.",
+      "Compared lexical and local hybrid retrieval on three labeled synthetic queries at K=3. Both reached Recall@3 of 1.00 and nDCG@3 of 0.9732 in that fixture.",
+      "Recorded Precision@3 of 0.6667 and mean reciprocal rank of 1.00 for both methods. Kept index-build time outside the query comparison and labeled the fixture as a local experiment."
+    ],
+    "lakehouse": [
+      "Designed source CDC through Bronze, Silver and Gold Delta layers, with Unity Catalog access policies, late-data handling, checkpoint recovery and replay as acceptance criteria.",
+      "Specified checks for output reconciliation, authorization, p95 task duration and spill. Supplied a separate local PySpark join benchmark to compare broadcast and sort-merge plans with equivalent outputs.",
+      "Ran the Spark benchmark on 100,000 deterministic fact rows. Broadcast hash and sort-merge joins produced identical output checksums across six trials, with local medians of 73.1 ms and 117.5 ms."
+    ],
+    "ai-platform": [
+      "Built a Python document pipeline that chooses the latest authorized revision, chunks the document, ranks results with lexical and hashed-vector features, and returns extractive passages.",
+      "Verified nine retrieved passages against their document revision and token offset in the synthetic benchmark. Tested deletion and tenant isolation. Managed embeddings and generation are documented architecture options.",
+      "Used deterministic hashed text features in the local index. Tracked document ID, revision and start offset in each citation so a passage can be traced back to source text."
+    ],
+    "platform": [
+      "Built a tenant-scoped Python catalogue with policy checks, storage quotas, versioned data-product contracts and idempotent registration.",
+      "Tested cross-tenant rejection, repeated requests and quota enforcement. Documented Terraform and Bicep provisioning, workload identity and state isolation as reference patterns.",
+      "Generated a stable state key for each tenant and data product. Rejected lower contract versions and storage requests beyond the configured tenant limit."
+    ],
+    "fabric-analytics": [
+      "Modeled synthetic sales facts at a declared grain and reconciled tenant-scoped net sales in SQLite. Tested fact uniqueness, dimension integrity, signed amounts and metric aggregation.",
+      "Documented a Fabric serving design for OneLake, semantic models and Power BI. Included an interactive DAX filter-context example and called out capacity and row-level security checks for workspace validation.",
+      "Enforced one row per sale identifier and joined facts to store dimensions for region reporting. Calculated net sales in integer cents, including negative adjustments, to make results reproducible."
+    ],
+    "observability": [
+      "Built an evaluator that distinguishes missing, late and low-volume pipeline runs using scheduled time, first-attempt outcome and volume thresholds.",
+      "Tested duplicate events, threshold behavior and tenant scoping. Documented collector transport and alert routing as follow-up integration checks.",
+      "Reported freshness and volume success counts separately. Flagged scheduled runs without results and excluded another tenant’s events from the evaluation."
+    ]
   }
 }

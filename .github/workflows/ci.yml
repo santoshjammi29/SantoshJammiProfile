@@ -77,6 +77,24 @@ jobs:
           path: ${{ runner.temp }}/portfolio-design/
           if-no-files-found: error
           retention-days: 7
+      - name: Prepare application-ready résumés
+        run: |
+          destination="$RUNNER_TEMP/portfolio-resumes"
+          mkdir -p "$destination"
+          for variant in dist/resume/*/resume.pdf; do
+            directory="$(dirname "$variant")"
+            role="$(basename "$directory")"
+            for extension in pdf docx txt; do
+              cp "$directory/resume.$extension" "$destination/Santosh-Jammi-$role.$extension"
+            done
+          done
+      - name: Store the résumé downloads
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: portfolio-resumes
+          path: ${{ runner.temp }}/portfolio-resumes/
+          if-no-files-found: error
+          retention-days: 7
       - name: Store the preview artifact for review
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:

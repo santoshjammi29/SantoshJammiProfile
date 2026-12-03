@@ -148,7 +148,7 @@ try {
     await resume.waitForLoadState();
     assert.equal(resume.url(), new URL(href, page.url()).href);
     assert.ok(await resume.getByRole('heading', { name: 'Professional experience' }).isVisible());
-    assert.ok(await resume.getByRole('heading', { name: 'Engineering focus' }).isVisible());
+    assert.ok(await resume.getByRole('heading', { name: 'Selected Projects' }).isVisible());
     await accessibility(resume, 'Résumé ' + href);
     if (screenshots) {
       const id = new URL(resume.url()).pathname.split('/').filter(Boolean).at(-1);
