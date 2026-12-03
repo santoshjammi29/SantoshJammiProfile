@@ -1,33 +1,22 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadContent, publicContent, siteUrl, validateContent } from '../scripts/content.js';
-import { publicResume, resumeWork } from '../scripts/resumes.js';
+import { professionalResume } from '../scripts/resumes.js';
 import { analyze, skillPattern } from '../src/matcher.js';
-import { replayScenario, scenarios } from '../scripts/cdc-lab.js';
 import { html } from '../scripts/templates.js';
 
 const content = loadContent();
 const data = publicContent(content);
 
-test('career tracks retain distinct evidence and share one résumé', () => {
-  assert.equal(data.roles.length, 8);
-  assert.equal(new Set(data.roles.map((role) => role.headline)).size, 8);
-  assert.equal(new Set(data.roles.map((role) => JSON.stringify(role.groups))).size, 8);
-  assert.equal(new Set(data.roles.filter((role) => role.priority === 'primary')).size, 4);
-  const resume = publicResume(data);
-  const experience = resume.sections.find(([name]) => name === 'Professional Experience')[1];
-  assert.equal(experience.length, 5);
-  assert.match(experience[1].heading, /Larsen & Toubro/);
-  assert.deepEqual(experience.slice(2).map(({ heading }) => heading),
-    ['Technology Analyst', 'Senior System Engineer', 'System Engineer']);
-  assert.match(experience[0].heading, /Senior Data Engineer — Tata Consultancy Services/);
-  assert.deepEqual(experience[0].bullets, resumeWork(content.resume));
-  assert.ok(experience[0].bullets.length >= 6);
-  assert.equal(new Set(Object.values(data.resume.roleBriefs).map(({ summary }) => summary)).size, 8);
-  const examples = resume.sections.find(([name]) => name === 'Selected Projects')[1];
-  assert.ok(examples.length >= 2 && examples.every((project) =>
-    /(?:Tested local implementation|Reference design)$/.test(project.heading)
-    && project.bullets.length >= 2 && project.url.startsWith(data.profile.siteUrl)));
+test('the résumé contains only professional material and a contact link', () => {
+  const resume = professionalResume(data);
+  assert.deepEqual(resume.sections.map(([name]) => name), [
+    'Professional summary', 'Professional experience', 'Technical skills',
+    'Microsoft certifications (self-reported)', 'Education',
+  ]);
+  assert.deepEqual(resume.links, [data.profile.linkedin]);
+  assert.doesNotMatch(JSON.stringify(resume), /selected|source note|personal engineering|hands-on|\blabs?\b/i);
+  assert.deepEqual(resume.sections[1][1][0].bullets, content.resume.highlights);
 });
 
 test('rejects schema failures, invalid references, and unsafe canonical URLs', () => {
@@ -41,10 +30,8 @@ test('rejects schema failures, invalid references, and unsafe canonical URLs', (
     (copy) => { copy.history.certifications[0].public = true; },
     (copy) => { copy.skills[0].evidence = 'unverified'; },
     (copy) => { copy.projects[0].source = 'missing.py'; },
-    (copy) => { copy.resume.roleBriefs['ai-data-engineer'].priorities.push('unknown'); },
+    (copy) => { copy.resume.highlights.push(''); },
     (copy) => { copy.resume.certifications.push('unknown'); },
-    (copy) => { delete copy.resume.projectEvidence['cdc-replay']; },
-    (copy) => { copy.resume.overview.projects[0] = 'lakehouse'; },
   ]) {
     const copy = structuredClone(content);
     invalid(copy);
@@ -61,18 +48,17 @@ test('projection suppresses unverified titles, outcomes, credentials and private
   copy.history.experience[0].highlights = ['demo-private-outcome'];
   copy.history.experience[1].public = false;
   const result = publicContent(validateContent(copy));
-  const text = JSON.stringify(publicResume(result));
-  const chronology = (variant) => variant.sections.find(([name]) => name === 'Professional Experience')[1]
-    .map(({ heading }) => heading);
+  const resume = professionalResume(result);
+  const text = JSON.stringify(resume);
+  const chronology = (entry) => entry.sections.find(([name]) => name === 'Professional experience')[1];
   assert.doesNotMatch(text, /demo-private|Larsen|FinOps Specialist/i);
   assert.match(text, /Senior Data Engineer — Tata Consultancy Services/);
-  assert.match(text, /Certifications \(self-reported\)/);
-  assert.equal(result.history.experience.length, 2);
+  assert.match(text, /Microsoft certifications \(self-reported\)/);
+  assert.equal(chronology(resume).length, 2);
   copy.history.experience[0].verification = 'verified';
   copy.history.experience[0].title = 'Verified test title';
-  copy.history.experience[0].highlights = ['Verified test outcome'];
-  const verified = publicResume(publicContent(validateContent(copy)));
-  assert.match(chronology(verified)[0], /Verified test title/);
+  const verified = professionalResume(publicContent(validateContent(copy)));
+  assert.match(chronology(verified)[0].text, /Verified test title/);
 });
 
 test('matches aliases and boundaries and preserves preferred versus required sections', () => {
@@ -87,25 +73,4 @@ test('matches aliases and boundaries and preserves preferred versus required sec
   assert.equal(skillPattern('PySpark').test('pyspark.sql'), true);
   assert.equal(skillPattern('Pull-request policies').test('pull request policies'), true);
   assert.equal(analyze('', 'senior-data-engineer', data), null);
-});
-
-test('CDC scenarios preserve version order, tombstones, and transaction rollback', () => {
-  const [replay, deletion, conflict] = scenarios.map(replayScenario);
-  assert.deepEqual(replay.trace.map(({ decision }) => decision), ['Skip duplicate', 'Ignore older version', 'Apply']);
-  assert.equal(replay.rows.get('A').value, 'confirmed');
-  assert.equal(deletion.rows.get('A').value, null);
-  assert.equal(deletion.rows.get('A').version, 3);
-  assert.equal(conflict.committed, false);
-  assert.equal(conflict.rows.has('B'), false);
-  assert.equal(conflict.rows.get('A').value, 'active');
-});
-
-
-test('automatic job matching explains evidence and leaves unknown descriptions unclassified', () => {
-  const result = analyze('Required: PySpark, Delta Lake, Unity Catalog. Preferred: Structured Streaming.', 'auto', data);
-  assert.ok(result.role);
-  assert.equal(result.role.id, result.recommendations[0].id);
-  assert.ok(result.recommendations[0].points > 0);
-  assert.ok(Object.values(result.buckets).flat().every(({ reason }) => typeof reason === 'string'));
-  assert.equal(analyze('Required: unrelated certification', 'auto', data).role, null);
 });

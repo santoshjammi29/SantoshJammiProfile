@@ -1,11 +1,11 @@
+import { engineeringLabs } from '../src/labs/catalogue.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { loadContent, publicContent, roleOrder } from './content.js';
-import { engineeringLabs } from '../src/labs/catalogue.js';
-import { knowledgePages } from './knowledge.js';
+import { loadContent, publicContent } from './content.js';
+import { professionalResume, resumeText } from './resumes.js';
 
 const build = () => {
   const result = spawnSync(process.execPath, ['build-public-resume.js'], { stdio: 'inherit' });
@@ -25,48 +25,39 @@ build();
 assert.deepEqual(digest(), initial, 'Build must be byte-reproducible in the current environment');
 
 const data = publicContent(loadContent());
-const expected = new Set(['index.html', 'app.js', 'matcher.js', 'matcher-data.json', 'style.css', 'social.png', 'mark.png',
-  '.nojekyll', 'robots.txt', 'sitemap.xml', 'rss.xml', '_headers', '404.html',
-  'resume/resume.pdf', 'resume/resume.docx', 'labs/test_labs.py', 'labs/LICENSE', 'labs/local_benchmark.py']);
-const main = ['experience', 'engineering-lab', 'privacy', 'changelog', 'roles', 'projects', 'skills', 'case-studies', 'resume', 'blog', 'contact', 'recruiter', 'search', 'match'];
-for (const name of main) expected.add(`${name}/index.html`);
-for (const module of ['ai-analytics', 'browser', 'catalogue', 'data', 'ops', 'shared', 'spark']) expected.add('labs/' + module + '.js');
-for (const { id } of engineeringLabs) expected.add('engineering-lab/' + id + '/index.html');
-expected.add('engineering-lab/cdc-replay/index.html');
-for (const article of knowledgePages()) expected.add(article.path + 'index.html');
-for (const id of roleOrder) {
-  expected.add(`roles/${id}/index.html`);
-  expected.add(`recruiter/${id}/index.html`);
-}
-for (const project of data.projects) {
-  expected.add(`case-studies/${project.id}/index.html`);
-  if (project.source) expected.add(`labs/${project.source}`);
-  if (project.benchmark) expected.add(`labs/${project.benchmark}`);
+const expected = new Set(['index.html', 'style.css', 'social.png', 'mark.png', '.nojekyll', 'robots.txt', 'sitemap.xml',
+  'resume.pdf', 'Santosh_Jammi_CV.docx', 'resume.txt', 'public-resume/Santosh_Jammi_CV.docx']);
+const redirects = new Set([
+  'experience/', 'privacy/', 'changelog/', 'engineering-lab/', 'engineering-lab/cdc-replay/',
+  'blog/idempotent-cdc/', 'blog/dataops-artifact-identity/', 'blog/spark-join-evidence/', 'blog/retrieval-evaluation-controls/',
+  ...engineeringLabs.map(({ id }) => `engineering-lab/${id}/`),
+  'resume/', 'public-resume/', 'resume/general/', 'roles/', 'projects/', 'skills/', 'case-studies/', 'blog/', 'contact/',
+  'recruiter/', 'search/', 'match/', ...data.roles.flatMap(({ id }) => [`resume/${id}/`, `roles/${id}/`, `recruiter/${id}/`]),
+  ...data.projects.map(({ id }) => `case-studies/${id}/`),
+]);
+for (const path of redirects) expected.add(path + 'index.html');
+for (const path of ['resume/', 'resume/general/', 'public-resume/']) {
+  for (const file of ['resume.pdf', 'resume.docx', 'resume.txt']) expected.add(path + file);
 }
 assert.deepEqual(new Set(files(root).map((file) => file.slice(root.length + 1))), expected, 'Unexpected public paths');
+assert.equal(readFileSync(join(root, 'resume.txt'), 'utf8'), resumeText(professionalResume(data)));
+assert.equal([...readFileSync(join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>/g)].length, 1);
 
-const rss = readFileSync(join(root, 'rss.xml'), 'utf8');
-assert.equal((rss.match(/<item>/g) ?? []).length, knowledgePages().length);
-assert.match(readFileSync(join(root, '_headers'), 'utf8'), /frame-ancestors 'none'/);
-assert.doesNotMatch(readFileSync(join(root, 'sitemap.xml'), 'utf8'), /404\.html/);
-
-const titles = new Set();
-for (const file of files(root).filter((item) => /\.(?:html|js|json|txt|md|xml|css|py)$/.test(item))) {
+for (const file of files(root).filter((item) => /\.(?:html|txt)$/.test(item))) {
   const text = readFileSync(file, 'utf8');
-  assert.doesNotMatch(text, /mailto:|tel:\+|\+91[ ()\d-]{8,}|%40gmail\.com|panel-companies|compensation reality check|private\/repository-registry/i, file);
+  assert.doesNotMatch(text, /selected|source note|hands.on|\blabs?\b|mailto:|tel:\+|\+91[ ()\d-]{8,}|%40gmail\.com/i, file);
   if (extname(file) !== '.html') continue;
-  const title = text.match(/<title>(.+)<\/title>/)?.[1];
-  assert.ok(title && !titles.has(title), `Missing or duplicate page title in ${file}`);
-  titles.add(title);
+  assert.match(text, /<title>.+<\/title>/);
   assert.equal((text.match(/<h1(?:>|\s)/g) ?? []).length, 1, `Expected one h1 in ${file}`);
-  assert.match(text, /name="description" content="[^"]+"/);
   assert.match(text, /rel="canonical" href="https:\/\//);
-  if (file.endsWith('404.html')) assert.match(text, /name="robots" content="noindex"/);
-  for (const [, json] of text.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)) {
-    const graph = JSON.parse(json)['@graph'];
-    assert.ok(graph.length && graph.every((item) => item['@type']));
+  if (file === join(root, 'index.html')) {
+    assert.match(text, /name="description" content="[^"]+"/);
+    assert.match(text, /property="og:image" content="https:\/\//);
+  } else {
+    const redirect = text.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1];
+    assert.ok(redirect && resolve(dirname(file), redirect) === root, `Wrong redirect in ${file}`);
+    assert.match(text, /name="robots" content="noindex"/);
   }
-  assert.match(text, /property="og:image" content="https:\/\//);
   assert.doesNotMatch(text, /\son[a-z]+\s*=|javascript:|<iframe|<form[^>]+action=/i);
   for (const [, target] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (target.startsWith('#') || target.startsWith('https://')) continue;
@@ -85,4 +76,4 @@ for (const dir of ['docs', 'docs/adr', '.']) {
     assert.equal((text.match(/^\s*```/gm) ?? []).length % 2, 0, `Unclosed fenced block in ${file}`);
   }
 }
-console.log(`Verified ${expected.size} allowlisted files, ${titles.size} page titles, internal links, and artifact determinism.`);
+console.log(`Verified ${expected.size} allowlisted files, ${redirects.size} legacy redirects, internal links, and artifact determinism.`);

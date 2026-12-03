@@ -63,17 +63,6 @@ export function validateContent(data) {
   requireRefs(Object.keys(resume.earlierRoles), experience, 'résumé employment history',
     (row) => row.id !== resume.employment);
   requireRefs(resume.certifications, credentials, 'résumé certifications');
-  const highlights = new Map(Object.entries(resume.highlights));
-  for (const [id, selection] of [['resume', resume.overview], ...roleOrder.map((role) => [role, resume.roleBriefs[role]])]) {
-    if (!selection) throw new Error(`Missing professional highlights for ${id}`);
-    requireRefs(selection.priorities, highlights, id + ' priorities');
-    const selectedHighlights = new Map(selection.priorities.map((key) => [key, resume.highlights[key]]));
-    requireRefs(Object.keys(selection.wording ?? {}), selectedHighlights, id + ' wording');
-  }
-  requireRefs(resume.overview.projects, projects, 'résumé projects', (project) => (
-    project.public && ['implemented', 'research'].includes(project.evidence)
-    && Object.hasOwn(resume.projectEvidence, project.id)
-  ));
   index(history.education, 'education');
   index(history.achievements, 'achievements');
   if (roleOrder.some((id) => !roles.has(id))) throw new Error('All eight distinct roles are required.');

@@ -1,176 +1,31 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
-  "required": [
-    "source",
-    "employment",
-    "employmentTitle",
-    "certifications",
-    "highlights",
-    "overview",
-    "roleBriefs",
-    "projectEvidence",
-    "location",
-    "languages",
-    "earlierRoles",
-    "earlierEducation"
-  ],
+  "required": ["source", "employment", "employmentTitle", "summary", "skills", "highlights", "certifications", "earlierRoles"],
   "additionalProperties": false,
   "properties": {
-    "source": {
-      "$ref": "#/definitions/text"
-    },
-    "employment": {
-      "$ref": "#/definitions/text"
-    },
-    "employmentTitle": {
-      "$ref": "#/definitions/text"
-    },
-    "certifications": {
-      "$ref": "#/definitions/list"
-    },
-    "highlights": {
-      "type": "object",
-      "minProperties": 1,
-      "additionalProperties": {
-        "$ref": "#/definitions/text"
-      }
-    },
-    "projectEvidence": {
-      "type": "object",
-      "minProperties": 1,
-      "additionalProperties": {
-        "type": "array",
-        "$ref": "#/definitions/list",
-        "minItems": 2
-      }
-    },
-    "languages": {
-      "$ref": "#/definitions/list"
-    },
-    "earlierEducation": {
-      "$ref": "#/definitions/list"
-    },
-    "location": {
-      "$ref": "#/definitions/text"
-    },
+    "source": {"$ref": "#/definitions/text"},
+    "employment": {"$ref": "#/definitions/text"},
+    "employmentTitle": {"$ref": "#/definitions/text"},
+    "summary": {"$ref": "#/definitions/text"},
+    "skills": {"$ref": "#/definitions/text"},
+    "highlights": {"$ref": "#/definitions/list"},
+    "certifications": {"$ref": "#/definitions/list"},
     "earlierRoles": {
       "type": "object",
       "additionalProperties": {
-        "type": "array",
-        "minItems": 1,
-        "items": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "title",
-            "dates",
-            "location",
-            "bullets"
-          ],
-          "properties": {
-            "title": {
-              "$ref": "#/definitions/text"
-            },
-            "dates": {
-              "$ref": "#/definitions/text"
-            },
-            "location": {
-              "$ref": "#/definitions/text"
-            },
-            "bullets": {
-              "$ref": "#/definitions/list"
-            }
-          }
+        "type": "object",
+        "required": ["title", "highlight"],
+        "additionalProperties": false,
+        "properties": {
+          "title": {"$ref": "#/definitions/text"},
+          "highlight": {"$ref": "#/definitions/text"}
         }
-      }
-    },
-    "overview": {
-      "type": "object",
-      "required": [
-        "summary",
-        "competencies",
-        "priorities",
-        "projects"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "summary": {
-          "$ref": "#/definitions/text"
-        },
-        "competencies": {
-          "$ref": "#/definitions/list"
-        },
-        "priorities": {
-          "$ref": "#/definitions/list",
-          "type": "array",
-          "minItems": 6,
-          "maxItems": 9
-        },
-        "projects": {
-          "type": "array",
-          "$ref": "#/definitions/list",
-          "minItems": 2,
-          "maxItems": 3
-        },
-        "wording": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/definitions/text"
-          }
-        }
-      }
-    },
-    "roleBriefs": {
-      "type": "object",
-      "minProperties": 8,
-      "maxProperties": 8,
-      "additionalProperties": {
-        "$ref": "#/definitions/brief"
       }
     }
   },
   "definitions": {
-    "text": {
-      "type": "string",
-      "minLength": 1
-    },
-    "list": {
-      "type": "array",
-      "items": {
-        "$ref": "#/definitions/text"
-      },
-      "uniqueItems": true,
-      "minItems": 1
-    },
-    "brief": {
-      "type": "object",
-      "required": [
-        "summary",
-        "competencies",
-        "priorities"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "summary": {
-          "$ref": "#/definitions/text"
-        },
-        "competencies": {
-          "$ref": "#/definitions/list"
-        },
-        "priorities": {
-          "$ref": "#/definitions/list",
-          "type": "array",
-          "minItems": 6,
-          "maxItems": 9
-        },
-        "wording": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/definitions/text"
-          }
-        }
-      }
-    }
+    "text": {"type": "string", "minLength": 1},
+    "list": {"type": "array", "items": {"$ref": "#/definitions/text"}, "uniqueItems": true, "minItems": 1}
   }
 }
