@@ -4,6 +4,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { loadContent, publicContent, roleOrder } from './content.js';
+import { engineeringLabs } from '../src/labs/catalogue.js';
+import { knowledgePages } from './knowledge.js';
 import { resumeMarkdown, resumeText, resumeVariants } from './resumes.js';
 
 const build = () => {
@@ -25,10 +27,14 @@ assert.deepEqual(digest(), initial, 'Build must be byte-reproducible in the curr
 
 const data = publicContent(loadContent());
 const expected = new Set(['index.html', 'app.js', 'matcher.js', 'matcher-data.json', 'style.css', 'social.png', 'mark.png',
-  '.nojekyll', 'robots.txt', 'sitemap.xml', 'resume.pdf', 'Santosh_Jammi_CV.docx', 'public-resume/index.html',
-  'public-resume/resume.pdf', 'public-resume/Santosh_Jammi_CV.docx', 'labs/test_labs.py', 'labs/LICENSE']);
-const main = ['experience', 'engineering-lab', 'roles', 'projects', 'skills', 'case-studies', 'resume', 'blog', 'contact', 'recruiter', 'search', 'match'];
+  '.nojekyll', 'robots.txt', 'sitemap.xml', 'rss.xml', '_headers', '404.html', 'resume.pdf', 'Santosh_Jammi_CV.docx', 'public-resume/index.html',
+  'public-resume/resume.pdf', 'public-resume/Santosh_Jammi_CV.docx', 'labs/test_labs.py', 'labs/LICENSE', 'labs/local_benchmark.py']);
+const main = ['experience', 'engineering-lab', 'privacy', 'changelog', 'roles', 'projects', 'skills', 'case-studies', 'resume', 'blog', 'contact', 'recruiter', 'search', 'match'];
 for (const name of main) expected.add(`${name}/index.html`);
+for (const module of ['ai-analytics', 'browser', 'catalogue', 'data', 'ops', 'shared', 'spark']) expected.add('labs/' + module + '.js');
+for (const { id } of engineeringLabs) expected.add('engineering-lab/' + id + '/index.html');
+expected.add('engineering-lab/cdc-replay/index.html');
+for (const article of knowledgePages()) expected.add(article.path + 'index.html');
 for (const id of roleOrder) expected.add(`roles/${id}/index.html`);
 for (const project of data.projects) {
   expected.add(`case-studies/${project.id}/index.html`);
@@ -43,6 +49,11 @@ for (const variant of resumeVariants(data)) {
 }
 assert.deepEqual(new Set(files(root).map((file) => file.slice(root.length + 1))), expected, 'Unexpected public paths');
 
+const rss = readFileSync(join(root, 'rss.xml'), 'utf8');
+assert.equal((rss.match(/<item>/g) ?? []).length, knowledgePages().length);
+assert.match(readFileSync(join(root, '_headers'), 'utf8'), /frame-ancestors 'none'/);
+assert.doesNotMatch(readFileSync(join(root, 'sitemap.xml'), 'utf8'), /404\.html/);
+
 const titles = new Set();
 for (const file of files(root).filter((item) => /\.(?:html|js|json|txt|md|xml|css|py)$/.test(item))) {
   const text = readFileSync(file, 'utf8');
@@ -54,6 +65,11 @@ for (const file of files(root).filter((item) => /\.(?:html|js|json|txt|md|xml|cs
   assert.equal((text.match(/<h1(?:>|\s)/g) ?? []).length, 1, `Expected one h1 in ${file}`);
   assert.match(text, /name="description" content="[^"]+"/);
   assert.match(text, /rel="canonical" href="https:\/\//);
+  if (file.endsWith('404.html')) assert.match(text, /name="robots" content="noindex"/);
+  for (const [, json] of text.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)) {
+    const graph = JSON.parse(json)['@graph'];
+    assert.ok(graph.length && graph.every((item) => item['@type']));
+  }
   assert.match(text, /property="og:image" content="https:\/\//);
   assert.doesNotMatch(text, /\son[a-z]+\s*=|javascript:|<iframe|<form[^>]+action=/i);
   for (const [, target] of text.matchAll(/(?:href|src)="([^"]+)"/g)) {

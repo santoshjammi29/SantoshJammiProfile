@@ -175,16 +175,17 @@
   },
   {
     "id": "platform",
-    "name": "Terraform Data Platform",
-    "summary": "Reference design for provisioning tenant-specific platform resources with policy and identity boundaries.",
-    "evidence": "research",
+    "name": "Self-Service Data Platform",
+    "summary": "Register tenant-owned data products with policy checks, versioned contracts and quotas. Terraform and Bicep remain reference designs.",
+    "evidence": "implemented",
     "technologies": [
+      "Python",
       "Terraform",
       "Bicep",
       "GitOps",
       "Azure"
     ],
-    "source": null,
+    "source": "tenant_catalogue.py",
     "architecture": [
       "Tenant request",
       "Versioned modules",
@@ -192,7 +193,7 @@
       "Scoped deployment",
       "Telemetry and teardown"
     ],
-    "result": "Provisioning specification. Validate grants, state isolation and teardown in a dedicated sandbox.",
+    "result": "The local catalogue enforces tenant routing, safe retries, versioned changes and storage quotas. Resource provisioning and state access require cloud validation.",
     "roles": [
       "devops-engineer",
       "azure-data-engineer",
@@ -246,15 +247,16 @@
   {
     "id": "observability",
     "name": "Data Platform Observability",
-    "summary": "Reference design for tracking schedule freshness, volume drift and recovery across tenant-owned pipelines.",
-    "evidence": "research",
+    "summary": "Measure first-attempt freshness and volume on synthetic multi-tenant schedules. Telemetry integrations remain reference designs.",
+    "evidence": "implemented",
     "technologies": [
+      "Python",
       "OpenTelemetry",
       "Prometheus",
       "Grafana",
       "SLO"
     ],
-    "source": null,
+    "source": "pipeline_observability.py",
     "architecture": [
       "Pipeline events",
       "Telemetry collector",
@@ -262,7 +264,7 @@
       "Alert routing",
       "Incident review"
     ],
-    "result": "Runbook design. Validate alert volume and end-to-end recovery metrics with generated faults.",
+    "result": "The local evaluator classifies delayed, missing and low-volume runs. Tests cover repeated events and tenant isolation. External collector delivery remains unverified.",
     "roles": [
       "senior-data-engineer",
       "data-platform-engineer",

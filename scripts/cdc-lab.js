@@ -43,5 +43,5 @@ export function cdcLab() {
         + table('Stored state after the batch, including tombstones', ['Key', 'Version', 'Value'], state)
         + '</details></section>';
     }).join(''))
-    + section('Run the reference implementation', '<p>' + link('../case-studies/cdc-replay/', 'CDC replay case study and Python source') + '</p>');
+    + section('Run the reference implementation', '<p>' + link('../../case-studies/cdc-replay/', 'CDC replay case study and Python source') + '</p>');
 }

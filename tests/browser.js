@@ -89,11 +89,24 @@ try {
   assert.ok(await page.getByRole('heading', { name: 'Professional experience' }).isVisible());
   assert.ok(await page.getByText('Lead Data Engineer', { exact: false }).first().isVisible());
   await accessibility(page, 'Professional experience');
-  await navigate(page, 'engineering-lab/');
+  await navigate(page, 'engineering-lab/cdc-replay/');
   const conflict = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Conflicting version' }) }).last();
   await conflict.locator('summary').press('Enter');
   assert.ok(await conflict.getByText('Batch rejected.', { exact: false }).isVisible());
   await accessibility(page, 'CDC replay lab');
+  await navigate(page, 'engineering-lab/');
+  assert.equal(await page.locator('.card h3 a').count(), 28);
+  await page.getByRole('link', { name: 'Spark partition calculator' }).click();
+  await page.getByLabel('Input size (MiB)').fill('2049');
+  await page.getByRole('button', { name: 'Run scenario' }).click();
+  await page.getByText('Result updated.', { exact: true }).waitFor();
+  assert.ok(await page.getByRole('row', { name: 'Partitions 17' }).isVisible());
+  await page.getByRole('button', { name: 'Reset' }).click();
+  assert.ok(await page.getByRole('row', { name: 'Partitions 8' }).isVisible());
+  await navigate(page, 'engineering-lab/sql-plan/');
+  await page.getByRole('button', { name: 'Load example' }).click();
+  assert.match(await page.locator('#lab-output').innerText(), /COVERING INDEX/);
+  await accessibility(page, 'SQL plan explorer');
 
   await navigate(page, 'projects/');
   await page.locator('select[name="role"]').selectOption('ai-data-engineer');
@@ -216,9 +229,18 @@ try {
   assert.ok(await fallback.getByRole('link', { name: 'View general résumé' }).isVisible());
   assert.equal((await page.request.get(root + 'private/history.json')).status(), 404);
   assert.equal((await page.request.get(root + '%2e%2e%2fREADME.md')).status(), 404);
-  assert.equal((await page.request.get(root + 'roles/invalid/')).status(), 404);
+  const missing = await page.request.get(root + 'roles/invalid/');
+  assert.equal(missing.status(), 404);
+  assert.match(await missing.text(), /<h1>Page not found<\/h1>/);
+  await navigate(page, 'privacy/');
+  await accessibility(page, 'Privacy');
+  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await navigate(page, 'engineering-lab/workload-cost/');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Lab reflows at ' + width);
+  }
   assert.deepEqual(errors, []);
-  console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 15 axe checks.');
+  console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 17 axe checks.');
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.close(resolve));

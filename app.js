@@ -143,11 +143,23 @@ if (matchForm) {
         data = { catalogue: await response.json(), analyze: matcher.analyze };
       }
       const result = data.analyze(description, role, data.catalogue);
+      if (!result.role) {
+        element('p', 'No track recommendation. Choose a target track manually or include skill requirements.', resultPanel);
+        if (result.unknown.length) list('Requirements for manual review', result.unknown, resultPanel);
+        matchStatus.textContent = 'No track recommendation.';
+        return;
+      }
       element('h2', `Evidence for ${result.role.name}`, resultPanel);
+      if (result.recommendations.length) {
+        const breakdown = element('details', '', resultPanel);
+        element('summary', 'How the tracks were ranked', breakdown);
+        element('p', 'Core skill matches count for three points and complementary matches for one. Required skills count double. The result describes overlap with the portfolio catalogue.', breakdown);
+        list('Track scores', result.recommendations.slice(0, 4).map(({ name, points }) => `${name} · ${points} points`), breakdown);
+      }
       const buckets = element('div', '', resultPanel);
       buckets.className = 'match-grid';
       for (const [key, values] of Object.entries(result.buckets)) {
-        list(labels[key], values.map((value) => `${value.name} (${value.requirement})`), buckets);
+        list(labels[key], values.map((value) => `${value.name} (${value.requirement}) · ${value.reason}`), buckets);
       }
       if (result.unknown.length) list('Requirements for manual review', result.unknown, resultPanel);
       const details = element('details', '', resultPanel);
@@ -157,6 +169,8 @@ if (matchForm) {
       resume.href = root + `resume/${result.role.id}/`;
       resume.target = '_blank';
       resume.rel = 'noopener';
+      if (result.role.highlights?.length) list('Owner-reported work to review for this track', result.role.highlights, resultPanel);
+      if (result.role.interview?.length) list('Interview questions for this track', result.role.interview, resultPanel);
       if (result.projects.length) {
         element('h3', 'Related projects', resultPanel);
         const projectList = element('ul', '', resultPanel);

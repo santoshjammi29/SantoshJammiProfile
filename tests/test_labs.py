@@ -1,8 +1,11 @@
 import sqlite3
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from contextlib import closing
 from labs import ai_document_pipeline as document_pipeline
 from labs import analytics_grain as analytics
+from labs import local_benchmark, pipeline_observability as observe, tenant_catalogue as platform
 from labs import cdc_replay as cdc, release_promotion as release, retrieval_evaluation as retrieval
 
 
@@ -16,6 +19,24 @@ class ReferenceLabs(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Conflicting"):
                 cdc.apply(db, [("new", 1, "rolled back"), ("other", 1, "different")])
             self.assertEqual(cdc.snapshot(db), [("other", "value")])
+
+    def test_cdc_checkpoint_survives_reopen_and_rolls_back_conflicts(self):
+        with TemporaryDirectory() as root:
+            path = Path(root) / "cdc.sqlite"
+            original = [("a", 1, "old")]
+            with closing(cdc.connect(path)) as db:
+                self.assertTrue(cdc.apply_checkpointed(db, 1, original))
+            with closing(cdc.connect(path)) as db:
+                self.assertFalse(cdc.apply_checkpointed(db, 1, original))
+                with self.assertRaisesRegex(ValueError, "changed after commit"):
+                    cdc.apply_checkpointed(db, 1, [("a", 2, "new")])
+                with self.assertRaisesRegex(ValueError, "gap"):
+                    cdc.apply_checkpointed(db, 3, [("a", 2, None)])
+                with self.assertRaisesRegex(ValueError, "Conflicting"):
+                    cdc.apply_checkpointed(db, 2, [("b", 1, "temporary"), ("a", 1, "changed")])
+                self.assertEqual(cdc.snapshot(db), [("a", "old")])
+                self.assertTrue(cdc.apply_checkpointed(db, 2, [("a", 2, None)]))
+                self.assertEqual(cdc.snapshot(db), [])
 
     def test_release_order_digest_approval_and_rollback(self):
         artifact = b"v1"
@@ -68,3 +89,34 @@ class ReferenceLabs(unittest.TestCase):
         self.assertEqual(document_pipeline.search(index, "team", "retired"), [])
         docs.append(retrieval.Document("guide", "team", 3, None))
         self.assertEqual(document_pipeline.search(document_pipeline.build_index(docs), "team", "restore"), [])
+
+
+    def test_tenant_registration_is_versioned_idempotent_and_scoped(self):
+        catalogue = platform.Catalogue({"a": 10, "b": 10})
+        request = platform.Request("a", "data", 1, 8, 30)
+        self.assertIs(catalogue.register("a", request), catalogue.register("a", request))
+        with self.assertRaises(PermissionError):
+            catalogue.register("b", request)
+        with self.assertRaisesRegex(ValueError, "higher contract version"):
+            catalogue.register("a", platform.Request("a", "data", 1, 9, 30))
+        with self.assertRaisesRegex(ValueError, "quota"):
+            catalogue.register("a", platform.Request("a", "more", 1, 3, 30))
+        actual = catalogue.register("a", platform.Request("a", "data", 2, 9, 30))
+        peer = catalogue.register("b", platform.Request("b", "data", 1, 9, 30))
+        self.assertNotEqual(actual.state_key, peer.state_key)
+        self.assertEqual(catalogue.list_products("a"), (actual,))
+
+    def test_first_attempt_freshness_and_volume_ignore_other_tenants(self):
+        rows = [
+            observe.Run("a", "sales", 0, 12, 100), observe.Run("a", "sales", 60, 90, 5),
+            observe.Run("a", "sales", 60, 96, 100), observe.Run("b", "sales", 120, 121, 100),
+        ]
+        actual = observe.assess([0, 60, 120, 240], rows + rows, "a", "sales", 180, 15, 80)
+        self.assertEqual(actual, {"due_runs": 3, "freshness_successes": 1, "volume_successes": 1,
+                                  "alerts": [(60, "late"), (60, "low_volume"), (120, "missing")]})
+
+    def test_public_benchmark_verifies_replay_and_citations(self):
+        self.assertEqual(local_benchmark.cdc_workload(10, 3)["live_keys"], 8)
+        result = local_benchmark.retrieval_workload(3)
+        self.assertEqual(result["citations_checked"], 9)
+        self.assertEqual(result["strategies"]["lexical"]["recall"], 1.0)

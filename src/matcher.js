@@ -16,8 +16,8 @@ export function skillPattern(name) {
 }
 
 export function analyze(description, roleId, data) {
-  const role = data.roles.find(({ id }) => id === roleId);
-  if (!role || typeof description !== 'string' || !description.trim()) return null;
+  const requested = data.roles.find(({ id }) => id === roleId);
+  if ((!requested && roleId !== 'auto') || typeof description !== 'string' || !description.trim()) return null;
   const groups = { required: [], preferred: [], responsibilities: [], seniority: [], platforms: [], expectations: [] };
   const found = new Map();
   const unknown = [];
@@ -50,20 +50,39 @@ export function analyze(description, roleId, data) {
     }
     if (!matches.length && inline !== 'responsibilities') unknown.push(statement);
   }
+  const skillsById = new Map(data.skills.map((skill) => [skill.id, skill]));
+  const candidates = [...found].filter(([, requirement]) => requirement !== 'responsibilities');
+  const recommendations = data.roles.map((role) => {
+    const score = candidates.reduce((total, [id, requirement]) => {
+      const relevance = skillsById.get(id).roles[role.id];
+      const importance = requirement === 'required' ? 2 : 1;
+      return total + (relevance === 'core' ? 3 : relevance ? 1 : 0) * importance;
+    }, 0);
+    return { id: role.id, name: role.name, points: score };
+  }).filter(({ points }) => points > 0).sort((a, b) => b.points - a.points);
+  const role = requested ?? data.roles.find(({ id }) => id === recommendations[0]?.id);
+  if (!role) return { role: null, groups, recommendations, unknown };
+
   const buckets = { demonstrated: [], partial: [], missing: [], developing: [] };
   const suggested = new Set();
   for (const [id, requirement] of found) {
-    const skill = data.skills.find((entry) => entry.id === id);
+    const skill = skillsById.get(id);
     const roleEvidence = skill.projects.filter((projectId) => data.projects.some((project) =>
-      project.id === projectId && project.evidence === 'implemented' && project.roles.includes(roleId)));
-    const related = Object.hasOwn(skill.roles, roleId);
+      project.id === projectId && project.evidence === 'implemented' && project.roles.includes(role.id)));
+    const related = Object.hasOwn(skill.roles, role.id);
     const level = skill.evidence === 'professional' && related ? 'demonstrated'
       : skill.evidence === 'implemented' && roleEvidence.length && related ? 'demonstrated'
         : ['professional', 'implemented', 'research'].includes(skill.evidence) ? 'partial'
           : skill.evidence === 'developing' && related ? 'developing' : 'missing';
-    buckets[level].push({ id, name: skill.name, requirement });
+    const reason = {
+      demonstrated: skill.evidence === 'professional' ? 'Verified professional evidence' : 'Implemented project evidence for this track',
+      partial: skill.evidence === 'research' ? 'Research or reference design' : 'Evidence outside this track',
+      developing: 'Currently developing',
+      missing: 'No evidence mapped to this track',
+    }[level];
+    buckets[level].push({ id, name: skill.name, requirement, reason });
     if (level === 'demonstrated' || level === 'partial') roleEvidence.forEach((projectId) => suggested.add(projectId));
   }
   const projects = data.projects.filter((project) => suggested.has(project.id));
-  return { role, groups, buckets, unknown, projects };
+  return { role, groups, buckets, unknown, projects, recommendations };
 }

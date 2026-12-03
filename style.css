@@ -181,6 +181,13 @@ summary span { margin-left: 8px; font-weight: 460; color: var(--soft); }
 .lab-table caption { text-align: left; color: var(--soft); padding-bottom: .4rem; }
 .lab-table th, .lab-table td { border-bottom: 1px solid var(--stroke); padding: .55rem .45rem; vertical-align: top; overflow-wrap: anywhere; }
 .lab-table th { background: var(--surface); }
+.lab-form legend { font-weight: 700; margin-bottom: .55rem; }
+.lab-form input { max-width: 22rem; }
+.lab-form .hero-actions { margin-top: 0; }
+#lab-output pre, .article-code { white-space: pre-wrap; overflow-wrap: anywhere; padding: .85rem; background: var(--surface); border: 1px solid var(--stroke); border-radius: var(--radius); }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0 0 1.1rem; padding: 0; }
+.breadcrumb li + li::before { content: "/"; color: var(--soft); margin-right: .45rem; }
+.article-date { color: var(--soft); }
 .resume-sheet { max-width: 840px; margin: 0 auto; padding: clamp(23px, 5vw, 63px); border: 1px solid var(--stroke); background: var(--surface); border-radius: var(--radius); }
 .resume-sheet h1 { margin: 0; font-size: 2.5rem; letter-spacing: -.05em; line-height: 1.08; }
 .resume-contact { overflow-wrap: anywhere; }

@@ -1,3 +1,5 @@
+import { labDirectory, labPages } from './lab-pages.js';
+import { knowledgePages, privacyPage, changelogPage } from './knowledge.js';
 import { cdcLab } from './cdc-lab.js';
 import { evidenceLabels } from './content.js';
 import { html, route, items, link, tags, header, section, card, resumeFormats, newTab, diagram, controls, select, copyBlock } from './templates.js';
@@ -48,7 +50,7 @@ function experiencePage({ history, resume }) {
 
 function home({ profile, roles, projects }) {
   return `<section class="hero">
-  <div class="hero-main"><p class="kicker">${html(profile.name)}</p><h1>${html(profile.identity)}</h1><p class="hero-summary">${html(profile.summary)}</p><div class="hero-actions">${link('experience/', 'View experience', 'class="button primary"')}${link('resume/', 'View résumés', 'class="button secondary"')}</div></div>
+  <div class="hero-main"><p class="kicker">${html(profile.name)}</p><h1>${html(profile.identity)}</h1><p class="hero-summary">${html(profile.summary)}</p><div class="hero-actions">${link('experience/', 'View experience', 'class="button primary"')}${link('resume/', 'View résumés', 'class="button secondary"')}${link('engineering-lab/', 'Try the engineering lab', 'class="button secondary"')}</div></div>
   <aside class="hero-aside" aria-label="Portfolio focus"><p>Engineering focus</p><ul><li><strong><a href="case-studies/cdc-replay/">Reliable pipelines</a></strong><span>Replay, reconcile, and recover</span></li><li><strong><a href="case-studies/release-promotion/">Automated delivery</a></strong><span>Build once, promote by digest</span></li><li><strong><a href="case-studies/retrieval-evaluation/">AI data infrastructure</a></strong><span>Index, retrieve, and evaluate</span></li></ul></aside>
 </section>
 <section class="section"><div class="section-heading"><div><h2>Primary career tracks</h2><p>Role-specific competencies, projects, and résumés.</p></div>${link('roles/', 'All eight tracks →')}</div><div class="grid role-grid">${roles.filter((role) => role.priority === 'primary').map((role) => roleCard(role, '')).join('')}</div></section>
@@ -85,8 +87,8 @@ function projectCase(project) {
   return `<p class="kicker">${html(evidenceLabels[project.evidence])} · Personal reference</p>` + header(project.name, project.summary)
     + section('Context and requirements', `<p>${html(problem)}</p><p>${html(constraints)}</p>`)
     + section('Architecture', diagram(project.architecture))
-    + (project.id === 'cdc-replay' ? `<p>${link('../../engineering-lab/', 'Try the CDC replay lab')}</p>` : '')
-    + section('Alternatives and implementation', `<p>${html(alternatives)}</p>${project.source ? `<p>${link('../../labs/' + project.source, 'Download executable Python reference', 'download')} · ${link('../../labs/test_labs.py', 'Download test suite', 'download')} · ${link('../../labs/LICENSE', 'License')}</p><p>Save the Python lab sources from the project directory inside a folder named <code>labs</code>. From its parent, run <code>python3 -m labs.${html(project.source.slice(0, -3))}</code>. To run the shared suite, place <code>test_labs.py</code> next to the folder and run <code>python3 -m unittest test_labs</code>.</p>` : ''}`)
+    + (project.id === 'cdc-replay' ? `<p>${link('../../engineering-lab/cdc-replay/', 'Try the CDC replay lab')}</p>` : '')
+    + section('Alternatives and implementation', `<p>${html(alternatives)}</p>${project.source ? `<p>${link('../../labs/' + project.source, 'Download executable Python reference', 'download')} · ${link('../../labs/test_labs.py', 'Download test suite', 'download')} · ${link('../../labs/LICENSE', 'License')}</p><p>Save the complete Python lab sources from the lab directory inside a folder named <code>labs</code>. From its parent, run <code>python3 -m labs.${html(project.source.slice(0, -3))}</code>. To run the shared suite, download the sources from the ${link('../../engineering-lab/#python-sources', 'lab directory')}, place <code>test_labs.py</code> next to the folder and run <code>python3 -m unittest test_labs</code>.</p>` : ''}`)
     + (project.benchmark ? section('Spark join benchmark', `<p>${link('../../labs/' + project.benchmark, 'Download the synthetic Spark benchmark', 'download')}. Install PySpark 3.5.8 and Java 17, then run <code>python3 ${html(project.benchmark)} --rows 100000 --trials 3</code>. It verifies the physical join strategies and checks equal outputs.</p>`) : '')
     + section('Security, cost and operations', `<p>${html(operations)}</p>`)
     + section('Results and lessons', `<p>${html(project.result)}</p><p>${html(lessons)}</p>`);
@@ -108,7 +110,13 @@ export function pages(data, variants, recruiter) {
   const add = (path, title, description, body, accent) => result.push({ path, title, description, body, accent });
   add('', profile.identity, profile.summary, home(data));
   add('experience/', 'Professional experience', 'Review career history and selected professional work.', experiencePage(data));
-  add('engineering-lab/', 'CDC replay lab', 'Explore duplicate delivery, tombstones and atomic rollback in synthetic CDC batches.', cdcLab());
+  add('engineering-lab/', 'Engineering lab', 'Practice SQL, Spark, DataOps, AI retrieval and reliability with synthetic input.', labDirectory(projects));
+  add('engineering-lab/cdc-replay/', 'CDC replay lab', 'Explore duplicate delivery, tombstones and atomic rollback in synthetic CDC batches.', cdcLab());
+  result.push(...labPages());
+  add('privacy/', 'Privacy', 'How the portfolio handles job descriptions, browser preferences and external links.', privacyPage());
+  add('changelog/', 'Changelog', 'Review major portfolio releases.', changelogPage());
+  const knowledge = knowledgePages();
+  result.push(...knowledge);
   add('roles/', 'Career tracks', 'Explore eight data, cloud and AI engineering career tracks.',
     header('Career tracks', 'Explore skills, projects, interview preparation, and résumés for each specialization.')
     + ['primary', 'specialization'].map((priority) => section(priority === 'primary' ? 'Primary tracks' : 'Additional specializations',
@@ -137,7 +145,9 @@ export function pages(data, variants, recruiter) {
   for (const variant of variants) add(route('resume', variant.id), `${variant.label} résumé`.replace('résumé résumé', 'résumé'), variant.summary, resumePage(variant, '../../'));
   add('blog/', 'Technical writing', 'Explore engineering notes, case studies and the Modern Data Engineer learning portal.',
     header('Technical writing', 'Architecture decisions and reproducible experiments from the portfolio.')
-    + section('Engineering notes', `<div class="grid">${projects.filter((project) => project.evidence === 'implemented').map((project) => projectCard(project, '../')).join('')}</div>`)
+    + section('Articles', `<div class="grid">${knowledge.map((article) => card(article.title, '../' + article.path, article.description, 'Article')).join('')}</div>`)
+    + section('Reproducible measurements', '<p>' + link('../labs/local_benchmark.py', 'Download the local CDC and retrieval benchmark', 'download') + ' and run it with the Python lab sources.</p>')
+    + section('Engineering case studies', `<div class="grid">${projects.filter((project) => project.evidence === 'implemented').map((project) => projectCard(project, '../')).join('')}</div>`)
     + section('Learning portal', `<p>${link(profile.writing, 'Modern Data Engineer')}</p>`));
   add('contact/', 'Contact', 'Connect with Santosh Jammi for engineering work and open-source collaboration.',
     header('Contact', 'Connect about data platforms, automated delivery, and AI data infrastructure.')
@@ -154,10 +164,12 @@ export function pages(data, variants, recruiter) {
   add('search/', 'Search the portfolio', 'Search role pages, projects, skills, case studies and downloads.',
     header('Search the portfolio', 'Find experience, a track, project, skill, or résumé.')
     + controls('Search the portfolio', '')
-    + `<div class="grid" data-filter-list>${card('Professional experience', '../experience/', 'Career history and selected work in data platforms and DataOps.', '', '', 'data-filter-item')}${card('CDC replay lab', '../engineering-lab/', 'Explore change data capture, duplicate deliveries, tombstones and atomic rollback.', '', '', 'data-filter-item')}${roles.map((role) => roleCard(role, '../')).join('')}${projects.map((project) => projectCard(project, '../')).join('')}${variants.map((variant) => card(variant.label, '../' + route('resume', variant.id), variant.summary, 'Résumé', '', 'data-filter-item', newTab)).join('')}${skills.map((skill) => skillCard(skill, '../')).join('')}</div>`);
+    + `<div class="grid" data-filter-list>${card('Professional experience', '../experience/', 'Career history and selected work in data platforms and DataOps.', '', '', 'data-filter-item')}${card('CDC replay lab', '../engineering-lab/cdc-replay/', 'Explore change data capture, duplicate deliveries, tombstones and atomic rollback.', '', '', 'data-filter-item')}${[...result.filter(({ path }) => path.startsWith('engineering-lab/') && !['engineering-lab/', 'engineering-lab/cdc-replay/'].includes(path)), ...knowledge]
+      .map(({ path, title, description }) => card(title, '../' + path, description, '', '', 'data-filter-item')).join('')}
+      ${roles.map((role) => roleCard(role, '../')).join('')}${projects.map((project) => projectCard(project, '../')).join('')}${variants.map((variant) => card(variant.label, '../' + route('resume', variant.id), variant.summary, 'Résumé', '', 'data-filter-item', newTab)).join('')}${skills.map((skill) => skillCard(skill, '../')).join('')}</div>`);
   add('match/', 'Job description matcher', 'Compare requirements with documented engineering evidence on this device.',
     header('Job description matcher', 'A heuristic comparison against this portfolio’s evidence. Pasted job descriptions stay in your browser.')
-    + `<form id="match-form" class="match-form"><fieldset disabled>${select('target', 'Target track', roleChoices).replace('<option value="">All</option>', '<option value="">Choose a track</option>')}
+    + `<form id="match-form" class="match-form"><fieldset disabled>${select('target', 'Target track', [['auto', 'Suggest a track automatically'], ...roleChoices]).replace('<option value="">All</option>', '')}
 <label>Job description<textarea name="description" rows="10" maxlength="30000" required placeholder="Paste the role responsibilities and qualifications"></textarea></label>
 <button class="button primary" type="submit">Compare requirements</button></fieldset><p id="match-status" role="status"></p></form><div id="match-results"></div><noscript><p>Enable JavaScript to compare requirements locally.</p></noscript>`);
   return result;

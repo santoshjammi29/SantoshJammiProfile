@@ -20,7 +20,7 @@ export function resumeVariants({ profile, roles, projects, history, resume }) {
         ['Core competencies', competencies, true],
         ['Professional experience', employment],
         ...(current ? [[`Selected work at ${current.organization}`, priorities.map((id) => resume.highlights[id]), true]] : []),
-        ['Selected personal engineering projects', (role.id === 'general' ? references : references.slice(0, 2)).map((project) => project.name + '. ' + project.summary), true],
+        ['Selected personal engineering projects', (role.id === 'general' ? references : references.slice(0, 1)).map((project) => project.name + '. ' + project.summary), true],
         ['Microsoft certifications reported in source résumé', role.id === 'general'
           ? credentials.map(([id, credential]) => id.toUpperCase() + ' — ' + credential)
           : [credentials.map(([id]) => id.toUpperCase()).join(' · ')].filter(Boolean)],

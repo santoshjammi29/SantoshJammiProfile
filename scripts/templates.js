@@ -17,32 +17,62 @@ const nav = [
   ['blog/', 'Writing'], ['search/', 'Search'],
 ];
 
-export function layout({ profile, canonical, path, title, description, body, accent = 'indigo', app = true }) {
-  const root = '../'.repeat(path.split('/').length - 1) || './';
+const collections = {
+  roles: 'Career tracks', 'case-studies': 'Case studies', resume: 'Résumés', blog: 'Writing', 'engineering-lab': 'Engineering lab',
+};
+
+export const contentPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'";
+
+export function layout({ profile, canonical, path, title, description, body, accent = 'indigo', app = true,
+  article, module, noIndex = false, absoluteLinks = false }) {
+  const root = absoluteLinks ? canonical : '../'.repeat(path.split('/').length - 1) || './';
   const current = (target) => path === target ? 'aria-current="page"' : '';
   const safeTitle = html(`${title} | ${profile.name}`);
   const social = new URL('social.png', canonical);
+  const pageUrl = new URL(path, canonical).href;
+  const [collection, slug] = path.split('/');
+  const group = slug && collections[collection];
+  const crumbs = group ? [['Home', ''], [group, collection + '/'], [title, path]] : [];
+  const breadcrumb = crumbs.length ? '<nav aria-label="Breadcrumb" class="breadcrumb"><ol>'
+    + crumbs.map(([name, target], index) => '<li>' + (index === crumbs.length - 1
+      ? '<span aria-current="page">' + html(name) + '</span>' : link(root + target, name)) + '</li>').join('') + '</ol></nav>' : '';
+  const person = { '@type': 'Person', name: profile.name, url: canonical, sameAs: [profile.github, profile.linkedin] };
+  const graph = [];
+  if (!path) graph.push(
+    { '@type': 'ProfilePage', url: canonical, mainEntity: person },
+    { '@type': 'WebSite', name: profile.name + ' engineering portfolio', url: canonical },
+  );
+  if (crumbs.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, target], index) => ({
+    '@type': 'ListItem', position: index + 1, name, item: new URL(target, canonical).href,
+  })) });
+  if (article) graph.push({ '@type': 'TechArticle', headline: title, description, author: person,
+    dateModified: article.reviewed, articleSection: article.category, mainEntityOfPage: pageUrl });
+  const structuredData = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c') : '';
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="${contentPolicy}">
+${noIndex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="referrer" content="no-referrer">
 <title>${safeTitle}</title>
 <meta name="description" content="${html(description)}">
 <link rel="canonical" href="${html(new URL(path, canonical).href)}">
 <meta property="og:title" content="${safeTitle}">
 <meta property="og:description" content="${html(description)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${article ? 'article' : 'website'}">
 <meta property="og:url" content="${html(new URL(path, canonical).href)}">
 <meta property="og:image" content="${html(social.href)}">
 <meta property="og:image:alt" content="${html(`${profile.name}, ${profile.identity}`)}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Portfolio writing" href="${root}rss.xml">
 <link rel="stylesheet" href="${root}style.css">
 <link rel="icon" href="${root}mark.png" type="image/png">
 ${app ? `<script src="${root}app.js" type="module"></script>` : ''}
+${module ? `<script src="${root + module}" type="module"></script>` : ''}
+${structuredData ? `<script type="application/ld+json">${structuredData}</script>` : ''}
 </head>
 <body class="accent-${accent}" data-root="${root}">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,8 +84,8 @@ ${app ? `<script src="${root}app.js" type="module"></script>` : ''}
     <div class="bar-actions">${link(root + 'resume/', 'Résumé', `class="nav-resume" ${current('resume/')}`)}<button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden></button></div>
   </div>
 </header>
-<main class="wrap main" id="main">${body}</main>
-<footer class="site-footer"><div class="wrap footer-content"><p><strong>${html(profile.name)}</strong><br>${html(profile.identity)}</p><nav aria-label="Footer">${link(root + 'skills/', 'Skills')}${link(root + 'case-studies/', 'Case studies')}${link(root + 'engineering-lab/', 'Engineering lab')}${link(root + 'match/', 'Job matcher')}${link(root + 'contact/', 'Contact')}${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}</nav></div></footer>
+<main class="wrap main" id="main">${breadcrumb}${body}</main>
+<footer class="site-footer"><div class="wrap footer-content"><p><strong>${html(profile.name)}</strong><br>${html(profile.identity)}</p><nav aria-label="Footer">${link(root + 'skills/', 'Skills')}${link(root + 'case-studies/', 'Case studies')}${link(root + 'engineering-lab/', 'Engineering lab')}${link(root + 'match/', 'Job matcher')}${link(root + 'contact/', 'Contact')}${link(root + 'privacy/', 'Privacy')}${link(root + 'changelog/', 'Changelog')}${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}</nav></div></footer>
 </body>
 </html>
 `;

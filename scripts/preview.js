@@ -48,7 +48,15 @@ export function preview(directory, base = '/') {
       if (request.method === 'HEAD') response.end();
       else createReadStream(file).on('error', () => response.destroy()).pipe(response);
     } catch {
-      response.writeHead(404).end('Not found');
+      const missing = resolve(root, '404.html');
+      const errorPage = await stat(missing).catch(() => null);
+      if (!errorPage?.isFile()) {
+        response.writeHead(404).end('Not found');
+        return;
+      }
+      response.writeHead(404, { 'Content-Type': types['.html'], 'Content-Length': errorPage.size });
+      if (request.method === 'HEAD') response.end();
+      else createReadStream(missing).on('error', () => response.destroy()).pipe(response);
     }
   });
 }
