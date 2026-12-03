@@ -23,7 +23,7 @@
     "senior-data-engineer": {
       "summary": "Lead Data Engineer with hands-on ownership of high-throughput batch and CDC pipelines for regulated banking. Designs retry-safe ingestion, handles late changes in PySpark and Delta Lake, and controls schema drift before it reaches curated datasets. Leads engineering squads and production cutovers.",
       "competencies": ["Ingestion — Azure Data Factory Mapping Data Flows, PySpark, ADLS Gen2, Event Hubs, Azure Functions, retry and idempotency patterns.", "Data correctness — Primary-key CDC sequencing, Delta MERGE, schema enforcement and evolution, ODCS pre-ingestion checks and quarantine.", "Performance and modeling — Parquet compaction, ADF DIU tuning, dimensional modeling, SCD Types 1 and 2, and Data Vault 2.0."],
-      "priorities": ["ingestion", "lakehouse", "contracts", "performance", "regulatory", "leadership", "cutover"]
+      "priorities": ["ingestion", "lakehouse", "contracts", "performance", "regulatory"]
     },
     "devops-engineer": {
       "summary": "Lead Data Engineer specializing in DataOps for regulated Azure data platforms. Builds multi-stage release pipelines, enforces Git branch and review policies, and coordinates controlled production promotions. Led onsite planning and cutover execution for a Q4 banking release in the Netherlands.",
@@ -38,7 +38,7 @@
     "ai-data-engineer": {
       "summary": "Lead Data Engineer applying production data engineering to Azure AI Search ingestion and retrieval data preparation. Brings schema validation, CDC sequencing, audit lineage and access governance from regulated banking. Portfolio implementations cover document chunking, tenant-scoped retrieval and relevance evaluation.",
       "competencies": ["Retrieval data preparation — Azure AI Search ingestion, structured vector search inputs and retrieval-augmented generation (RAG) preparation.", "Reliable data foundations — PySpark, Azure Data Factory, schema contracts, CDC sequencing, deletion handling and Purview audit lineage.", "Evaluation and quality — Great Expectations and Soda Core familiarity. Portfolio labs demonstrate hybrid ranking, tenant isolation, Recall@K, MRR, nDCG and source citations."],
-      "priorities": ["ai", "contracts", "lakehouse", "regulatory", "release"]
+      "priorities": ["ai", "contracts", "lakehouse", "regulatory"]
     },
     "azure-data-engineer": {
       "summary": "Lead Data Engineer delivering regulated Azure data workloads with Azure Data Factory, ADLS Gen2, PySpark and Azure Databricks. Focuses on reliable ingestion, runtime and storage cost, and controlled Azure DevOps releases. Combines Azure identity, secrets and governance controls with production cutover experience.",
@@ -48,7 +48,7 @@
     "data-platform-engineer": {
       "summary": "Lead Data Engineer operating shared Azure and Fabric data pipelines for regulated workloads. Establishes ingestion contracts, quarantine controls, release gates and a governed path from raw data to curated tables. Balances cost, operational recovery and the needs of engineering and product teams.",
       "competencies": ["Platform patterns — Medallion architecture, reusable batch and CDC ingestion, retry and idempotency, ODCS contracts and dead-letter quarantine.", "Operations — Parquet compaction, compute right-sizing, release runbooks, rollback planning, promotion gates and risk review.", "Governance and delivery — Purview lineage, Key Vault, Entra ID RBAC, Terraform, Bicep and cross-functional squad leadership."],
-      "priorities": ["contracts", "release", "performance", "lakehouse", "leadership", "cutover"]
+      "priorities": ["contracts", "release", "performance", "leadership"]
     },
     "analytics-engineer": {
       "summary": "Lead Data Engineer building governed analytics data foundations across Microsoft Fabric and Azure. Prepares Basel IV and IRB datasets, preserves IFRS 9 lineage, and delivers curated Delta layers for downstream analytics. Works across dimensional modeling, Power BI and automated release controls.",
@@ -58,7 +58,7 @@
     "data-architect": {
       "summary": "Lead Data Engineer taking architecture responsibility for regulated Azure and Fabric platforms. Designs the flow from source contracts through CDC and lakehouse layers to regulatory analytics. Aligns engineering, architecture, business analysis and product stakeholders on auditability, cost, risk and release readiness.",
       "competencies": ["Architecture and modeling — Medallion, Delta Lake, Kimball dimensional modeling, SCD Types 1 and 2, Data Vault 2.0 and data contracts.", "Regulatory design — Basel IV data preparation, IRB risk-model updates, IFRS 9 lineage, Purview audit controls and GDPR workflows.", "Cross-functional delivery — Big Room and PI Planning, design reviews, cutover risk, Git governance and Azure DevOps promotion."],
-      "priorities": ["regulatory", "contracts", "lakehouse", "cutover", "leadership", "release"]
+      "priorities": ["regulatory", "contracts", "lakehouse", "leadership"]
     }
   }
 }

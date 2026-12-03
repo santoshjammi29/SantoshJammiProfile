@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { loadContent, publicContent, roleOrder } from './content.js';
-import { resumeText, resumeVariants } from './resumes.js';
+import { resumeMarkdown, resumeText, resumeVariants } from './resumes.js';
 
 const build = () => {
   const result = spawnSync(process.execPath, ['build-public-resume.js'], { stdio: 'inherit' });
@@ -27,7 +27,7 @@ const data = publicContent(loadContent());
 const expected = new Set(['index.html', 'app.js', 'matcher.js', 'matcher-data.json', 'style.css', 'social.png', 'mark.png',
   '.nojekyll', 'robots.txt', 'sitemap.xml', 'resume.pdf', 'Santosh_Jammi_CV.docx', 'public-resume/index.html',
   'public-resume/resume.pdf', 'public-resume/Santosh_Jammi_CV.docx', 'labs/test_labs.py', 'labs/LICENSE']);
-const main = ['roles', 'projects', 'skills', 'case-studies', 'resume', 'blog', 'contact', 'recruiter', 'search', 'match'];
+const main = ['experience', 'engineering-lab', 'roles', 'projects', 'skills', 'case-studies', 'resume', 'blog', 'contact', 'recruiter', 'search', 'match'];
 for (const name of main) expected.add(`${name}/index.html`);
 for (const id of roleOrder) expected.add(`roles/${id}/index.html`);
 for (const project of data.projects) {
@@ -36,13 +36,15 @@ for (const project of data.projects) {
   if (project.benchmark) expected.add(`labs/${project.benchmark}`);
 }
 for (const variant of resumeVariants(data)) {
-  for (const name of ['index.html', 'resume.docx', 'resume.pdf', 'resume.txt']) expected.add(`resume/${variant.id}/${name}`);
+  for (const name of ['index.html', 'resume.docx', 'resume.pdf', 'resume.txt', 'resume.md', 'resume.json']) expected.add(`resume/${variant.id}/${name}`);
   assert.equal(readFileSync(join(root, 'resume', variant.id, 'resume.txt'), 'utf8'), resumeText(variant));
+  assert.equal(readFileSync(join(root, 'resume', variant.id, 'resume.md'), 'utf8'), resumeMarkdown(variant));
+  assert.deepEqual(JSON.parse(readFileSync(join(root, 'resume', variant.id, 'resume.json'), 'utf8')), variant);
 }
 assert.deepEqual(new Set(files(root).map((file) => file.slice(root.length + 1))), expected, 'Unexpected public paths');
 
 const titles = new Set();
-for (const file of files(root).filter((item) => /\.(?:html|js|json|txt|xml|css|py)$/.test(item))) {
+for (const file of files(root).filter((item) => /\.(?:html|js|json|txt|md|xml|css|py)$/.test(item))) {
   const text = readFileSync(file, 'utf8');
   assert.doesNotMatch(text, /mailto:|tel:\+|\+91[ ()\d-]{8,}|%40gmail\.com|panel-companies|compensation reality check|private\/repository-registry/i, file);
   if (extname(file) !== '.html') continue;

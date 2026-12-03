@@ -4,7 +4,7 @@ I’m Santosh Jammi, a Lead Data Engineer working on regulated banking data plat
 
 [Visit the live portfolio](https://santosh-jammi-portfolio.pages.dev/) · [Read the role-specific résumés](https://santosh-jammi-portfolio.pages.dev/resume/)
 
-The portfolio includes eight career tracks and case studies on change data capture, DataOps release promotion, lakehouse modeling, and AI retrieval. Five synthetic reference implementations under `labs/` let you run the examples locally. The job description matcher runs in the browser.
+The portfolio includes eight career tracks and case studies on change data capture, DataOps release promotion, lakehouse modeling, and AI retrieval. Five synthetic reference implementations under `labs/` let you run the examples locally. The job description matcher runs in the browser. The CDC replay lab walks through duplicate delivery, retained tombstones, and atomic rollback.
 
 ## Develop and verify
 
@@ -38,4 +38,4 @@ The preview opens at `http://127.0.0.1:4173/SantoshJammiProfile/`. Set `PREVIEW_
 - [Static generation decision](docs/adr/0001-static-generation.md), [privacy review](docs/security-and-privacy.md), and [deployment and maintenance](docs/deployment.md)
 - [DataOps reference](docs/dataops-reference.md), [Databricks compatibility](docs/databricks-compatibility.md), and [flagship specifications](docs/flagship-specifications.md)
 - [Repository learning topics](topics/README.md), [GitHub profile draft](docs/github-profile-readme.md), and [profile publication](docs/profile-publication.md)
-- [Implementation report and verification results](docs/implementation-report.md)
+- [Original implementation report](docs/implementation-report.md) and [recruiter, résumé, and CDC lab update](docs/portfolio-upgrade.md)

@@ -48,10 +48,17 @@ class ResumeArtifacts(unittest.TestCase):
                 expected = compact(text.read_text())
                 directory = text.parent
                 pdf = PdfReader(directory / "resume.pdf")
-                self.assertEqual(len(pdf.pages), 2)
+                self.assertEqual(len(pdf.pages), 2 if directory.name == "general" else 1)
+                self.assertTrue(all(page.extract_text().strip() for page in pdf.pages))
                 pdf_text = compact(" ".join(re.sub(r"^-[ \t]*", "", page.extract_text(), flags=re.M)
                                             for page in pdf.pages))
                 docx = Document(directory / "resume.docx")
+                expected_links = json.loads((directory / "resume.json").read_text())["links"]
+                docx_links = [link.url for paragraph in docx.paragraphs for link in paragraph.hyperlinks]
+                self.assertEqual(docx_links, expected_links)
+                pdf_links = [annotation.get_object()["/A"]["/URI"] for page in pdf.pages
+                             for annotation in page.get("/Annots", [])]
+                self.assertEqual(pdf_links, expected_links)
                 docx_text = compact(" ".join(para.text for para in docx.paragraphs))
                 html = ResumeParser()
                 html.feed((directory / "index.html").read_text())

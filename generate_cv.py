@@ -12,6 +12,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from PIL import Image, ImageDraw, ImageFont
 from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.shared import Inches, Pt, RGBColor
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -28,12 +31,14 @@ def sections(entry):
 
 
 def create_pdf(entry, path):
+    compact = entry["id"] != "general"
     styles = {
         "Name": ParagraphStyle("Name", fontName="Helvetica-Bold", fontSize=22, leading=26, textColor=colors.HexColor(INK)),
         "Subtitle": ParagraphStyle("Subtitle", fontSize=12, leading=15, textColor=colors.HexColor(ACCENT), spaceAfter=6),
-        "Heading": ParagraphStyle("Heading", fontName="Helvetica-Bold", fontSize=11, leading=15, spaceBefore=11,
-                                  spaceAfter=4, keepWithNext=True, textColor=colors.HexColor(INK)),
-        "Body": ParagraphStyle("Body", fontSize=10.5, leading=14, spaceAfter=5, textColor=colors.HexColor(INK)),
+        "Heading": ParagraphStyle("Heading", fontName="Helvetica-Bold", fontSize=11, leading=15, spaceBefore=6 if compact else 11,
+                                  spaceAfter=3 if compact else 4, keepWithNext=True, textColor=colors.HexColor(INK)),
+        "Body": ParagraphStyle("Body", fontSize=10.5, leading=12.5 if compact else 14,
+                               spaceAfter=3 if compact else 5, textColor=colors.HexColor(INK)),
     }
     styles["Bullet"] = ParagraphStyle("Bullet", parent=styles["Body"], leftIndent=11, bulletIndent=0)
     story = [Paragraph(escape(entry["name"]), styles["Name"]), Paragraph(escape(entry["headline"]), styles["Subtitle"])]
@@ -48,12 +53,24 @@ def create_pdf(entry, path):
                                   bulletText="-" if bullet else None)
             story.append(KeepTogether([paragraph]) if bullet else paragraph)
     document = SimpleDocTemplate(str(path), pagesize=A4, title=f'{entry["name"]} - {entry["headline"]}',
-                                 author=entry["name"], leftMargin=54, rightMargin=54, topMargin=50, bottomMargin=50,
+                                 author=entry["name"], leftMargin=46 if compact else 54, rightMargin=46 if compact else 54,
+                                 topMargin=40 if compact else 50, bottomMargin=40 if compact else 50,
                                  invariant=1)
     document.build(story)
 
 
+def add_docx_link(paragraph, url):
+    relationship = paragraph.part.relate_to(url, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), relationship)
+    run = paragraph.add_run(url)
+    run.underline = True
+    hyperlink.append(run._element)
+    paragraph._p.append(hyperlink)
+
+
 def create_docx(entry, path):
+    compact = entry["id"] != "general"
     doc = Document()
     doc.core_properties.author = entry["name"]
     doc.core_properties.last_modified_by = entry["name"]
@@ -61,23 +78,23 @@ def create_docx(entry, path):
     page = doc.sections[0]
     page.page_width = Inches(8.27)
     page.page_height = Inches(11.69)
-    page.left_margin = page.right_margin = Inches(0.75)
-    page.top_margin = page.bottom_margin = Inches(0.7)
+    page.left_margin = page.right_margin = Inches(0.64 if compact else 0.75)
+    page.top_margin = page.bottom_margin = Inches(0.56 if compact else 0.7)
     for name, size, color in (("Normal", 11, INK), ("List Bullet", 11, INK), ("Title", 22, INK),
                               ("Subtitle", 12, ACCENT), ("Heading 1", 12, INK)):
         style = doc.styles[name]
         style.font.name = "Arial"
         style.font.size = Pt(size)
         style.font.color.rgb = RGBColor.from_string(color[1:])
-        style.paragraph_format.space_after = Pt(4)
+        style.paragraph_format.space_after = Pt(3 if compact else 4)
         style.paragraph_format.keep_together = True
-        style.paragraph_format.line_spacing = 1.12
-    doc.styles["Heading 1"].paragraph_format.space_before = Pt(11)
+        style.paragraph_format.line_spacing = 1.06 if compact else 1.12
+    doc.styles["Heading 1"].paragraph_format.space_before = Pt(8 if compact else 11)
     doc.styles["Heading 1"].paragraph_format.keep_with_next = True
     doc.add_paragraph(entry["name"], "Title")
     doc.add_paragraph(entry["headline"], "Subtitle")
     for url in entry["links"]:
-        doc.add_paragraph(url)
+        add_docx_link(doc.add_paragraph(), url)
     for title, values, bullet in sections(entry):
         doc.add_heading(title, level=1)
         for value in values:

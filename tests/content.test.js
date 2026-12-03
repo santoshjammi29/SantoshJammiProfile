@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { loadContent, publicContent, siteUrl, validateContent } from '../scripts/content.js';
 import { resumeVariants } from '../scripts/resumes.js';
 import { analyze, skillPattern } from '../src/matcher.js';
+import { replayScenario, scenarios } from '../scripts/cdc-lab.js';
 import { html } from '../scripts/templates.js';
 
 const content = loadContent();
@@ -17,9 +18,9 @@ test('each role has its own public route, evidence matrix, and résumé', () => 
   const variants = resumeVariants(data);
   assert.equal(new Set(variants.map(({ summary }) => summary)).size, 9);
   const highlights = (variant) => variant.sections.find(([name]) => name.startsWith('Selected work at'))[1];
-  assert.ok(variants.every((variant) => highlights(variant).length === Object.keys(content.resume.highlights).length));
   for (const variant of variants) {
-    assert.equal(highlights(variant)[0], content.resume.highlights[content.resume.variants[variant.id].priorities[0]]);
+    const expected = content.resume.variants[variant.id].priorities.map((id) => content.resume.highlights[id]);
+    assert.deepEqual(highlights(variant), expected);
   }
 });
 
@@ -80,4 +81,15 @@ test('matches aliases and boundaries and preserves preferred versus required sec
   assert.equal(skillPattern('PySpark').test('pyspark.sql'), true);
   assert.equal(skillPattern('Pull-request policies').test('pull request policies'), true);
   assert.equal(analyze('', 'senior-data-engineer', data), null);
+});
+
+test('CDC scenarios preserve version order, tombstones, and transaction rollback', () => {
+  const [replay, deletion, conflict] = scenarios.map(replayScenario);
+  assert.deepEqual(replay.trace.map(({ decision }) => decision), ['Skip duplicate', 'Ignore older version', 'Apply']);
+  assert.equal(replay.rows.get('A').value, 'confirmed');
+  assert.equal(deletion.rows.get('A').value, null);
+  assert.equal(deletion.rows.get('A').version, 3);
+  assert.equal(conflict.committed, false);
+  assert.equal(conflict.rows.has('B'), false);
+  assert.equal(conflict.rows.get('A').value, 'active');
 });

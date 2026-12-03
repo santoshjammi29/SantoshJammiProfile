@@ -13,8 +13,8 @@ export const header = (title, intro) => `<div class="page-intro"><h1>${html(titl
 export const section = (title, content, classes = '') => `<section class="section ${classes}"><h2>${html(title)}</h2>${content}</section>`;
 
 const nav = [
-  ['roles/', 'Tracks'], ['projects/', 'Projects'], ['skills/', 'Skills'], ['case-studies/', 'Case studies'],
-  ['blog/', 'Writing'], ['contact/', 'Contact'],
+  ['experience/', 'Experience'], ['roles/', 'Tracks'], ['projects/', 'Projects'],
+  ['blog/', 'Writing'], ['search/', 'Search'],
 ];
 
 export function layout({ profile, canonical, path, title, description, body, accent = 'indigo', app = true }) {
@@ -55,7 +55,7 @@ ${app ? `<script src="${root}app.js" type="module"></script>` : ''}
   </div>
 </header>
 <main class="wrap main" id="main">${body}</main>
-<footer class="site-footer"><div class="wrap footer-content"><p><strong>${html(profile.name)}</strong><br>${html(profile.identity)}</p><nav aria-label="Footer">${link(root + 'search/', 'Search')}${link(root + 'match/', 'Job matcher')}${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}</nav></div></footer>
+<footer class="site-footer"><div class="wrap footer-content"><p><strong>${html(profile.name)}</strong><br>${html(profile.identity)}</p><nav aria-label="Footer">${link(root + 'skills/', 'Skills')}${link(root + 'case-studies/', 'Case studies')}${link(root + 'engineering-lab/', 'Engineering lab')}${link(root + 'match/', 'Job matcher')}${link(root + 'contact/', 'Contact')}${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}</nav></div></footer>
 </body>
 </html>
 `;
@@ -69,7 +69,10 @@ export function resumeFormats(root, id) {
   const base = root + route('resume', id);
   return `<ul class="download-links">
     <li>${link(base + 'resume.pdf', 'Open PDF', newTab)}</li>
+    <li>${link(base + 'resume.docx', 'Download DOCX', 'download')}</li>
     <li>${link(base + 'resume.txt', 'Open plain text', newTab)}</li>
+    <li>${link(base + 'resume.md', 'Download Markdown', 'download')}</li>
+    <li>${link(base + 'resume.json', 'Download JSON', 'download')}</li>
   </ul>`;
 }
 

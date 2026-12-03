@@ -177,6 +177,10 @@ summary span { margin-left: 8px; font-weight: 460; color: var(--soft); }
 .match-form p:empty { display: none; }
 #match-results { max-width: 840px; overflow-wrap: anywhere; }
 #match-results h3 { margin: 0; }
+.lab-table { width: 100%; border-collapse: collapse; margin-block: 1rem; text-align: left; font-size: .92rem; }
+.lab-table caption { text-align: left; color: var(--soft); padding-bottom: .4rem; }
+.lab-table th, .lab-table td { border-bottom: 1px solid var(--stroke); padding: .55rem .45rem; vertical-align: top; overflow-wrap: anywhere; }
+.lab-table th { background: var(--surface); }
 .resume-sheet { max-width: 840px; margin: 0 auto; padding: clamp(23px, 5vw, 63px); border: 1px solid var(--stroke); background: var(--surface); border-radius: var(--radius); }
 .resume-sheet h1 { margin: 0; font-size: 2.5rem; letter-spacing: -.05em; line-height: 1.08; }
 .resume-contact { overflow-wrap: anywhere; }

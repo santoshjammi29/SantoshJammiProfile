@@ -85,6 +85,16 @@ try {
     await navigate(page, 'roles/');
   }
 
+  await navigate(page, 'experience/');
+  assert.ok(await page.getByRole('heading', { name: 'Professional experience' }).isVisible());
+  assert.ok(await page.getByText('Lead Data Engineer', { exact: false }).first().isVisible());
+  await accessibility(page, 'Professional experience');
+  await navigate(page, 'engineering-lab/');
+  const conflict = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Conflicting version' }) }).last();
+  await conflict.locator('summary').press('Enter');
+  assert.ok(await conflict.getByText('Batch rejected.', { exact: false }).isVisible());
+  await accessibility(page, 'CDC replay lab');
+
   await navigate(page, 'projects/');
   await page.locator('select[name="role"]').selectOption('ai-data-engineer');
   await page.locator('select[name="evidence"]').selectOption('implemented');
@@ -141,7 +151,10 @@ try {
   const pdf = await page.request.get(root + 'resume/ai-data-engineer/resume.pdf');
   assert.equal(pdf.headers()['content-type'], 'application/pdf');
   assert.doesNotMatch(pdf.headers()['content-disposition'] ?? '', /attachment/i);
+  assert.equal(await page.getByRole('link', { name: 'Download DOCX' }).getAttribute('download'), '');
   assert.match((await page.request.get(root + 'resume/ai-data-engineer/resume.docx')).headers()['content-type'], /wordprocessingml/);
+  assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.md')).text(), /^# Santosh Jammi/);
+  assert.equal((await (await page.request.get(root + 'resume/ai-data-engineer/resume.json')).json()).id, 'ai-data-engineer');
   assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.txt')).text(), /LLM Evaluation Lab/);
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('.site-header').isVisible(), false);
@@ -205,7 +218,7 @@ try {
   assert.equal((await page.request.get(root + '%2e%2e%2fREADME.md')).status(), 404);
   assert.equal((await page.request.get(root + 'roles/invalid/')).status(), 404);
   assert.deepEqual(errors, []);
-  console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 13 axe checks.');
+  console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 15 axe checks.');
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.close(resolve));

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, publicContent, repoFile, siteUrl } from './scripts/content.js';
 import { pages } from './scripts/pages.js';
-import { resumeText, resumeVariants } from './scripts/resumes.js';
+import { resumeMarkdown, resumeText, resumeVariants } from './scripts/resumes.js';
 import { header, html, layout, link, newTab } from './scripts/templates.js';
 
 const data = publicContent(loadContent());
@@ -49,7 +49,12 @@ try {
     projects: data.projects.map(({ id, name, roles, evidence }) => ({ id, name, roles, evidence })),
   };
   write('matcher-data.json', JSON.stringify(matcher));
-  for (const variant of variants) write(`resume/${variant.id}/resume.txt`, resumeText(variant));
+  for (const variant of variants) {
+    const directory = `resume/${variant.id}/`;
+    write(directory + 'resume.txt', resumeText(variant));
+    write(directory + 'resume.md', resumeMarkdown(variant));
+    write(directory + 'resume.json', JSON.stringify(variant, null, 2) + '\n');
+  }
   const result = spawnSync(process.env.PORTFOLIO_PYTHON ?? 'python3', [
     fileURLToPath(repoFile('generate_cv.py')), '--output', join(next, 'resume'),
   ], { input: JSON.stringify({ profile: data.profile, variants }), encoding: 'utf8', maxBuffer: 1024 * 1024 });
