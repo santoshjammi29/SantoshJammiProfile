@@ -35,7 +35,9 @@ function employmentDetails(row, resume, open = false) {
   const label = row.verification === 'verified' ? 'Verified' : 'Owner-reported';
   return `<details${open ? ' open' : ''}><summary>${html(row.organization)} <span>${html(row.dates)}</span></summary>
     <p>${title ? `<strong>${html(title)}</strong> · ` : ''}${label}</p>
-    ${row.highlights?.length ? items(row.highlights) : ''}</details>`;
+    ${row.highlights?.length ? items(row.highlights) : ''}
+    ${(resume.earlierRoles[row.id] ?? []).map((job) => `<h3>${html(job.title)}</h3>
+      <p>${html(job.dates)} · ${html(job.location)}</p>${items(job.bullets)}`).join('')}</details>`;
 }
 
 function experiencePage({ history, resume }) {
@@ -134,8 +136,8 @@ export function resumePage(variant, root) {
   const list = (values, emphasize = false) => `<ul>${values.map((value) => `<li>${resumeLine(value, emphasize)}</li>`).join('')}</ul>`;
   const blocks = variant.sections.map(([title, values, type]) => {
     const body = type === 'groups'
-      ? values.map(({ heading, bullets, url }) => `<div class="resume-group">
-        <h3>${html(heading)}</h3>${list(bullets)}
+      ? values.map(({ heading, detail, bullets, url }) => `<div class="resume-group">
+        <div class="resume-job-heading"><h3>${html(heading)}</h3>${detail ? `<p>${html(detail)}</p>` : ''}</div>${list(bullets, title === 'Professional Experience')}
         ${url ? `<p class="resume-project-link">${link(url, url)}</p>` : ''}</div>`).join('')
       : type === 'bullets'
         ? list(values, true)
@@ -146,8 +148,8 @@ export function resumePage(variant, root) {
   return `<div class="resume-tools" role="group" aria-label="Résumé download and print options">
   ${resumeFormats(root, variant.id)}<button type="button" data-print class="quiet">Print résumé</button></div>
 <article class="resume-sheet">
-<header class="resume-heading"><h1>${html(variant.name)}</h1><p class="resume-headline">${html(variant.headline)}</p>
-<div class="download-links resume-contact">${variant.links.map((url) => link(url, url)).join('')}</div></header>
+<header class="resume-heading"><div class="resume-title-line"><h1>${html(variant.name)}</h1><p class="resume-headline">${html(variant.headline)}</p></div>
+<div class="download-links resume-contact">${variant.links.map((url) => link(url, url)).join('')}<span>${html(variant.location)}</span></div></header>
 <section class="resume-section resume-summary"><h2>Professional Summary</h2><p>${html(variant.summary)}</p></section>
 ${blocks}
 </article>`;

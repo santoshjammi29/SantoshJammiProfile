@@ -73,10 +73,12 @@ class ResumeArtifacts(unittest.TestCase):
                 self.assertEqual(docx_text, expected)
                 self.assertEqual(html_text, expected)
                 self.assertIsNone(forbidden.search(expected))
-                self.assertIn("Lead Data Engineer — Tata Consultancy Services", expected)
+                self.assertIn("Senior Data Engineer — Tata Consultancy Services", expected)
                 self.assertIn("Certifications (self-reported)", expected)
-                self.assertRegex(expected, r"Professional Experience Lead Data Engineer")
+                self.assertRegex(expected, r"Professional Experience Senior Data Engineer")
                 self.assertLess(expected.index("Professional Experience"), expected.index("Selected Projects"))
+                self.assertIn("Technology Analyst — Infosys Limited", expected)
+                self.assertIn("English — Duolingo English Test 140/160", expected)
                 for fact in private_facts:
                     self.assertNotIn(fact, expected)
         root = resumes.parent

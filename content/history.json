@@ -5,7 +5,7 @@
     {"id":"infosys","organization":"Infosys Limited","dates":"Dec 2017–Apr 2021","source":"Existing owner-authored portfolio","verification":"owner-reported","public":true}
   ],
   "education": [
-    {"id":"btech","organization":"Raghu Engineering College (JNTU Kakinada)","dates":"2013–2017","qualification":"B.Tech, Electrical and Electronics Engineering","source":"Owner-supplied December 2026 résumé and owner-authored portfolio","verification":"owner-reported","public":true}
+    {"id":"btech","organization":"Raghu Engineering College","dates":"Aug 2013 – May 2017","qualification":"B.Tech, Electrical and Electronics Engineering","source":"Owner-supplied December 2026 résumé and owner-authored portfolio","verification":"owner-reported","public":true}
   ],
   "certifications": [
     {"id":"dp-600","name":"Microsoft Fabric Analytics Engineer Associate","public":false,"verification":"unverified"},

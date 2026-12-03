@@ -60,6 +60,8 @@ export function validateContent(data) {
   const experience = index(history.experience, 'experience');
   const credentials = index(history.certifications, 'credentials');
   requireRefs([resume.employment], experience, 'résumé employment');
+  requireRefs(Object.keys(resume.earlierRoles), experience, 'résumé employment history',
+    (row) => row.id !== resume.employment);
   requireRefs(resume.certifications, credentials, 'résumé certifications');
   const highlights = new Map(Object.entries(resume.highlights));
   for (const id of ['general', ...roleOrder]) {

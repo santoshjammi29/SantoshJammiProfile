@@ -87,7 +87,7 @@ try {
 
   await navigate(page, 'experience/');
   assert.ok(await page.getByRole('heading', { name: 'Professional experience' }).isVisible());
-  assert.ok(await page.getByText('Lead Data Engineer', { exact: false }).first().isVisible());
+  assert.ok(await page.getByText('Senior Data Engineer', { exact: false }).first().isVisible());
   await accessibility(page, 'Professional experience');
   await navigate(page, 'engineering-lab/cdc-replay/');
   const conflict = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Conflicting version' }) }).last();

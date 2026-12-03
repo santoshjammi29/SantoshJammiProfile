@@ -8,7 +8,11 @@
     "certifications",
     "highlights",
     "variants",
-    "projectEvidence"
+    "projectEvidence",
+    "location",
+    "languages",
+    "earlierRoles",
+    "earlierEducation"
   ],
   "additionalProperties": false,
   "properties": {
@@ -89,6 +93,46 @@
         "type": "array",
         "$ref": "#/definitions/list",
         "minItems": 2
+      }
+    },
+    "languages": {
+      "$ref": "#/definitions/list"
+    },
+    "earlierEducation": {
+      "$ref": "#/definitions/list"
+    },
+    "location": {
+      "$ref": "#/definitions/text"
+    },
+    "earlierRoles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "dates",
+            "location",
+            "bullets"
+          ],
+          "properties": {
+            "title": {
+              "$ref": "#/definitions/text"
+            },
+            "dates": {
+              "$ref": "#/definitions/text"
+            },
+            "location": {
+              "$ref": "#/definitions/text"
+            },
+            "bullets": {
+              "$ref": "#/definitions/list"
+            }
+          }
+        }
       }
     }
   },
