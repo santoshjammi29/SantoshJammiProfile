@@ -13,7 +13,28 @@ export const header = (title, intro) => `<div class="page-intro"><h1>${html(titl
 export const section = (title, content, classes = '') => `<section class="section ${classes}"><h2>${html(title)}</h2>${content}</section>`;
 
 const nav = [
-  ['experience/', 'Experience'], ['roles/', 'Tracks'], ['skills/', 'Skills'], ['match/', 'Matcher'], ['blog/', 'Writing'], ['search/', 'Search'],
+  ['', 'Workspace'],
+  ['resume/', 'Résumés (9)'],
+  ['experience/', 'Experience'],
+  ['roles/', 'Tracks'],
+  ['skills/', 'Skills'],
+  ['match/', 'Job Matcher'],
+  ['recruiter/', 'Recruiter Kit'],
+  ['blog/', 'Writing'],
+  ['search/', 'Search'],
+  ['contact/', 'Contact'],
+];
+
+const resumeQuickLinks = [
+  ['resume/general/', 'General Résumé'],
+  ['resume/data-architect/', 'Technical Data Architect'],
+  ['resume/senior-data-engineer/', 'Senior Data Engineer'],
+  ['resume/analytics-engineer/', 'Analytics / Fabric'],
+  ['resume/ai-data-engineer/', 'AI Data Engineer'],
+  ['resume/azure-data-engineer/', 'Azure Data Engineer'],
+  ['resume/databricks-engineer/', 'Databricks Engineer'],
+  ['resume/data-platform-engineer/', 'Data Platform Engineer'],
+  ['resume/devops-engineer/', 'DevOps / DataOps'],
 ];
 
 const collections = {
@@ -47,6 +68,7 @@ export function layout({ profile, canonical, path, title, description, body, acc
   if (article) graph.push({ '@type': 'TechArticle', headline: title, description, author: person,
     dateModified: article.reviewed, articleSection: article.category, mainEntityOfPage: pageUrl });
   const structuredData = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c') : '';
+  const initials = html(profile.name.trim().split(/\s+/).slice(0, 2).map((word) => word[0].toUpperCase()).join(''));
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -74,17 +96,32 @@ ${module ? `<script src="${root + module}" type="module"></script>` : ''}
 ${structuredData ? `<script type="application/ld+json">${structuredData}</script>` : ''}
 </head>
 <body class="accent-${accent}" data-root="${root}">
+<div class="aurora-bg" aria-hidden="true"><div class="aurora-orb aurora-orb-1"></div><div class="aurora-orb aurora-orb-2"></div><div class="aurora-orb aurora-orb-3"></div></div>
 <a class="skip" href="#main">Skip to content</a>
+<div class="app-shell">
+<aside class="sidebar" aria-label="Workspace sidebar">
+  <div class="sidebar-top">
+    <a class="brand" href="${root}" ${current('')}><span aria-hidden="true">${initials}</span><div><strong>${html(profile.name)}</strong><small>Career &amp; Résumé Hub</small></div></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+  </div>
+  <nav aria-label="Main" id="main-nav" class="main-nav">
+    <p class="nav-group-label">Navigation</p>
+    <div class="nav-group">${nav.map(([target, name]) => link(root + target, name, current(target))).join('')}</div>
+    <p class="nav-group-label">9 Résumé Editions</p>
+    <div class="nav-group nav-group-editions">${resumeQuickLinks.map(([target, name]) => link(root + target, name, current(target))).join('')}</div>
+  </nav>
+</aside>
+<div class="workspace">
 <header class="site-header">
   <div class="bar wrap">
-    <a class="brand" href="${root}" ${current('')}><span aria-hidden="true">${html(profile.name.trim().split(/\s+/).slice(0, 2).map((word) => word[0].toUpperCase()).join(''))}</span>${html(profile.name)}</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
-    <nav aria-label="Main" id="main-nav" class="main-nav">${nav.map(([target, name]) => link(root + target, name, current(target))).join('')}</nav>
-    <div class="bar-actions">${link(root + 'resume/', 'Résumé', `class="nav-resume" ${current('resume/')}`)}<button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden></button></div>
+    <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span>Data, Cloud &amp; AI Engineering · 9 Résumé Editions</span></div>
+    <div class="bar-actions">${link(root + 'search/', 'Search', 'class="quiet"')}${link(root + 'resume/', 'Résumé', `class="nav-resume" ${current('resume/')}`)}<button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden></button></div>
   </div>
 </header>
 <main class="wrap main" id="main">${breadcrumb}${body}</main>
-<footer class="site-footer"><div class="wrap footer-content"><p><strong>${html(profile.name)}</strong><br>${html(profile.identity)}</p><nav aria-label="Footer">${link(root + 'skills/', 'Skills')}${link(root + 'match/', 'Job matcher')}${link(root + 'recruiter/', 'Recruiter kit')}${link(root + 'contact/', 'Contact')}${link(root + 'privacy/', 'Privacy')}${link(root + 'changelog/', 'Changelog')}${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}</nav></div></footer>
+<footer class="site-footer"><div class="wrap footer-content"><p><strong>${html(profile.name)}</strong><br>${html(profile.identity)}</p><nav aria-label="Footer">${link(root + 'resume/', 'Résumés')}${link(root + 'skills/', 'Skills')}${link(root + 'match/', 'Job matcher')}${link(root + 'recruiter/', 'Recruiter kit')}${link(root + 'contact/', 'Contact')}${link(root + 'privacy/', 'Privacy')}${link(root + 'changelog/', 'Changelog')}${link(profile.github, 'GitHub')}${link(profile.linkedin, 'LinkedIn')}</nav></div></footer>
+</div>
+</div>
 </body>
 </html>
 `;

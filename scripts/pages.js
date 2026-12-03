@@ -40,35 +40,70 @@ function experiencePage({ history, resume }) {
 }
 
 function home({ profile, roles }) {
-  const pillars = [
-    ['Medallion Lakehouse & Delta', 'Bronze, Silver, and Gold pipelines managing 5TB+ data with PySpark CDC sequencing, ACID Delta MERGE, and Iceberg / UniForm.'],
-    ['Microsoft Fabric & Direct Lake', 'Zero-copy Direct Lake semantic models over OneLake shortcuts with F64 memory guardrails (25 GB ceiling) for executive BI.'],
-    ['Cloud FinOps & Compute Tuning', 'Reduced pipeline latency by 40% and lowered monthly cloud spend by sizing ADF from 32 to 8 DIUs and compacting Parquet files.'],
-    ['EU BFSI Governance & DataOps', 'Basel IV, IRB, and IFRS 9 lineage in Microsoft Purview with ODCS schema contracts, GDPR sovereignty, and 4-stage YAML CI/CD.'],
+  const editions = [
+    ['01', 'General Résumé', 'resume/general/', 'End-to-end Azure, Fabric & Lakehouse platform delivery', 'blue'],
+    ['02', 'Technical Data Architect', 'resume/data-architect/', 'Enterprise Azure, Fabric & regulated lakehouse architecture', 'purple'],
+    ['03', 'AI Data Engineer', 'resume/ai-data-engineer/', 'Enterprise AI ingestion, vector readiness & governed data', 'cyan'],
+    ['04', 'Analytics / Fabric', 'resume/analytics-engineer/', 'Microsoft Fabric, Direct Lake & governed BI analytics', 'emerald'],
   ];
-  return `<section class="hero">
-  <div class="hero-main"><p class="kicker">${html(profile.name)}</p><h1>${html(profile.identity)}</h1><p class="hero-summary">${html(profile.summary)}</p>
-    <ul class="hero-metrics" aria-label="Career highlights">
-      <li><strong>8+ Years</strong><span>Data &amp; Cloud Engineering</span></li>
-      <li><strong>5TB+ Estate</strong><span>Medallion Lakehouse</span></li>
-      <li><strong>40% Faster</strong><span>Cloud FinOps &amp; Tuning</span></li>
-      <li><strong>99.9% SLA</strong><span>EU BFSI Production</span></li>
-    </ul>
-    <div class="hero-actions">${link('resume/', 'Browse 9 résumés', 'class="button primary"')}${link('experience/', 'View experience', 'class="button secondary"')}</div></div>
-  <aside class="hero-aside" aria-label="Featured résumé editions">
-    <p class="hero-aside-title">Featured résumé editions</p>
-    <ul>
-      <li><span class="case-tag">ALL</span><div><strong><a href="resume/general/">General résumé</a></strong><span>End-to-end Azure &amp; Fabric delivery</span></div></li>
-      <li><span class="case-tag">ARCH</span><div><strong><a href="resume/data-architect/">Technical Data Architect</a></strong><span>Regulated lakehouse &amp; FinOps design</span></div></li>
-      <li><span class="case-tag">AI</span><div><strong><a href="resume/ai-data-engineer/">AI Data Engineer</a></strong><span>Governed retrieval &amp; RAG ingestion</span></div></li>
-      <li><span class="case-tag">BI</span><div><strong><a href="resume/analytics-engineer/">Analytics / Fabric Engineer</a></strong><span>Direct Lake &amp; semantic modeling</span></div></li>
-    </ul>
+  const sequence = [
+    ['1', 'Phase 1', 'Lakehouse & Delta', 'Medallion Bronze/Silver/Gold across 5TB+ data with PySpark CDC sequencing and Iceberg / UniForm.', 'experience/', 'View experience', 'blue'],
+    ['2', 'Phase 2', 'Microsoft Fabric', 'Zero-copy Direct Lake semantic models over OneLake shortcuts with F64 25 GB memory guardrails.', 'resume/analytics-engineer/', 'Open Fabric résumé', 'cyan'],
+    ['3', 'Phase 3', 'Cloud FinOps', 'Reduced latency by 40% via ADF DIU sizing (32 to 8 DIUs), IR tuning, and Parquet compaction.', 'resume/azure-data-engineer/', 'Open Azure résumé', 'purple'],
+    ['4', 'Phase 4', 'DataOps & Governance', 'ODCS data contracts, Purview lineage, GDPR sovereignty, and 4-stage Azure DevOps YAML CI/CD.', 'resume/devops-engineer/', 'Open DataOps résumé', 'emerald'],
+  ];
+  return `<header class="workspace-header hero">
+  <div class="workspace-badges">
+    <span class="workspace-pill"><span class="pulse-dot" aria-hidden="true"></span> Career &amp; Résumé Workspace</span>
+    <a class="workspace-chip" href="resume/">9 Tailored Résumés · 8 Career Tracks →</a>
+  </div>
+  <div class="hero-main">
+    <div>
+      <p class="kicker">${html(profile.name)}</p>
+      <h1>${html(profile.identity)}</h1>
+      <p class="hero-summary">${html(profile.summary)}</p>
+    </div>
+    <div class="hero-actions">${link('resume/', 'Browse 9 résumés', 'class="button primary"')}${link('search/', 'Search portfolio', 'class="button secondary"')}</div>
+  </div>
+</header>
+<div class="dashboard-split">
+  <section class="surface-panel" aria-labelledby="editions-title">
+    <div class="section-heading"><div><h2 id="editions-title">Choose a résumé edition</h2><p>Start with the general résumé or a role-focused edition in FlowCV two-page format.</p></div>${link('resume/', 'All 9 editions →')}</div>
+    <div class="goal-grid">${editions.map(([num, title, href, desc, tone]) =>
+      `<a class="goal-tile tone-${tone}" href="${href}"><span class="goal-num">${num}</span><div><strong>${html(title)}</strong><span>${html(desc)}</span></div></a>`).join('')}
+    </div>
+  </section>
+  <aside class="surface-panel spotlight-panel" aria-label="Career impact">
+    <div>
+      <span class="spotlight-kicker">Verified Career Scope</span>
+      <h3>8+ years across EU banking &amp; enterprise Azure</h3>
+      <p>Lead Data Engineer at TCS (5+ squad leadership, Q4 2024 Netherlands cutover), LTIMindtree, and Infosys.</p>
+    </div>
+    <div class="spotlight-footer"><span>5TB+ · 40% FinOps · 99.9% SLA</span>${link('experience/', 'Full history →')}</div>
   </aside>
+</div>
+<section class="section" aria-labelledby="pillars-title">
+  <div class="section-heading"><div><h2 id="pillars-title">Core architectural capabilities</h2><p>Four production domains backed by delivery metrics and Microsoft certifications.</p></div>${link('skills/', '258 skills →')}</div>
+  <div class="grid phase-grid">${sequence.map(([num, phase, title, desc, href, cta, tone]) =>
+    `<article class="card phase-card tone-${tone}"><div class="phase-top"><span class="phase-badge">${num}</span><span class="phase-label">${phase}</span></div><h3>${html(title)}</h3><p>${html(desc)}</p><div class="phase-foot">${link(href, cta + ' →')}</div></article>`).join('')}
+  </div>
 </section>
-<section class="section"><div class="section-heading"><div><h2>Architectural focus</h2><p>Production capabilities across Azure, Databricks, and Microsoft Fabric.</p></div>${link('experience/', 'Full career history →')}</div>
-  <div class="grid impact-grid">${pillars.map(([title, copy]) => `<article class="card"><h3>${html(title)}</h3><p>${html(copy)}</p></article>`).join('')}</div></section>
-<section class="section"><div class="section-heading"><div><h2>Primary career tracks</h2><p>Role-specific competencies, interview guides, and tailored résumés.</p></div>${link('roles/', 'All eight tracks →')}</div><div class="grid role-grid career-cards">${roles.filter((role) => role.priority === 'primary').map((role) => roleCard(role, '')).join('')}</div></section>
-<section class="section callout"><div><h2>Review a job description</h2><p>Compare role requirements against documented skills and experience. Pasted text stays in your browser.</p></div>${link('match/', 'Open job matcher', 'class="button secondary"')}</section>`;
+<div class="dashboard-split">
+  <section class="surface-panel" aria-labelledby="tracks-title">
+    <div class="section-heading"><div><h2 id="tracks-title">Explore all eight career tracks</h2><p>Direct access to role competencies, interview guides, and tailored résumés.</p></div>${link('roles/', 'All 8 tracks →')}</div>
+    <div class="tile-grid">${roles.map((role) =>
+      `<a class="quick-tile" data-accent="${role.accent}" href="${route('roles', role.id)}"><strong>${html(role.name)}</strong><span>${html(role.headline)}</span></a>`).join('')}
+    </div>
+  </section>
+  <aside class="surface-panel spotlight-panel" aria-label="Job description matcher">
+    <div>
+      <span class="spotlight-kicker">Local Privacy Tool</span>
+      <h3>Compare a job description</h3>
+      <p>Paste a role description to match requirements against documented skills and experience. Text stays in your browser.</p>
+    </div>
+    <div class="spotlight-footer"><span>Zero server uploads</span>${link('match/', 'Open job matcher →')}</div>
+  </aside>
+</div>`;
 }
 
 function rolePage(data, role) {
