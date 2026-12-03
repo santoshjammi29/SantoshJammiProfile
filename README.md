@@ -2,7 +2,7 @@
 
 I’m Santosh Jammi, a Lead Data Engineer working on regulated banking data platforms with Azure, Databricks, and Microsoft Fabric. This repository is the source for my engineering portfolio.
 
-[Visit the live portfolio](https://santosh-jammi-portfolio.pages.dev/) · [Read the role-specific résumés](https://santosh-jammi-portfolio.pages.dev/resume/)
+[Visit the live portfolio](https://santosh-jammi-portfolio.pages.dev/) · [Browse the résumé page](https://santosh-jammi-portfolio.pages.dev/resume/)
 
 The portfolio includes eight career tracks and nine tailored résumés (general plus eight role-specific editions) covering data engineering, DataOps, Databricks, AI data engineering, Azure, data platforms, Microsoft Fabric analytics, and technical data architecture. The job description matcher runs locally in the browser.
 
@@ -27,13 +27,18 @@ The preview opens at `http://127.0.0.1:4173/SantoshJammiProfile/`. Set `PREVIEW_
 
 ## Work with content
 
-- Edit `content/profile.json` for global identity, canonical defaults and approved contact links.
-- Edit `content/history.json` for shared chronology and qualification names. Use `content/resume.json` for public résumé summaries, work highlights, skills, and role priorities.
-- Edit `content/roles/` and `content/skills.json` together when updating career tracks or competencies. Validation checks IDs, references and evidence classes.
+- Edit [content/profile.json](content/profile.json) for global identity, canonical defaults and approved contact links.
+- Edit [content/history.json](content/history.json) for shared chronology and qualification names. Use [content/resume.json](content/resume.json) for public résumé summaries, work highlights, skills, and role priorities.
+- Edit [content/roles/](content/roles/) and [content/skills.json](content/skills.json) together when updating career tracks or competencies. Validation checks IDs, references and evidence classes.
 
 ## Project documentation
 
+### Review the design and its history
+
 - [Repository audit](docs/repository-audit.md), [research findings](docs/research-and-benchmarks.md), and [implementation plan](docs/implementation-plan.md)
+
+### Verify and maintain the site
+
 - [Static generation decision](docs/adr/0001-static-generation.md), [privacy review](docs/security-and-privacy.md), and [deployment and maintenance](docs/deployment.md)
 - [DataOps reference](docs/dataops-reference.md), [Databricks compatibility](docs/databricks-compatibility.md), and [flagship specifications](docs/flagship-specifications.md)
 - [Repository learning topics](topics/README.md), [GitHub profile draft](docs/github-profile-readme.md), and [profile publication](docs/profile-publication.md)
