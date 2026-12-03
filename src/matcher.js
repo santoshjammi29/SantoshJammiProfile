@@ -64,25 +64,19 @@ export function analyze(description, roleId, data) {
   if (!role) return { role: null, groups, recommendations, unknown };
 
   const buckets = { demonstrated: [], partial: [], missing: [], developing: [] };
-  const suggested = new Set();
   for (const [id, requirement] of found) {
     const skill = skillsById.get(id);
-    const roleEvidence = skill.projects.filter((projectId) => data.projects.some((project) =>
-      project.id === projectId && project.evidence === 'implemented' && project.roles.includes(role.id)));
     const related = Object.hasOwn(skill.roles, role.id);
     const level = skill.evidence === 'professional' && related ? 'demonstrated'
-      : skill.evidence === 'implemented' && roleEvidence.length && related ? 'demonstrated'
-        : ['professional', 'implemented', 'research'].includes(skill.evidence) ? 'partial'
-          : skill.evidence === 'developing' && related ? 'developing' : 'missing';
+      : ['professional', 'research'].includes(skill.evidence) ? 'partial'
+        : skill.evidence === 'developing' && related ? 'developing' : 'missing';
     const reason = {
-      demonstrated: skill.evidence === 'professional' ? 'Verified professional evidence' : 'Implemented project evidence for this track',
-      partial: skill.evidence === 'research' ? 'Research or reference design' : 'Evidence outside this track',
+      demonstrated: 'Verified professional evidence for this track',
+      partial: skill.evidence === 'research' ? 'Research or reference documentation' : 'Evidence outside this track',
       developing: 'Currently developing',
       missing: 'No evidence mapped to this track',
     }[level];
     buckets[level].push({ id, name: skill.name, requirement, reason });
-    if (level === 'demonstrated' || level === 'partial') roleEvidence.forEach((projectId) => suggested.add(projectId));
   }
-  const projects = data.projects.filter((project) => suggested.has(project.id));
-  return { role, groups, buckets, unknown, projects, recommendations };
+  return { role, groups, buckets, unknown, recommendations };
 }

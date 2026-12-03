@@ -38,10 +38,6 @@
       "metric-governance"
     ]
   },
-  "projects": [
-    "fabric-analytics",
-    "lakehouse"
-  ],
   "credentials": [
     "dp-600",
     "pl-300"
@@ -76,7 +72,7 @@
       "Analytics / Microsoft Fabric Engineer | Governed analytics from warehouse grain to semantic model",
       "Data, Cloud & AI Engineering | Governed analytics from warehouse grain to semantic model"
     ],
-    "about": "I focus on governed analytics from warehouse grain to semantic model. Build analytics references around consistent metric definitions, secure semantic models and reproducible deployment. My portfolio documents design decisions, tests and the next steps for the reference work."
+    "about": "I focus on governed analytics from warehouse grain to semantic model. Build analytics references around consistent metric definitions, secure semantic models and reproducible deployment. Explore my experience, competencies, and role-specific résumé in this portfolio."
   },
   "accent": "orange",
   "certificationTargets": [

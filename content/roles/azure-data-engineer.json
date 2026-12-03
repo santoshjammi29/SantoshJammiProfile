@@ -42,11 +42,6 @@
       "cost-optimization"
     ]
   },
-  "projects": [
-    "platform",
-    "release-promotion",
-    "lakehouse"
-  ],
   "credentials": [
     "az-900",
     "dp-203"
@@ -81,7 +76,7 @@
       "Azure / Cloud Data Engineer | Azure data workloads with explicit identity and network boundaries",
       "Data, Cloud & AI Engineering | Azure data workloads with explicit identity and network boundaries"
     ],
-    "about": "I focus on azure data workloads with explicit identity and network boundaries. Design Azure ingestion paths with private connectivity, recoverable delivery and visibility across services. My portfolio documents design decisions, tests and the next steps for the reference work."
+    "about": "I focus on azure data workloads with explicit identity and network boundaries. Design Azure ingestion paths with private connectivity, recoverable delivery and visibility across services. Explore my experience, competencies, and role-specific résumé in this portfolio."
   },
   "accent": "blue",
   "certificationTargets": [

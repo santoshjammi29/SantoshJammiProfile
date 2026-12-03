@@ -89,42 +89,15 @@ try {
   assert.ok(await page.getByRole('heading', { name: 'Professional experience' }).isVisible());
   assert.ok(await page.getByText('Senior Data Engineer', { exact: false }).first().isVisible());
   await accessibility(page, 'Professional experience');
-  await navigate(page, 'engineering-lab/cdc-replay/');
-  const conflict = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Conflicting version' }) }).last();
-  await conflict.locator('summary').press('Enter');
-  assert.ok(await conflict.getByText('Batch rejected.', { exact: false }).isVisible());
-  await accessibility(page, 'CDC replay lab');
-  await navigate(page, 'engineering-lab/');
-  assert.equal(await page.locator('.card h3 a').count(), 28);
-  await page.getByRole('link', { name: 'Spark partition calculator' }).click();
-  await page.getByLabel('Input size (MiB)').fill('2049');
-  await page.getByRole('button', { name: 'Run scenario' }).click();
-  await page.getByText('Result updated.', { exact: true }).waitFor();
-  assert.ok(await page.getByRole('row', { name: 'Partitions 17' }).isVisible());
-  await page.getByRole('button', { name: 'Reset' }).click();
-  assert.ok(await page.getByRole('row', { name: 'Partitions 8' }).isVisible());
-  await navigate(page, 'engineering-lab/sql-plan/');
-  await page.getByRole('button', { name: 'Load example' }).click();
-  assert.match(await page.locator('#lab-output').innerText(), /COVERING INDEX/);
-  await accessibility(page, 'SQL plan explorer');
 
-  await navigate(page, 'projects/');
-  await page.locator('select[name="role"]').selectOption('ai-data-engineer');
-  await page.locator('select[name="evidence"]').selectOption('implemented');
-  assert.equal(await page.locator('[data-filter-item]:visible').count(), 2);
-  assert.ok(await page.getByRole('link', { name: 'LLM Evaluation Lab' }).isVisible());
-  await page.getByRole('button', { name: 'Clear' }).click();
-  await page.locator('select[name="tech"]').selectOption('DAX');
-  assert.ok(await page.getByRole('link', { name: 'Fabric Analytics Platform' }).isVisible());
-  await accessibility(page, 'Projects filtered');
   await navigate(page, 'skills/');
   const allSkills = await page.locator('[data-filter-item]:visible').count();
   await page.locator('select[name="role"]').selectOption('senior-data-engineer');
-  await page.locator('select[name="evidence"]').selectOption('implemented');
+  await page.locator('select[name="evidence"]').selectOption('professional');
   const filteredSkills = page.locator('[data-filter-item]:visible');
   assert.ok(await filteredSkills.count() > 0 && await filteredSkills.count() < allSkills);
   assert.ok(await filteredSkills.evaluateAll((rows) => rows.every((row) =>
-    row.dataset.evidence === 'implemented' && row.dataset.role.split(' ').includes('senior-data-engineer'))));
+    row.dataset.evidence === 'professional' && row.dataset.role.split(' ').includes('senior-data-engineer'))));
   await page.getByRole('button', { name: 'Clear' }).click();
   await page.getByRole('searchbox').fill('DAB');
   assert.ok(await page.getByRole('heading', { name: 'Declarative Automation Bundles', exact: true }).isVisible());
@@ -133,6 +106,8 @@ try {
   assert.ok(await page.getByRole('heading', { name: 'Rollback', exact: true }).isVisible());
 
   await navigate(page, 'roles/ai-data-engineer/');
+  assert.equal(await page.getByRole('heading', { name: 'Job-description terminology' }).count(), 0);
+  assert.equal(await page.getByRole('heading', { name: 'Projects and architecture' }).count(), 0);
   await page.getByRole('button', { name: 'Copy LinkedIn About' }).click();
   await page.getByText('Copied to clipboard.', { exact: true }).waitFor();
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /retrieval pipelines/);
@@ -148,7 +123,7 @@ try {
     await resume.waitForLoadState();
     assert.equal(resume.url(), new URL(href, page.url()).href);
     assert.ok(await resume.getByRole('heading', { name: 'Professional experience' }).isVisible());
-    assert.ok(await resume.getByRole('heading', { name: 'Selected Projects' }).isVisible());
+    assert.equal(await resume.getByRole('heading', { name: 'Selected Projects' }).count(), 0);
     await accessibility(resume, 'Résumé ' + href);
     if (screenshots) {
       const id = new URL(resume.url()).pathname.split('/').filter(Boolean).at(-1);
@@ -174,7 +149,7 @@ try {
   assert.match((await page.request.get(root + 'resume/ai-data-engineer/resume.docx')).headers()['content-type'], /wordprocessingml/);
   assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.md')).text(), /^# Santosh Jammi/);
   assert.equal((await (await page.request.get(root + 'resume/ai-data-engineer/resume.json')).json()).id, 'ai-data-engineer');
-  assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.txt')).text(), /LLM Evaluation Lab/);
+  assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.txt')).text(), /Azure AI Search/);
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('.resume-job-heading h3').first().evaluate((heading) => getComputedStyle(heading).color),
@@ -193,7 +168,6 @@ try {
   await page.getByRole('button', { name: 'Compare requirements' }).click();
   await page.getByText('Comparison ready.').waitFor();
   assert.match(await page.locator('#match-results').innerText(), /Python \(required\)/);
-  assert.match(await page.locator('#match-results').innerText(), /LLM Evaluation Lab/);
   assert.ok(requestUrls.some(([url]) => url === root + 'matcher-data.json'));
   for (const [url, method, body] of requestUrls) {
     assert.ok([root + 'matcher-data.json', root + 'matcher.js', root + 'mark.png'].includes(url), url);
@@ -259,8 +233,8 @@ try {
   await accessibility(page, 'Privacy');
   for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    await navigate(page, 'engineering-lab/workload-cost/');
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Lab reflows at ' + width);
+    await navigate(page, 'roles/ai-data-engineer/');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Role page reflows at ' + width);
   }
   assert.deepEqual(errors, []);
   console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 28 axe checks.');

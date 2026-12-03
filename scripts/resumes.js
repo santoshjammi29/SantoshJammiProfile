@@ -3,7 +3,7 @@ export function resumeWork(resume, id) {
   return variant.priorities.map((key) => variant.wording?.[key] ?? resume.highlights[key]);
 }
 
-export function resumeVariants({ profile, roles, projects, history, resume }) {
+export function resumeVariants({ profile, roles, history, resume }) {
   const rows = [{ id: 'general', name: 'General résumé', accent: 'indigo' }, ...roles];
   const current = history.experience.find(({ id }) => id === resume.employment);
   const earlier = history.experience.filter(({ id }) => id !== resume.employment).flatMap((row) => {
@@ -17,12 +17,6 @@ export function resumeVariants({ profile, roles, projects, history, resume }) {
   });
   return rows.map((role) => {
     const selection = resume.variants[role.id];
-    const references = selection.projects.map((id) => projects.find((project) => project.id === id));
-    const evidence = references.map((project) => ({
-      heading: project.name + ' — ' + (project.evidence === 'implemented' ? 'Tested local implementation' : 'Reference design'),
-      bullets: resume.projectEvidence[project.id],
-      url: new URL('case-studies/' + project.id + '/', profile.siteUrl).href,
-    }));
     const professional = current ? [{
       heading: [current.title ?? resume.employmentTitle, current.organization].join(' — '),
       detail: [current.dates, resume.location].join('\n'),
@@ -39,10 +33,9 @@ export function resumeVariants({ profile, roles, projects, history, resume }) {
       pageBreakBefore: 'Technical Skills',
       sections: [
         ['Professional Experience', [...professional, ...earlier], 'groups'],
+        ['Technical Skills', selection.competencies, 'skills'],
         ['Certifications (self-reported)', selection.credentials.map((id) =>
           resume.credentialNames[id] + ' — ' + id.toUpperCase()), 'credentials'],
-        ['Technical Skills', selection.competencies, 'skills'],
-        ['Selected Projects', evidence, 'groups'],
         ['Languages', resume.languages],
         ['Education', [
           ...history.education.map((row) => [row.qualification, row.organization, row.dates].join(' — ')),

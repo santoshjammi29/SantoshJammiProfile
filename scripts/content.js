@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import Ajv from 'ajv';
 
 export const roleOrder = [
@@ -7,8 +7,7 @@ export const roleOrder = [
 ];
 
 export const evidenceLabels = {
-  professional: 'Verified professional experience',
-  implemented: 'Implemented project',
+  professional: 'Professional experience',
   research: 'Research and documentation',
   developing: 'Currently developing',
   unverified: 'Unverified',
@@ -54,7 +53,6 @@ export function validateContent(data) {
   const profile = checked('profile', data.profile);
   const history = checked('history', data.history);
   const resume = checked('resume', data.resume);
-  const projects = index(checked('projects', data.projects), 'projects');
   const skills = index(checked('skills', data.skills), 'skills');
   const roles = index(data.roles.map((value) => checked('role', value)), 'roles');
   const experience = index(history.experience, 'experience');
@@ -72,10 +70,6 @@ export function validateContent(data) {
     requireRefs(Object.keys(selection.wording ?? {}), selectedHighlights, id + ' résumé wording');
     requireRefs(selection.credentials, credentials, id + ' résumé credentials',
       (credential) => resume.certifications.includes(credential.id));
-    requireRefs(selection.projects, projects, id + ' résumé projects', (project) => (
-      project.public && ['implemented', 'research'].includes(project.evidence)
-      && (id === 'general' || project.roles.includes(id)) && Object.hasOwn(resume.projectEvidence, project.id)
-    ));
   }
   index(history.education, 'education');
   index(history.achievements, 'achievements');
@@ -89,7 +83,6 @@ export function validateContent(data) {
   }
   for (const role of roles.values()) {
     role.certificationTargets.forEach(({ url }) => safeUrl(url));
-    requireRefs(role.projects, projects, role.id, (p) => p.public && p.roles.includes(role.id));
     requireRefs(role.experience, experience, role.id);
     requireRefs(role.credentials, credentials, role.id);
     requireRefs(Object.values(role.groups).flat(), skills, role.id, (s) => s.public && Boolean(s.roles[role.id]));
@@ -97,32 +90,12 @@ export function validateContent(data) {
       throw new Error(`${role.id}: duplicate skill in matrix`);
     }
   }
-  for (const project of projects.values()) {
-    requireRefs(project.roles, roles, project.id);
-    if (project.public && !['implemented', 'research', 'developing'].includes(project.evidence)) {
-      throw new Error(`${project.id}: unsupported public project evidence`);
-    }
-    if (project.evidence === 'implemented' && (!project.source || !existsSync(repoFile(`labs/${project.source}`)))) {
-      throw new Error(`${project.id}: missing executable source`);
-    }
-    if (project.benchmark && !existsSync(repoFile(`labs/${project.benchmark}`))) {
-      throw new Error(`${project.id}: missing benchmark source`);
-    }
-    if (project.source && project.evidence !== 'implemented') throw new Error(`${project.id}: source requires implemented evidence`);
-  }
   for (const skill of skills.values()) {
     requireRefs(Object.keys(skill.roles), roles, skill.id);
-    requireRefs(skill.projects, projects, skill.id, (p) => !skill.public || p.public);
     skill.evidenceUrls.forEach(safeUrl);
     if (skill.public && skill.evidence === 'unverified') throw new Error(`${skill.id}: unverified public skill`);
-    if (skill.evidence === 'implemented' && !skill.projects.some((id) => projects.get(id).evidence === 'implemented')) {
-      throw new Error(`${skill.id}: implemented skill needs project evidence`);
-    }
-    if (['implemented', 'professional'].includes(skill.evidence) && !skill.lastVerified) {
+    if (skill.evidence === 'professional' && !skill.lastVerified) {
       throw new Error(`${skill.id}: missing evidence review date`);
-    }
-    if (skill.evidence === 'professional' && !skill.evidenceUrls.length) {
-      throw new Error(`${skill.id}: professional skill needs external evidence`);
     }
   }
   return data;
@@ -142,13 +115,12 @@ export function loadContent() {
     profile: read('content/profile.json'),
     history: read('content/history.json'),
     resume: read('content/resume.json'),
-    projects: read('content/projects.json'),
     skills: read('content/skills.json'),
     roles,
   });
 }
 
-export function publicContent({ profile, history, resume, roles, projects, skills }) {
+export function publicContent({ profile, history, resume, roles, skills }) {
   const chronology = (rows) => rows
     .filter((row) => row.public && row.verification !== 'unverified')
     .map(({ id, organization, dates, qualification, title, highlights, verification }) => ({
@@ -176,7 +148,6 @@ export function publicContent({ profile, history, resume, roles, projects, skill
       credentials: role.credentials.filter((id) => publicHistory.certifications.some((row) => row.id === id)),
       experience: role.experience.filter((id) => publicHistory.experience.some((row) => row.id === id)),
     })),
-    projects: projects.filter((row) => row.public),
     skills: skills.filter((row) => row.public),
   };
 }

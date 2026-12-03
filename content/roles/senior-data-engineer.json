@@ -82,10 +82,6 @@
       "cost-optimization"
     ]
   },
-  "projects": [
-    "cdc-replay",
-    "lakehouse"
-  ],
   "credentials": [
     "dp-203",
     "dp-900"
@@ -120,7 +116,7 @@
       "Senior Data Engineer | Reliable pipelines from ingestion to recovery",
       "Data, Cloud & AI Engineering | Reliable pipelines from ingestion to recovery"
     ],
-    "about": "I focus on reliable pipelines from ingestion to recovery. Design, develop and operate data pipelines that can be replayed, reconciled and diagnosed under load. My portfolio documents design decisions, tests and the next steps for the reference work."
+    "about": "I focus on reliable pipelines from ingestion to recovery. Design, develop and operate data pipelines that can be replayed, reconciled and diagnosed under load. Explore my experience, competencies, and role-specific résumé in this portfolio."
   },
   "accent": "indigo",
   "certificationTargets": [

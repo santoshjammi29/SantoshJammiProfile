@@ -79,10 +79,6 @@
       "ci-cd"
     ]
   },
-  "projects": [
-    "retrieval-evaluation",
-    "ai-platform"
-  ],
   "credentials": [
     "ai-900"
   ],
@@ -116,7 +112,7 @@
       "AI Data Engineer | Testable document and retrieval pipelines",
       "Data, Cloud & AI Engineering | Testable document and retrieval pipelines"
     ],
-    "about": "I focus on testable document and retrieval pipelines. Build AI data infrastructure with repeatable indexing, access boundaries and evaluation tied to a labeled dataset. My portfolio documents design decisions, tests and the next steps for the reference work."
+    "about": "I focus on testable document and retrieval pipelines. Build AI data infrastructure with repeatable indexing, access boundaries and evaluation tied to a labeled dataset. Explore my experience, competencies, and role-specific résumé in this portfolio."
   },
   "accent": "purple",
   "certificationTargets": [

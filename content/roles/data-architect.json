@@ -38,12 +38,6 @@
       "incident-response"
     ]
   },
-  "projects": [
-    "lakehouse",
-    "platform",
-    "observability",
-    "cdc-replay"
-  ],
   "credentials": [
     "dp-600",
     "az-900"
@@ -78,7 +72,7 @@
       "Technical Data Architect | Architecture decisions grounded in failure modes and cost",
       "Data, Cloud & AI Engineering | Architecture decisions grounded in failure modes and cost"
     ],
-    "about": "I focus on architecture decisions grounded in failure modes and cost. Design data architectures with explicit consistency, governance, recovery and operational ownership. My portfolio documents design decisions, tests and the next steps for the reference work."
+    "about": "I focus on architecture decisions grounded in failure modes and cost. Design data architectures with explicit consistency, governance, recovery and operational ownership. Explore my experience, competencies, and role-specific résumé in this portfolio."
   },
   "accent": "purple",
   "certificationTargets": [

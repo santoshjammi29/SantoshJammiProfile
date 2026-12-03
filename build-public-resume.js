@@ -48,8 +48,7 @@ try {
       id, name, interview: interview.map(({ question }) => question),
       highlights: resumeWork(data.resume, id),
     })),
-    skills: data.skills.map(({ id, name, aliases, roles, evidence, projects }) => ({ id, name, aliases, roles, evidence, projects })),
-    projects: data.projects.map(({ id, name, roles, evidence }) => ({ id, name, roles, evidence })),
+    skills: data.skills.map(({ id, name, aliases, roles, evidence }) => ({ id, name, aliases, roles, evidence })),
   };
   write('matcher-data.json', JSON.stringify(matcher));
   for (const variant of variants) {
@@ -69,9 +68,6 @@ try {
   }
   for (const file of ['app.js', 'style.css']) copy(file);
   copy('src/matcher.js', 'matcher.js');
-  for (const file of ['ai-analytics.js', 'browser.js', 'catalogue.js', 'data.js', 'ops.js', 'shared.js', 'spark.js']) {
-    copy('src/labs/' + file, 'labs/' + file);
-  }
   const errorPage = header('Page not found', 'This page may have moved. Use search or return to the portfolio.')
     + '<p>' + link(new URL('search/', canonical).href, 'Search the portfolio') + '</p>';
   write('404.html', layout({ profile: data.profile, canonical, path: '404.html', title: 'Page not found',
@@ -94,13 +90,6 @@ try {
     + html(data.profile.name + ' engineering articles') + '</title><link>' + html(new URL('blog/', canonical).href)
     + '</link><description>Reproducible engineering investigations</description><language>en</language>'
     + rssItems.join('') + '</channel></rss>\n');
-  for (const { source, benchmark } of data.projects) {
-    if (source) copy(`labs/${source}`);
-    if (benchmark) copy(`labs/${benchmark}`);
-  }
-  copy('tests/test_labs.py', 'labs/test_labs.py');
-  copy('labs/LICENSE');
-  copy('labs/local_benchmark.py');
   write('.nojekyll', '');
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', canonical).href}\n`);
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${records.map(({ path }) => `\n  <url><loc>${html(new URL(path, canonical).href)}</loc></url>`).join('')}\n</urlset>\n`);

@@ -58,15 +58,6 @@
         "minItems": 1
       }
     },
-    "projects": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1,
-        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-      },
-      "uniqueItems": true
-    },
     "credentials": {
       "type": "array",
       "items": {
@@ -182,7 +173,6 @@
     "description",
     "responsibilities",
     "groups",
-    "projects",
     "credentials",
     "experience",
     "roadmap",

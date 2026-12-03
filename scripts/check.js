@@ -4,7 +4,6 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { loadContent, publicContent, roleOrder } from './content.js';
-import { engineeringLabs } from '../src/labs/catalogue.js';
 import { knowledgePages } from './knowledge.js';
 import { resumeMarkdown, resumeText, resumeVariants } from './resumes.js';
 
@@ -28,21 +27,13 @@ assert.deepEqual(digest(), initial, 'Build must be byte-reproducible in the curr
 const data = publicContent(loadContent());
 const expected = new Set(['index.html', 'app.js', 'matcher.js', 'matcher-data.json', 'style.css', 'social.png', 'mark.png',
   '.nojekyll', 'robots.txt', 'sitemap.xml', 'rss.xml', '_headers', '404.html', 'resume.pdf', 'Santosh_Jammi_CV.docx', 'public-resume/index.html',
-  'public-resume/resume.pdf', 'public-resume/Santosh_Jammi_CV.docx', 'labs/test_labs.py', 'labs/LICENSE', 'labs/local_benchmark.py']);
-const main = ['experience', 'engineering-lab', 'privacy', 'changelog', 'roles', 'projects', 'skills', 'case-studies', 'resume', 'blog', 'contact', 'recruiter', 'search', 'match'];
+  'public-resume/resume.pdf', 'public-resume/Santosh_Jammi_CV.docx']);
+const main = ['experience', 'privacy', 'changelog', 'roles', 'skills', 'resume', 'blog', 'contact', 'recruiter', 'search', 'match'];
 for (const name of main) expected.add(`${name}/index.html`);
-for (const module of ['ai-analytics', 'browser', 'catalogue', 'data', 'ops', 'shared', 'spark']) expected.add('labs/' + module + '.js');
-for (const { id } of engineeringLabs) expected.add('engineering-lab/' + id + '/index.html');
-expected.add('engineering-lab/cdc-replay/index.html');
 for (const article of knowledgePages()) expected.add(article.path + 'index.html');
 for (const id of roleOrder) {
   expected.add(`roles/${id}/index.html`);
   expected.add(`recruiter/${id}/index.html`);
-}
-for (const project of data.projects) {
-  expected.add(`case-studies/${project.id}/index.html`);
-  if (project.source) expected.add(`labs/${project.source}`);
-  if (project.benchmark) expected.add(`labs/${project.benchmark}`);
 }
 for (const variant of resumeVariants(data)) {
   for (const name of ['index.html', 'resume.docx', 'resume.pdf', 'resume.txt', 'resume.md', 'resume.json']) expected.add(`resume/${variant.id}/${name}`);

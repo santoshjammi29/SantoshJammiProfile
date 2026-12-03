@@ -98,10 +98,6 @@
       "slo"
     ]
   },
-  "projects": [
-    "release-promotion",
-    "platform"
-  ],
   "credentials": [
     "az-900"
   ],
@@ -135,7 +131,7 @@
       "DevOps / DataOps Engineer | Repeatable releases for data systems",
       "Data, Cloud & AI Engineering | Repeatable releases for data systems"
     ],
-    "about": "I focus on repeatable releases for data systems. Design release workflows with immutable artifacts, scoped identities and recoverable schema changes. My portfolio documents design decisions, tests and the next steps for the reference work."
+    "about": "I focus on repeatable releases for data systems. Design release workflows with immutable artifacts, scoped identities and recoverable schema changes. Explore my experience, competencies, and role-specific résumé in this portfolio."
   },
   "accent": "teal",
   "certificationTargets": [

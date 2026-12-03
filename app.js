@@ -171,17 +171,8 @@ if (matchForm) {
       resume.rel = 'noopener';
       if (result.role.highlights?.length) list('Owner-reported work to review for this track', result.role.highlights, resultPanel);
       if (result.role.interview?.length) list('Interview questions for this track', result.role.interview, resultPanel);
-      if (result.projects.length) {
-        element('h3', 'Related projects', resultPanel);
-        const projectList = element('ul', '', resultPanel);
-        for (const project of result.projects) {
-          const item = element('li', '', projectList);
-          const anchor = element('a', project.name, item);
-          anchor.href = root + `case-studies/${project.id}/`;
-        }
-      }
       element('p', result.buckets.demonstrated.length
-        ? 'Use a linked project to show the work, the conditions you tested, and the observed result. Compare employer-specific requirements manually.'
+        ? 'Review the matching role résumé and professional experience for documented delivery details. Compare employer-specific requirements manually.'
         : 'Add only experience you can substantiate. Use the development priorities on the role page to plan evidence for uncovered requirements.', resultPanel);
       matchStatus.textContent = 'Comparison ready.';
     } catch {

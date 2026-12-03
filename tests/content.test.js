@@ -3,7 +3,6 @@ import { test } from 'node:test';
 import { loadContent, publicContent, siteUrl, validateContent } from '../scripts/content.js';
 import { resumeVariants, resumeWork } from '../scripts/resumes.js';
 import { analyze, skillPattern } from '../src/matcher.js';
-import { replayScenario, scenarios } from '../scripts/cdc-lab.js';
 import { html } from '../scripts/templates.js';
 
 const content = loadContent();
@@ -26,29 +25,23 @@ test('each role has its own public route, evidence matrix, and résumé', () => 
     assert.match(experience[0].heading, /Senior Data Engineer — Tata Consultancy Services/);
     assert.deepEqual(experience[0].bullets, resumeWork(content.resume, variant.id));
     assert.ok(experience[0].bullets.length >= 6);
-    const examples = variant.sections.find(([name]) => name === 'Selected Projects')[1];
-    assert.ok(examples.length >= 2 && examples.every((project) =>
-      /(?:Tested local implementation|Reference design)$/.test(project.heading)
-      && project.bullets.length >= 2 && project.url.startsWith(data.profile.siteUrl)));
+    assert.equal(variant.sections.some(([name]) => name === 'Selected Projects'), false);
+    const skills = variant.sections.find(([name]) => name === 'Technical Skills')[1];
+    assert.equal(skills.length, 6);
   }
 });
 
 test('rejects schema failures, invalid references, and unsafe canonical URLs', () => {
   for (const invalid of [
     (copy) => { copy.roles.pop(); },
-    (copy) => { copy.projects[0].roles.push('unknown'); },
-    (copy) => { copy.roles[0].projects.push('unknown'); },
     (copy) => { copy.roles[0].groups.Programming.push('unknown'); },
     (copy) => { copy.skills[0].roles.bad = 'core'; },
     (copy) => { copy.roles[0].experience.push('unknown'); },
     (copy) => { copy.history.certifications[0].public = true; },
     (copy) => { copy.skills[0].evidence = 'unverified'; },
-    (copy) => { copy.projects[0].source = 'missing.py'; },
     (copy) => { copy.resume.variants['ai-data-engineer'].priorities.push('unknown'); },
     (copy) => { copy.resume.certifications.push('unknown'); },
     (copy) => { copy.resume.variants.general.credentials.push('unknown'); },
-    (copy) => { delete copy.resume.projectEvidence['cdc-replay']; },
-    (copy) => { copy.resume.variants['ai-data-engineer'].projects[0] = 'lakehouse'; },
   ]) {
     const copy = structuredClone(content);
     invalid(copy);
@@ -88,25 +81,14 @@ test('matches aliases and boundaries and preserves preferred versus required sec
   assert.ok(output.groups.platforms.some((line) => line.includes('Kubernetes')));
   assert.ok(output.groups.expectations.includes('Design cloud pipelines.'));
   assert.ok(output.groups.seniority[0].includes('5+ years'));
-  assert.equal(output.buckets.missing.find(({ name }) => name === 'Azure Data Factory').requirement, 'preferred');
+  assert.equal(output.buckets.partial.find(({ name }) => name === 'Azure Data Factory').requirement, 'preferred');
+  assert.equal(output.buckets.missing.find(({ name }) => name === 'Kubernetes').requirement, 'preferred');
   assert.ok(output.unknown.includes('SQLAlchemy is welcome'));
   assert.equal(skillPattern('SQL').test('postgresql'), false);
   assert.equal(skillPattern('PySpark').test('pyspark.sql'), true);
   assert.equal(skillPattern('Pull-request policies').test('pull request policies'), true);
   assert.equal(analyze('', 'senior-data-engineer', data), null);
 });
-
-test('CDC scenarios preserve version order, tombstones, and transaction rollback', () => {
-  const [replay, deletion, conflict] = scenarios.map(replayScenario);
-  assert.deepEqual(replay.trace.map(({ decision }) => decision), ['Skip duplicate', 'Ignore older version', 'Apply']);
-  assert.equal(replay.rows.get('A').value, 'confirmed');
-  assert.equal(deletion.rows.get('A').value, null);
-  assert.equal(deletion.rows.get('A').version, 3);
-  assert.equal(conflict.committed, false);
-  assert.equal(conflict.rows.has('B'), false);
-  assert.equal(conflict.rows.get('A').value, 'active');
-});
-
 
 test('automatic job matching explains evidence and leaves unknown descriptions unclassified', () => {
   const result = analyze('Required: PySpark, Delta Lake, Unity Catalog. Preferred: Structured Streaming.', 'auto', data);

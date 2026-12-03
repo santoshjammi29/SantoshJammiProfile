@@ -83,10 +83,6 @@
       "cost-optimization"
     ]
   },
-  "projects": [
-    "lakehouse",
-    "cdc-replay"
-  ],
   "credentials": [
     "dp-203"
   ],
@@ -120,7 +116,7 @@
       "Databricks Engineer | Lakehouse engineering with operational guardrails",
       "Data, Cloud & AI Engineering | Lakehouse engineering with operational guardrails"
     ],
-    "about": "I focus on lakehouse engineering with operational guardrails. Build reproducible Lakeflow and Delta patterns with replay controls, governed access and explainable performance. My portfolio documents design decisions, tests and the next steps for the reference work."
+    "about": "I focus on lakehouse engineering with operational guardrails. Build reproducible Lakeflow and Delta patterns with replay controls, governed access and explainable performance. Explore my experience, competencies, and role-specific résumé in this portfolio."
   },
   "accent": "orange",
   "certificationTargets": [

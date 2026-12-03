@@ -57,20 +57,10 @@
       "evidence": {
         "enum": [
           "professional",
-          "implemented",
           "research",
           "developing",
           "unverified"
         ]
-      },
-      "projects": {
-        "type": "array",
-        "items": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-        },
-        "uniqueItems": true
       },
       "evidenceUrls": {
         "type": "array",
@@ -105,7 +95,6 @@
       "roles",
       "difficulty",
       "evidence",
-      "projects",
       "evidenceUrls",
       "lastVerified",
       "public"

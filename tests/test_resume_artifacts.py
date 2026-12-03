@@ -63,11 +63,10 @@ class ResumeArtifacts(unittest.TestCase):
                 for heading in ["Professional Summary", *(section[0] for section in entry["sections"])]:
                     pdf_text = pdf_text.replace(heading.upper(), heading, 1)
                 docx = Document(directory / "resume.docx")
-                credentials, skills = docx.tables
-                self.assertEqual(len(credentials.columns), 3)
+                skills, credentials = docx.tables
                 self.assertEqual(len(skills.columns), 2)
-                projects = next(records for heading, records, *_ in entry["sections"] if heading == "Selected Projects")
-                expected_links = entry["links"] + [project["url"] for project in projects]
+                self.assertEqual(len(credentials.columns), 3)
+                expected_links = entry["links"]
                 page_breaks = [paragraph.text for paragraph in docx.paragraphs if paragraph.paragraph_format.page_break_before]
                 self.assertEqual(page_breaks, [entry["pageBreakBefore"]])
                 docx_links = [link.url for paragraph in docx.paragraphs for link in paragraph.hyperlinks]
@@ -99,7 +98,8 @@ class ResumeArtifacts(unittest.TestCase):
                 self.assertIn("Senior Data Engineer — Tata Consultancy Services", expected)
                 self.assertIn("Certifications (self-reported)", expected)
                 self.assertRegex(expected, r"Professional Experience Senior Data Engineer")
-                self.assertLess(expected.index("Professional Experience"), expected.index("Selected Projects"))
+                self.assertNotIn("Selected Projects", expected)
+                self.assertLess(expected.index("Professional Experience"), expected.index("Technical Skills"))
                 self.assertIn("Infosys Limited Technology Analyst", expected)
                 self.assertEqual(expected.count("Infosys Limited"), 1)
                 self.assertGreaterEqual(len(entry["summaryBullets"]), 2)

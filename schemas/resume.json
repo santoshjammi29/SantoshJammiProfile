@@ -8,7 +8,6 @@
     "certifications",
     "highlights",
     "variants",
-    "projectEvidence",
     "location",
     "languages",
     "earlierRoles",
@@ -46,7 +45,6 @@
           "competencies",
           "priorities",
           "positioning",
-          "projects",
           "credentials"
         ],
         "additionalProperties": false,
@@ -66,12 +64,6 @@
           "positioning": {
             "$ref": "#/definitions/text"
           },
-          "projects": {
-            "type": "array",
-            "$ref": "#/definitions/list",
-            "minItems": 2,
-            "maxItems": 3
-          },
           "credentials": {
             "type": "array",
             "$ref": "#/definitions/list",
@@ -84,15 +76,6 @@
             }
           }
         }
-      }
-    },
-    "projectEvidence": {
-      "type": "object",
-      "minProperties": 1,
-      "additionalProperties": {
-        "type": "array",
-        "$ref": "#/definitions/list",
-        "minItems": 2
       }
     },
     "languages": {

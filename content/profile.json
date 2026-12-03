@@ -1,8 +1,8 @@
 {
   "name": "Santosh Jammi",
   "identity": "Data, Cloud & AI Engineering",
-  "summary": "Azure and Databricks pipelines, controlled cloud releases, and hands-on projects in governed analytics and AI retrieval.",
-  "about": "I build and document engineering references for data pipelines, cloud platforms, and AI data systems. This portfolio shows the designs, code, and checks available for review.",
+  "summary": "Azure & Databricks lakehouses, Microsoft Fabric analytics, Cloud FinOps, and controlled CI/CD releases for regulated data.",
+  "about": "I design and deliver enterprise data platforms, medallion lakehouses, Microsoft Fabric analytics, and automated Azure DataOps pipelines for regulated workloads.",
   "siteUrl": "https://santosh-jammi-portfolio.pages.dev/",
   "github": "https://github.com/santoshjammi29",
   "linkedin": "https://www.linkedin.com/in/santoshjammi29/",
