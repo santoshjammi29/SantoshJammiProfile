@@ -314,7 +314,7 @@ summary span { margin-left: 8px; font-weight: 460; color: var(--soft); }
   body { color: #151d25; background: #fff; font-size: 9.5pt; line-height: 1.19; }
   .site-header, .site-footer, .skip, .breadcrumb, .resume-tools, .clipboard-status { display: none !important; }
   .wrap { width: 100%; padding: 0; }
-  .resume-sheet { color: #151d25; background: #fff; border: 0; border-radius: 0; padding: 0; max-width: none; box-shadow: none; }
+  .resume-sheet { --ink: #15283d; --soft: #415166; color: #151d25; background: #fff; border: 0; border-radius: 0; padding: 0; max-width: none; box-shadow: none; }
   .resume-heading { margin-bottom: 6pt; }
   .resume-sheet h1 { font-size: 20pt; }
   .resume-contact { margin-top: 4pt; font-size: 8pt; }

@@ -175,12 +175,16 @@ try {
   assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.md')).text(), /^# Santosh Jammi/);
   assert.equal((await (await page.request.get(root + 'resume/ai-data-engineer/resume.json')).json()).id, 'ai-data-engineer');
   assert.match(await (await page.request.get(root + 'resume/ai-data-engineer/resume.txt')).text(), /LLM Evaluation Lab/);
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('.resume-job-heading h3').first().evaluate((heading) => getComputedStyle(heading).color),
+    'rgb(21, 40, 61)');
   assert.equal(await page.locator('.site-header').isVisible(), false);
   assert.equal(await page.locator('.resume-tools').isVisible(), false);
   assert.equal(await page.locator('.resume-sheet').isVisible(), true);
   if (screenshots) await page.pdf({ path: join(screenshots, 'html-print.pdf'), preferCSSPageSize: true });
   await page.emulateMedia({ media: 'screen' });
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
 
   await navigate(page, 'match/?role=ai-data-engineer');
   const requestUrls = [];
