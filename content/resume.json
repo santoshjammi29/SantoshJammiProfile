@@ -24,7 +24,7 @@
   },
   "variants": {
     "general": {
-      "summary": "Senior Data Engineer with 8+ years of experience across Azure data engineering, analytics and regulated banking. Designs medallion lakehouses and idempotent pipelines, optimizes Azure Data Factory compute and leads onsite delivery and stakeholder engagements. Experience includes Microsoft Fabric, Direct Lake, Power BI and Azure DevOps release automation.",
+      "summary": "Senior Data Engineer with 8+ years of experience and five years leading engineering teams and working directly with business and technical stakeholders. Designs scalable medallion lakehouses and repeatable pipelines on Microsoft Azure and Fabric, translating business goals into delivery plans. Specializes in Cloud FinOps, including Azure Data Factory compute sizing, integration runtime tuning and SLA improvement. Delivers EU banking data platforms with GDPR-aware processing, audit lineage, and Azure DevOps release controls.",
       "competencies": [
         "Data engineering — Azure Data Factory, PySpark, ADLS Gen2, batch ingestion, CDC, retry handling, SQL.",
         "Lakehouse and analytics — Azure Databricks, Microsoft Fabric, Delta Lake, medallion layers, dimensional modeling, Power BI.",
@@ -33,14 +33,12 @@
         "Azure and analytics — Azure Synapse, Azure Monitor, Kusto Query Language, Microsoft Fabric OneLake and Direct Lake, Power BI semantic models and row-level security."
       ],
       "priorities": [
-        "lakehouse",
         "leadership",
+        "lakehouse",
         "performance",
         "fabric",
         "release",
-        "regulatory",
-        "contracts",
-        "ai"
+        "regulatory"
       ],
       "positioning": "End-to-end data platform delivery",
       "projects": [
@@ -49,14 +47,21 @@
         "ai-platform"
       ],
       "credentials": [
-        "dp-203",
         "dp-600",
+        "dp-203",
         "pl-300",
-        "az-900",
+        "ai-900",
         "dp-900",
-        "ai-900"
+        "az-900"
       ],
-      "wording": {}
+      "wording": {
+        "leadership": "Onsite leadership — Served as the technical contact for product owners and architects, drove discovery, and coordinated an onshore and offshore squad of five or more engineers. Led the technical cutover for the 2024 Netherlands banking release.",
+        "lakehouse": "Lakehouse and idempotency — Designed Bronze, Silver and Gold pipelines for a reported 5 TB+ estate on Azure and Fabric. Used repeatable ingestion, CDC sequencing and Delta MERGE to enforce data integrity.",
+        "performance": "Cloud FinOps — Reduced Azure Data Factory Mapping Data Flow compute from 32 to 8 data integration units. Resolved integration runtime bottlenecks and compacted Parquet files, with a reported 40% reduction in data latency.",
+        "fabric": "Fabric and Power BI — Designed Direct Lake semantic models for executive reporting and resolved recurring refresh failures.",
+        "regulatory": "EU banking — Supported Basel IV and IFRS 9 data preparation, audit lineage and GDPR-aware processing.",
+        "release": "DevOps and schema evolution — Automated Azure DevOps YAML deployments across Dev, QA, UAT and Production with validation, approvals, gated promotion, Key Vault and rollback procedures."
+      }
     },
     "senior-data-engineer": {
       "summary": "Senior Data Engineer focused on reliable pipelines for regulated data. Builds repeatable Azure Data Factory and PySpark ingestion, sequences late CDC events in Delta Lake, and hardens the path from source validation through curated data. Tunes file size and compute and supports production cutovers.",
@@ -389,7 +394,7 @@
     ]
   },
   "earlierEducation": [
-    "Intermediate, Mathematics, Physics and Chemistry — Narayana Junior College — May 2011 – May 2013 — Vizianagaram, India",
-    "Class 10 — New Central School — Mar 2010 – Mar 2011 — Vizianagaram, India"
+    "Intermediate, Mathematics, Physics and Chemistry (90%) — Narayana Junior College — May 2011 – May 2013 — Vizianagaram, India",
+    "Class 10 (90%) — New Central School — Mar 2010 – Mar 2011 — Vizianagaram, India"
   ]
 }

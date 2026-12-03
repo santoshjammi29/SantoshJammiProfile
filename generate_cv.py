@@ -17,18 +17,32 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE
 from docx.shared import Inches, Pt, RGBColor
+import reportlab
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import HRFlowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table
 
-INK = "#151515"
-RULE = "#292929"
+INK = "#121212"
+RULE = "#1B1B1B"
+MARGIN = 34
+CONTENT_WIDTH = A4[0] - 2 * MARGIN
+GRID_COLUMNS = {"credentials": 3, "skills": 2}
 
+
+def register_pdf_fonts():
+    fonts = Path(reportlab.__file__).with_name("fonts")
+    for name, file in (("ResumeSans", "Vera.ttf"), ("ResumeSans-Bold", "VeraBd.ttf"),
+                       ("ResumeSans-Italic", "VeraIt.ttf"), ("ResumeSans-BoldItalic", "VeraBI.ttf")):
+        pdfmetrics.registerFont(TTFont(name, str(fonts / file)))
+    pdfmetrics.registerFontFamily("ResumeSans", normal="ResumeSans", bold="ResumeSans-Bold",
+                                  italic="ResumeSans-Italic", boldItalic="ResumeSans-BoldItalic")
 
 
 def sections(entry):
-    for title, values, *options in [("Professional Summary", [entry["summary"]]), *entry["sections"]]:
+    for title, values, *options in [("Professional Summary", entry["summaryBullets"], "bullets"), *entry["sections"]]:
         yield title, values, options[0] if options else None
 
 
@@ -40,6 +54,8 @@ def section_lines(values, kind):
                 yield bullet, "Bullet"
             if "url" in group:
                 yield group["url"], "Contact"
+    elif kind in GRID_COLUMNS:
+        yield values, kind
     else:
         for value in values:
             yield value, "Bullet" if kind == "bullets" else "Body"
@@ -50,77 +66,117 @@ def lead_phrase(title, value):
     return (first, separator + rest) if title in {"Technical Skills", "Professional Experience"} and separator else ("", value)
 
 
+def grid_rows(values, columns):
+    for start in range(0, len(values), columns):
+        row = values[start:start + columns]
+        yield row + [""] * (columns - len(row))
+
+
 def create_pdf(entry, path):
     ink = colors.HexColor(INK)
     rule = colors.HexColor(RULE)
-    width = A4[0] - 80
-    general = entry["id"] == "general"
     styles = {
-        "Header": ParagraphStyle("Header", fontSize=12, leading=23, alignment=1, textColor=ink, spaceAfter=3),
-        "HeaderLinks": ParagraphStyle("HeaderLinks", fontSize=8.7, leading=11, alignment=1, textColor=ink),
-        "Contact": ParagraphStyle("Contact", fontSize=8.4, leading=10.5, textColor=ink, spaceAfter=3),
-        "Heading": ParagraphStyle("Heading", fontName="Helvetica-Bold", fontSize=10.7, leading=13,
+        "Header": ParagraphStyle("Header", fontName="ResumeSans", fontSize=12.2, leading=23, alignment=1, textColor=ink),
+        "HeaderLinks": ParagraphStyle("HeaderLinks", fontName="ResumeSans", fontSize=9, leading=13, alignment=1, textColor=ink),
+        "Contact": ParagraphStyle("Contact", fontName="ResumeSans", fontSize=8.5, leading=10.5, textColor=ink, spaceAfter=3),
+        "Heading": ParagraphStyle("Heading", fontName="ResumeSans-Bold", fontSize=10.4, leading=12,
                                   spaceBefore=7, spaceAfter=1, keepWithNext=True, textColor=ink),
-        "Body": ParagraphStyle("Body", fontSize=9.75 if general else 10.2, leading=11.6 if general else 12.25, spaceAfter=2.5, textColor=ink),
-        "Group": ParagraphStyle("Group", fontName="Helvetica-Bold", fontSize=10, leading=12, textColor=ink),
-        "Detail": ParagraphStyle("Detail", fontSize=8.7, leading=11.8, alignment=2, textColor=ink),
+        "Body": ParagraphStyle("Body", fontName="ResumeSans", fontSize=9.7, leading=11.45, spaceAfter=2, textColor=ink),
+        "Group": ParagraphStyle("Group", fontName="ResumeSans-Bold", fontSize=9.8, leading=11.3, textColor=ink),
+        "Employer": ParagraphStyle("Employer", fontName="ResumeSans-Bold", fontSize=10, leading=12,
+                                   spaceBefore=3, keepWithNext=True, textColor=ink),
+        "Detail": ParagraphStyle("Detail", fontName="ResumeSans", fontSize=8.7, leading=10, alignment=2, textColor=ink),
+        "Grid": ParagraphStyle("Grid", fontName="ResumeSans", fontSize=9.2, leading=10.7, textColor=ink),
     }
-    styles["Bullet"] = ParagraphStyle("Bullet", parent=styles["Body"], leftIndent=10, bulletIndent=0)
+    styles["Bullet"] = ParagraphStyle("Bullet", parent=styles["Body"], leftIndent=17, bulletIndent=7)
+    styles["NestedBullet"] = ParagraphStyle("NestedBullet", parent=styles["Bullet"], leftIndent=26, bulletIndent=16)
 
-    def hyperlink(url):
+    def hyperlink(url, label=None):
         clean = escape(url, {'"': '&quot;'})
-        return f'<link href="{clean}">{clean}</link>'
+        return f'<link href="{clean}">{escape(label or url)}</link>'
 
-    title = f'<font size="20"><b>{escape(entry["name"])}</b></font>   <i>{escape(entry["headline"])}</i>'
-    story = [Paragraph(title, styles["Header"])]
-    contact = "   ".join(hyperlink(url) for url in entry["links"])
-    story.append(Paragraph(contact + "   " + escape(entry["location"]), styles["HeaderLinks"]))
-    story.append(Spacer(1, 5))
+    def footer(canvas, document):
+        canvas.setFont("ResumeSans", 8)
+        canvas.setFillColor(colors.HexColor("#5C5C5C"))
+        canvas.drawString(MARGIN, 21, entry["name"])
+        canvas.drawCentredString(A4[0] / 2, 21, entry["headline"])
+        canvas.drawRightString(A4[0] - MARGIN, 21, f"{document.page} / 2")
+
+    def table(rows, widths, left=0, right=0, top=0, bottom=0):
+        return Table(rows, colWidths=widths, hAlign="LEFT", style=[
+            ("LEFTPADDING", (0, 0), (-1, -1), left), ("RIGHTPADDING", (0, 0), (-1, -1), right),
+            ("TOPPADDING", (0, 0), (-1, -1), top), ("BOTTOMPADDING", (0, 0), (-1, -1), bottom),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ])
+
+    title = f'<font size="21"><b>{escape(entry["name"])}</b></font>   <i>{escape(entry["headline"])}</i>'
+    contact = "   ·   ".join([*(hyperlink(item["url"], item["label"]) for item in entry["contact"]),
+                              escape(entry["location"])])
+    story = [Paragraph(title, styles["Header"]), Paragraph(contact, styles["HeaderLinks"]), Spacer(1, 5)]
     for title, values, kind in sections(entry):
         if title == entry["pageBreakBefore"]:
             story.append(PageBreak())
-        story.append(Paragraph(escape(title), styles["Heading"]))
-        heading_rule = HRFlowable(width="100%", thickness=0.65, color=rule, spaceAfter=4)
+        story.append(Paragraph(escape(title.upper()), styles["Heading"]))
+        heading_rule = HRFlowable(width="100%", thickness=1.05, color=rule, spaceAfter=5)
         heading_rule.keepWithNext = True
         story.append(heading_rule)
+        nested = False
         for value, row in section_lines(values, kind):
+            if row in GRID_COLUMNS:
+                columns = GRID_COLUMNS[row]
+                cells = []
+                for grid_row in grid_rows(value, columns):
+                    cells.append([])
+                    for cell in grid_row:
+                        label, _, detail = cell.partition(" — ")
+                        detail_style = "i" if row == "credentials" else "span"
+                        markup = f"<b>{escape(label)}</b><br/><{detail_style}>{escape(detail)}</{detail_style}>"
+                        cells[-1].append(Paragraph(markup if cell else "", styles["Grid"]))
+                story.append(table(cells, [CONTENT_WIDTH / columns] * columns, right=14, bottom=6))
+                continue
             if row == "Contact":
                 story.append(Paragraph(hyperlink(value), styles[row]))
                 continue
             if row == "Group":
-                heading = Paragraph(escape(value["heading"]), styles[row])
-                detail = Paragraph(escape(value.get("detail", "")), styles["Detail"])
-                job = Table([[heading, detail]], colWidths=[width * .65, width * .35], hAlign="LEFT", style=[
-                    ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                    ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ], spaceBefore=1)
+                nested = value.get("nested", False)
+                if value.get("employer"):
+                    story.append(Paragraph(escape(value["employer"]), styles["Employer"]))
+                group_title = escape(value["heading"])
+                if title == "Professional Experience" and not nested:
+                    job_title, divider, employer = group_title.partition(" — ")
+                    group_title = f"{job_title}{divider}<i>{employer}</i>"
+                heading = Paragraph(group_title, styles[row])
+                detail = Paragraph("<br/>".join(map(escape, value.get("detail", "").splitlines())), styles["Detail"])
+                indent = 9 if nested else 0
+                job = table([[heading, detail]], [CONTENT_WIDTH * .74, CONTENT_WIDTH * .26], top=2, bottom=1)
+                job.setStyle([("LEFTPADDING", (0, 0), (0, 0), indent)])
                 job.keepWithNext = True
                 story.append(job)
                 continue
             lead, rest = lead_phrase(title, value)
             text = (f"<b>{escape(lead)}</b>" if lead else "") + escape(rest)
-            paragraph = Paragraph(text, styles[row], bulletText="-" if row == "Bullet" else None)
+            style = styles["NestedBullet" if nested and row == "Bullet" else row]
+            paragraph = Paragraph(text, style, bulletText="•" if row == "Bullet" else None)
             story.append(KeepTogether([paragraph]) if row == "Bullet" else paragraph)
     document = SimpleDocTemplate(str(path), pagesize=A4, title=f'{entry["name"]} - {entry["headline"]}',
-                                 author=entry["name"], leftMargin=34, rightMargin=34, topMargin=32,
-                                 bottomMargin=32, invariant=1)
+                                 author=entry["name"], leftMargin=MARGIN - 6, rightMargin=MARGIN - 6,
+                                 topMargin=27, bottomMargin=38, invariant=1)
+    document.afterPage = lambda: footer(document.canv, document)
     document.build(story)
 
 
-def add_docx_link(paragraph, url):
+def add_docx_link(paragraph, url, label=None):
     relationship = paragraph.part.relate_to(url, RELATIONSHIP_TYPE.HYPERLINK, is_external=True)
     hyperlink = OxmlElement("w:hyperlink")
     hyperlink.set(qn("r:id"), relationship)
-    run = paragraph.add_run(url)
+    run = paragraph.add_run(label or url)
     run.underline = True
     hyperlink.append(run._element)
     paragraph._p.append(hyperlink)
 
 
 def create_docx(entry, path):
-    body_size = 9.75 if entry["id"] == "general" else 10.2
-    accent = INK
+    body_size = 9.7
     doc = Document()
     doc.core_properties.author = entry["name"]
     doc.core_properties.last_modified_by = entry["name"]
@@ -128,15 +184,16 @@ def create_docx(entry, path):
     page = doc.sections[0]
     page.page_width = Inches(8.27)
     page.page_height = Inches(11.69)
-    page.left_margin = page.right_margin = Inches(0.56)
-    page.top_margin = Inches(0.44)
-    page.bottom_margin = Inches(0.44)
+    page.left_margin = page.right_margin = Pt(MARGIN)
+    page.top_margin = Pt(30)
+    page.bottom_margin = Pt(38)
+    page.footer_distance = Pt(17)
     styles = doc.styles
-    for name in ("Contact Line",):
+    for name in ("Contact Line", "Resume Grid", "Company Name"):
         styles.add_style(name, styles["Normal"].type).base_style = styles["Normal"]
-    for name, size, color in (("Normal", body_size, INK), ("List Bullet", body_size, INK), ("Title", 20, INK),
-                              ("Subtitle", 12, accent), ("Heading 1", 10.7, accent),
-                              ("Heading 2", 10, INK), ("Contact Line", 8.7, accent)):
+    for name, size, color in (("Normal", body_size, INK), ("List Bullet", body_size, INK), ("Title", 21, INK),
+                              ("Heading 1", 10.4, INK), ("Heading 2", 9.8, INK),
+                              ("Contact Line", 9, INK), ("Resume Grid", 9.2, INK), ("Company Name", 10, INK)):
         style = styles[name]
         style.font.name = "Arial"
         style.font.size = Pt(size)
@@ -146,12 +203,18 @@ def create_docx(entry, path):
         style.paragraph_format.keep_together = True
         style.paragraph_format.line_spacing = 1.04
     styles["Title"].font.bold = True
-    styles["Subtitle"].font.bold = True
-    styles["Subtitle"].paragraph_format.space_after = Pt(7)
+    title_format = styles["Title"].element.get_or_add_pPr()
+    title_border = title_format.find(qn("w:pBdr"))
+    if title_border is not None:
+        title_format.remove(title_border)
+    styles["Heading 1"].font.all_caps = True
+    styles["Resume Grid"].paragraph_format.space_after = Pt(5)
+    styles["Company Name"].font.bold = True
+    styles["Company Name"].paragraph_format.keep_with_next = True
     styles["Contact Line"].paragraph_format.space_after = Pt(0)
     styles["Heading 1"].paragraph_format.space_before = Pt(7)
     styles["Heading 1"].paragraph_format.keep_with_next = True
-    styles["Heading 2"].paragraph_format.space_before = Pt(5)
+    styles["Heading 2"].paragraph_format.space_before = Pt(2)
     styles["Heading 2"].paragraph_format.keep_with_next = True
     styles["Heading 2"].font.bold = True
     title = doc.add_paragraph(style="Title")
@@ -163,34 +226,88 @@ def create_docx(entry, path):
     target.italic = True
     contact = doc.add_paragraph(style="Contact Line")
     contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    for url in entry["links"]:
-        add_docx_link(contact, url)
-        contact.add_run("   ")
+    for item in entry["contact"]:
+        add_docx_link(contact, item["url"], item["label"])
+        contact.add_run("   ·   ")
     contact.add_run(entry["location"])
+
+    footer = page.footer.paragraphs[0]
+    footer.style.paragraph_format.tab_stops.clear_all()
+    footer.paragraph_format.tab_stops.add_tab_stop(Pt(CONTENT_WIDTH / 2), WD_TAB_ALIGNMENT.CENTER)
+    footer.paragraph_format.tab_stops.add_tab_stop(Pt(CONTENT_WIDTH), WD_TAB_ALIGNMENT.RIGHT)
+    footer.add_run(f'{entry["name"]}\t{entry["headline"]}\t')
+    for field in ("PAGE", "NUMPAGES"):
+        if field == "NUMPAGES":
+            footer.add_run(" / ")
+        item = OxmlElement("w:fldSimple")
+        item.set(qn("w:instr"), field)
+        footer._p.append(item)
+    footer.style.font.size = Pt(8)
+    footer.style.font.color.rgb = RGBColor.from_string("5C5C5C")
+
     for title, values, kind in sections(entry):
         heading = doc.add_heading(title, level=1)
         rule = OxmlElement("w:pBdr")
         bottom = OxmlElement("w:bottom")
-        for field, value in (("val", "single"), ("sz", "5"), ("space", "1"), ("color", RULE[1:])):
+        for field, value in (("val", "single"), ("sz", "8"), ("space", "1"), ("color", RULE[1:])):
             bottom.set(qn(f"w:{field}"), value)
         rule.append(bottom)
         heading._p.get_or_add_pPr().append(rule)
         if title == entry["pageBreakBefore"]:
             heading.paragraph_format.page_break_before = True
+        nested = False
         for value, row in section_lines(values, kind):
-            style = {"Body": "Normal", "Bullet": "List Bullet", "Group": "Heading 2", "Contact": "Contact Line"}[row]
+            if row in GRID_COLUMNS:
+                columns = GRID_COLUMNS[row]
+                grid = doc.add_table(rows=0, cols=columns)
+                grid.autofit = False
+                for column in grid.columns:
+                    column.width = Pt(CONTENT_WIDTH / columns)
+                for grid_row in grid_rows(value, columns):
+                    word_row = grid.add_row()
+                    word_row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+                    for cell, content in zip(word_row.cells, grid_row):
+                        if not content:
+                            continue
+                        label, _, detail = content.partition(" — ")
+                        paragraph = cell.paragraphs[0]
+                        paragraph.style = "Resume Grid"
+                        paragraph.add_run(label).bold = True
+                        paragraph.add_run().add_break()
+                        paragraph.add_run(detail).italic = row == "credentials"
+                continue
+            if row == "Group":
+                nested = value.get("nested", False)
+                if value.get("employer"):
+                    doc.add_paragraph(value["employer"], style="Company Name")
+                paragraph = doc.add_paragraph(style="Heading 2")
+                if nested:
+                    paragraph.paragraph_format.left_indent = Pt(9)
+                text = value["heading"]
+                if title == "Professional Experience" and not nested:
+                    job_title, divider, employer = text.partition(" — ")
+                    paragraph.add_run(job_title + divider)
+                    company = paragraph.add_run(employer)
+                    company.italic = True
+                    company.bold = False
+                else:
+                    paragraph.add_run(text)
+                if value.get("detail"):
+                    paragraph.paragraph_format.tab_stops.add_tab_stop(Pt(CONTENT_WIDTH), WD_TAB_ALIGNMENT.RIGHT)
+                    for index, line in enumerate(value["detail"].splitlines()):
+                        if index:
+                            paragraph.add_run().add_break()
+                        detail = paragraph.add_run("\t" + line)
+                        detail.bold = False
+                        detail.font.size = Pt(8.7)
+                continue
+            style = {"Body": "Normal", "Bullet": "List Bullet", "Contact": "Contact Line"}[row]
             paragraph = doc.add_paragraph(style=style)
             if row == "Contact":
                 add_docx_link(paragraph, value)
                 continue
-            if row == "Group":
-                paragraph.add_run(value["heading"])
-                if value.get("detail"):
-                    paragraph.paragraph_format.tab_stops.add_tab_stop(Inches(7.08), WD_TAB_ALIGNMENT.RIGHT)
-                    detail = paragraph.add_run("\t" + value["detail"])
-                    detail.bold = False
-                    detail.font.size = Pt(8.7)
-                continue
+            if nested and row == "Bullet":
+                paragraph.paragraph_format.left_indent = Pt(29)
             lead, rest = lead_phrase(title, value)
             if lead:
                 paragraph.add_run(lead).bold = True
@@ -231,6 +348,7 @@ def main():
         os.execvp("node", ["node", str(Path(__file__).with_name("build-public-resume.js"))])
     import sys
     data = json.load(sys.stdin)
+    register_pdf_fonts()
     create_brand_assets(data["profile"], args.output.parent)
     for entry in data["variants"]:
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", entry["id"]):

@@ -135,13 +135,26 @@ function resumeLine(value, emphasize) {
 export function resumePage(variant, root) {
   const list = (values, emphasize = false) => `<ul>${values.map((value) => `<li>${resumeLine(value, emphasize)}</li>`).join('')}</ul>`;
   const blocks = variant.sections.map(([title, values, type]) => {
-    const body = type === 'groups'
-      ? values.map(({ heading, detail, bullets, url }) => `<div class="resume-group">
-        <div class="resume-job-heading"><h3>${html(heading)}</h3>${detail ? `<p>${html(detail)}</p>` : ''}</div>${list(bullets, title === 'Professional Experience')}
-        ${url ? `<p class="resume-project-link">${link(url, url)}</p>` : ''}</div>`).join('')
-      : type === 'bullets'
-        ? list(values, true)
-        : values.map((value) => `<p>${html(value)}</p>`).join('');
+    let body;
+    if (type === 'groups') {
+      body = values.map(({ heading, employer, nested, detail, bullets, url }) => {
+        const separator = title === 'Professional Experience' && !nested ? heading.indexOf(' — ') : -1;
+        const headingText = separator > 0
+          ? `${html(heading.slice(0, separator + 3))}<em>${html(heading.slice(separator + 3))}</em>`
+          : html(heading);
+        return `${employer ? `<h3 class="resume-employer">${html(employer)}</h3>` : ''}
+          <div class="resume-group${nested ? ' resume-nested' : ''}">
+          <div class="resume-job-heading"><h3>${headingText}</h3>${detail ? `<p>${detail.split('\n').map((line) => `<span>${html(line)}</span>`).join('')}</p>` : ''}</div>
+          ${list(bullets, title === 'Professional Experience')}${url ? `<p class="resume-project-link">${link(url, url)}</p>` : ''}</div>`;
+      }).join('');
+    } else if (type === 'credentials' || type === 'skills') {
+      body = `<div class="resume-grid resume-grid-${type}">${values.map((value) => {
+        const separator = value.indexOf(' — ');
+        return `<div><strong>${html(value.slice(0, separator))}</strong><p>${html(value.slice(separator + 3))}</p></div>`;
+      }).join('')}</div>`;
+    } else {
+      body = values.map((value) => `<p>${html(value)}</p>`).join('');
+    }
     return `<section class="resume-section${title === variant.pageBreakBefore ? ' resume-page-break' : ''}">
       <h2>${html(title)}</h2>${body}</section>`;
   }).join('');
@@ -149,8 +162,8 @@ export function resumePage(variant, root) {
   ${resumeFormats(root, variant.id)}<button type="button" data-print class="quiet">Print résumé</button></div>
 <article class="resume-sheet">
 <header class="resume-heading"><div class="resume-title-line"><h1>${html(variant.name)}</h1><p class="resume-headline">${html(variant.headline)}</p></div>
-<div class="download-links resume-contact">${variant.links.map((url) => link(url, url)).join('')}<span>${html(variant.location)}</span></div></header>
-<section class="resume-section resume-summary"><h2>Professional Summary</h2><p>${html(variant.summary)}</p></section>
+<div class="download-links resume-contact">${variant.contact.map(({ label, url }) => link(url, label)).join('')}<span>${html(variant.location)}</span></div></header>
+<section class="resume-section resume-summary"><h2>Professional Summary</h2>${list(variant.summaryBullets)}</section>
 ${blocks}
 </article>`;
 }
