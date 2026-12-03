@@ -1,25 +1,17 @@
-import { engineeringLabs } from './src/labs/catalogue.js';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent, publicContent, repoFile, siteUrl } from './scripts/content.js';
-import { resumePage, resumeRedirect } from './scripts/pages.js';
-import { professionalResume, resumeText } from './scripts/resumes.js';
-import { html } from './scripts/templates.js';
+import { pages } from './scripts/pages.js';
+import { resumeMarkdown, resumeText, resumeVariants, resumeWork } from './scripts/resumes.js';
+import { contentPolicy, header, html, layout, link, newTab } from './scripts/templates.js';
 
 const data = publicContent(loadContent());
-const canonical = new URL(siteUrl(process.env.SITE_URL ?? data.profile.siteUrl));
-const resume = professionalResume(data);
-const legacyPaths = [
-  'experience/', 'privacy/', 'changelog/', 'engineering-lab/', 'engineering-lab/cdc-replay/',
-  'blog/idempotent-cdc/', 'blog/dataops-artifact-identity/', 'blog/spark-join-evidence/', 'blog/retrieval-evaluation-controls/',
-  ...engineeringLabs.map(({ id }) => `engineering-lab/${id}/`),
-  'resume/', 'public-resume/', 'resume/general/', 'roles/', 'projects/', 'skills/',
-  'case-studies/', 'blog/', 'contact/', 'recruiter/', 'search/', 'match/',
-  ...data.roles.flatMap(({ id }) => [`resume/${id}/`, `roles/${id}/`, `recruiter/${id}/`]),
-  ...data.projects.map(({ id }) => `case-studies/${id}/`),
-];
+const canonical = siteUrl(process.env.SITE_URL ?? data.profile.siteUrl);
+const variants = resumeVariants(data);
+const recruiter = JSON.parse(readFileSync(repoFile('content/recruiter.json'), 'utf8'));
+const records = pages(data, variants, recruiter);
 const root = fileURLToPath(repoFile(''));
 const output = join(root, 'dist');
 const stage = mkdtempSync(join(root, '.portfolio-build-'));
@@ -39,26 +31,79 @@ function copy(source, path = source) {
   copyFileSync(repoFile(source), destination);
 }
 
-try {
-  write('index.html', resumePage(resume, canonical));
-  write('resume.txt', resumeText(resume));
-  const result = spawnSync(process.env.PORTFOLIO_PYTHON ?? 'python3', [
-    fileURLToPath(repoFile('generate_cv.py')), '--output', next,
-  ], { input: JSON.stringify(resume), encoding: 'utf8', maxBuffer: 1024 * 1024 });
-  if (result.status !== 0) throw new Error(result.stderr || result.error?.message || 'Résumé rendering failed.');
+function legacyRésumé() {
+  const path = 'public-resume/';
+  const markup = header('Public résumé', 'Choose a role-specific résumé or open the general version.')
+    + `<div class="hero-actions">${link('../resume/general/', 'View general résumé', `class="button primary" ${newTab}`)}${link('../resume/', 'Browse all résumés', 'class="button secondary"')}</div>`;
+  const alias = layout({ profile: data.profile, canonical, path, title: 'Public résumé', description: 'Find the sanitized general résumé and role variants.', body: markup })
+    .replace('<head>', '<head>\n<meta name="robots" content="noindex">')
+    .replace(`href="${html(new URL(path, canonical).href)}"`, `href="${html(new URL('resume/general/', canonical).href)}"`);
+  write(path + 'index.html', alias);
+}
 
-  for (const path of legacyPaths) write(path + 'index.html', resumeRedirect(path, canonical));
-  for (const path of ['resume/', 'resume/general/', 'public-resume/']) {
-    const aliases = [
-      ['resume.pdf', 'resume.pdf'], ['Santosh_Jammi_CV.docx', 'resume.docx'], ['resume.txt', 'resume.txt'],
-    ];
-    for (const [name, alias] of aliases) copyFileSync(join(next, name), join(next, path, alias));
+try {
+  for (const record of records) write(record.path + 'index.html', layout({ profile: data.profile, canonical, ...record }));
+  const matcher = {
+    roles: data.roles.map(({ id, name, interview }) => ({
+      id, name, interview: interview.map(({ question }) => question),
+      highlights: resumeWork(data.resume, id),
+    })),
+    skills: data.skills.map(({ id, name, aliases, roles, evidence, projects }) => ({ id, name, aliases, roles, evidence, projects })),
+    projects: data.projects.map(({ id, name, roles, evidence }) => ({ id, name, roles, evidence })),
+  };
+  write('matcher-data.json', JSON.stringify(matcher));
+  for (const variant of variants) {
+    const directory = `resume/${variant.id}/`;
+    write(directory + 'resume.txt', resumeText(variant));
+    write(directory + 'resume.md', resumeMarkdown(variant));
+    write(directory + 'resume.json', JSON.stringify(variant, null, 2) + '\n');
   }
-  copyFileSync(join(next, 'Santosh_Jammi_CV.docx'), join(next, 'public-resume/Santosh_Jammi_CV.docx'));
-  copy('style.css');
+  const result = spawnSync(process.env.PORTFOLIO_PYTHON ?? 'python3', [
+    fileURLToPath(repoFile('generate_cv.py')), '--output', join(next, 'resume'),
+  ], { input: JSON.stringify({ profile: data.profile, variants }), encoding: 'utf8', maxBuffer: 1024 * 1024 });
+  if (result.status !== 0) throw new Error(result.stderr || result.error?.message || 'Résumé rendering failed.');
+  legacyRésumé();
+  for (const [alias, name] of [['resume.pdf', 'resume.pdf'], ['Santosh_Jammi_CV.docx', 'resume.docx']]) {
+    copyFileSync(join(next, 'resume/general', name), join(next, alias));
+    copyFileSync(join(next, 'resume/general', name), join(next, 'public-resume', alias));
+  }
+  for (const file of ['app.js', 'style.css']) copy(file);
+  copy('src/matcher.js', 'matcher.js');
+  for (const file of ['ai-analytics.js', 'browser.js', 'catalogue.js', 'data.js', 'ops.js', 'shared.js', 'spark.js']) {
+    copy('src/labs/' + file, 'labs/' + file);
+  }
+  const errorPage = header('Page not found', 'This page may have moved. Use search or return to the portfolio.')
+    + '<p>' + link(new URL('search/', canonical).href, 'Search the portfolio') + '</p>';
+  write('404.html', layout({ profile: data.profile, canonical, path: '404.html', title: 'Page not found',
+    description: 'Find the portfolio page you were looking for.', body: errorPage, app: false, noIndex: true, absoluteLinks: true }));
+  write('_headers', [
+    '/*',
+    '  Content-Security-Policy: ' + contentPolicy + "; frame-ancestors 'none'",
+    '  Referrer-Policy: no-referrer',
+    '  X-Content-Type-Options: nosniff',
+    '  X-Frame-Options: DENY',
+    '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+    '',
+  ].join('\n'));
+  const rssItems = records.filter(({ article }) => article).map(({ path, title, description, article }) => {
+    const url = html(new URL(path, canonical).href);
+    return '<item><title>' + html(title) + '</title><link>' + url + '</link><guid>' + url + '</guid><description>'
+      + html(description) + '</description><pubDate>' + new Date(article.reviewed).toUTCString() + '</pubDate></item>';
+  });
+  write('rss.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>'
+    + html(data.profile.name + ' engineering articles') + '</title><link>' + html(new URL('blog/', canonical).href)
+    + '</link><description>Reproducible engineering investigations</description><language>en</language>'
+    + rssItems.join('') + '</channel></rss>\n');
+  for (const { source, benchmark } of data.projects) {
+    if (source) copy(`labs/${source}`);
+    if (benchmark) copy(`labs/${benchmark}`);
+  }
+  copy('tests/test_labs.py', 'labs/test_labs.py');
+  copy('labs/LICENSE');
+  copy('labs/local_benchmark.py');
   write('.nojekyll', '');
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', canonical).href}\n`);
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${html(canonical.href)}</loc></url></urlset>\n`);
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${records.map(({ path }) => `\n  <url><loc>${html(new URL(path, canonical).href)}</loc></url>`).join('')}\n</urlset>\n`);
   if (existsSync(output)) renameSync(output, previous);
   try {
     renameSync(next, output);
@@ -66,7 +111,7 @@ try {
     if (existsSync(previous)) renameSync(previous, output);
     throw error;
   }
-  console.log('Built the résumé site and legacy redirects in dist/.');
+  console.log(`Built ${records.length} pages and ${variants.length} résumé variants in dist/.`);
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }

@@ -212,12 +212,23 @@ summary span { margin-left: 8px; font-weight: 460; color: var(--soft); }
 .breadcrumb ol { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0 0 1.1rem; padding: 0; }
 .breadcrumb li + li::before { content: "/"; color: var(--soft); margin-right: .45rem; }
 .article-date { color: var(--soft); }
-.career-cards .card {
+.career-cards .card, .resume-index .card {
   border-top: 3px solid var(--accent);
   box-shadow: var(--shadow);
 }
 .career-cards .card p { max-width: 28ch; }
-.resume-tools .download-links a {
+.resume-index .card { display: flex; flex-direction: column; gap: 7px; }
+.resume-index .card .card-label { margin: 0; }
+.resume-index .card p { margin: 0; }
+.resume-index .card .download-links { margin-top: auto; padding-top: 14px; }
+.resume-index .card:first-child {
+  grid-column: 1 / -1;
+  padding: clamp(22px, 4vw, 42px);
+  background: var(--accent-wash);
+}
+.resume-index .card:first-child h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+.resume-index .card:first-child > p { max-width: 78ch; }
+.resume-index .download-links a, .resume-tools .download-links a {
   display: inline-flex;
   align-items: center;
   min-height: 34px;

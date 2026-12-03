@@ -63,8 +63,8 @@ jobs:
         run: |
           base="${PAGE_URL%/}"
           curl --fail --silent --show-error --retry 5 --retry-all-errors "$base/" -o /tmp/portfolio-home.html
-          grep -q 'class="resume-sheet"' /tmp/portfolio-home.html
+          grep -q 'class="hero-main"' /tmp/portfolio-home.html
           curl --fail --silent --show-error --retry 3 "$base/roles/ai-data-engineer/" -o /tmp/portfolio-role.html
-          grep -q 'http-equiv="refresh" content="0; url=../../"' /tmp/portfolio-role.html
-          curl --fail --silent --show-error --retry 3 "$base/resume.pdf" -o /tmp/portfolio-resume.pdf
+          grep -q 'Competency matrix' /tmp/portfolio-role.html
+          curl --fail --silent --show-error --retry 3 "$base/resume/general/resume.pdf" -o /tmp/portfolio-resume.pdf
           test "$(head -c 5 /tmp/portfolio-resume.pdf)" = '%PDF-'
