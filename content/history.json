@@ -1,0 +1,19 @@
+{
+  "experience": [
+    {"id":"tcs","organization":"Tata Consultancy Services","dates":"Apr 2022–Present","source":"Existing owner-authored portfolio","verification":"owner-reported","public":true},
+    {"id":"lti","organization":"Larsen & Toubro Infotech","dates":"Apr 2021–Apr 2022","source":"Existing owner-authored portfolio","verification":"owner-reported","public":true},
+    {"id":"infosys","organization":"Infosys Limited","dates":"Dec 2017–Apr 2021","source":"Existing owner-authored portfolio","verification":"owner-reported","public":true}
+  ],
+  "education": [
+    {"id":"btech","organization":"Raghu Engineering College (JNTU Kakinada)","dates":"2013–2017","qualification":"B.Tech, Electrical and Electronics Engineering","source":"Owner-supplied December 2026 résumé and owner-authored portfolio","verification":"owner-reported","public":true}
+  ],
+  "certifications": [
+    {"id":"dp-600","name":"Microsoft Fabric Analytics Engineer Associate","public":false,"verification":"unverified"},
+    {"id":"dp-203","name":"Microsoft Azure Data Engineer Associate","public":false,"verification":"unverified"},
+    {"id":"pl-300","name":"Microsoft Power BI Data Analyst Associate","public":false,"verification":"unverified"},
+    {"id":"ai-900","name":"Microsoft Azure AI Fundamentals","public":false,"verification":"unverified"},
+    {"id":"dp-900","name":"Microsoft Azure Data Fundamentals","public":false,"verification":"unverified"},
+    {"id":"az-900","name":"Microsoft Azure Fundamentals","public":false,"verification":"unverified"}
+  ],
+  "achievements": []
+}

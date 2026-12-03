@@ -1,0 +1,132 @@
+{
+  "id": "databricks-engineer",
+  "name": "Databricks Engineer",
+  "priority": "primary",
+  "headline": "Lakehouse engineering with operational guardrails",
+  "summary": "Build reproducible Lakeflow and Delta patterns with replay controls, governed access and explainable performance.",
+  "description": "Follow a table from ingestion to serving. Inspect files, transaction logs, Spark execution and governance when the workload deviates from its operating envelope.",
+  "responsibilities": [
+    "Design Delta ingestion and change propagation",
+    "Interpret query stages and executor telemetry",
+    "Package workspace resources and monitor workloads"
+  ],
+  "groups": {
+    "Execution": [
+      "apache-spark",
+      "pyspark",
+      "spark-sql",
+      "spark-execution",
+      "catalyst",
+      "tungsten",
+      "dag",
+      "query-stages",
+      "photon",
+      "spark-aqe",
+      "executor-memory",
+      "garbage-collection",
+      "shuffle",
+      "skew",
+      "oom",
+      "disk-spill"
+    ],
+    "Delta": [
+      "delta-lake",
+      "transaction-log",
+      "acid",
+      "merge",
+      "cdc",
+      "change-data-feed",
+      "schema-enforcement",
+      "schema-evolution",
+      "liquid-clustering",
+      "optimize",
+      "file-compaction",
+      "data-skipping",
+      "deletion-vectors",
+      "delta-uniform"
+    ],
+    "Streaming": [
+      "auto-loader",
+      "structured-streaming",
+      "watermarks",
+      "checkpointing",
+      "stateful-processing",
+      "lakeflow-jobs",
+      "spark-declarative-pipelines-on-lakeflow"
+    ],
+    "Governance": [
+      "unity-catalog",
+      "managed-tables",
+      "external-tables",
+      "volumes",
+      "catalogs",
+      "schemas",
+      "privileges",
+      "row-filters",
+      "column-masks",
+      "lineage"
+    ],
+    "Delivery and cost": [
+      "databricks",
+      "serverless-compute",
+      "databricks-cli",
+      "databricks-rest-api",
+      "declarative-automation-bundles",
+      "databricks-terraform-provider",
+      "oauth",
+      "service-principals",
+      "ci-cd",
+      "automated-tests",
+      "system-tables",
+      "workload-monitoring",
+      "finops",
+      "cost-optimization"
+    ]
+  },
+  "projects": [
+    "lakehouse",
+    "cdc-replay"
+  ],
+  "credentials": [
+    "dp-203"
+  ],
+  "experience": [
+    "tcs",
+    "lti",
+    "infosys"
+  ],
+  "roadmap": [
+    "Replay a versioned source into Delta and compare results",
+    "Capture an AQE and skew diagnosis using Spark UI",
+    "Validate bundle targets, table privileges and consumption telemetry"
+  ],
+  "interview": [
+    {
+      "question": "A stage spills after a data distribution change. What do you inspect before resizing compute?",
+      "outline": "Compare task skew, shuffle reads, spill and the adaptive physical plan against the baseline."
+    },
+    {
+      "question": "Can every Delta reader use a table with deletion vectors and liquid clustering?",
+      "outline": "Check protocol features and client version constraints, then run a read and mutation fixture using every supported client."
+    },
+    {
+      "question": "How would you recover a streaming pipeline whose checkpoint was deleted?",
+      "outline": "Pause downstream consumers, establish a trusted source boundary and replay into isolated output. Reconcile mutations and tombstones before cutover."
+    }
+  ],
+  "gap": "Run the cloud-specific feature and runtime checks in an authorized workspace.",
+  "linkedin": {
+    "headlines": [
+      "Databricks Engineer | Lakehouse engineering with operational guardrails",
+      "Data, Cloud & AI Engineering | Lakehouse engineering with operational guardrails"
+    ],
+    "about": "I focus on lakehouse engineering with operational guardrails. Build reproducible Lakeflow and Delta patterns with replay controls, governed access and explainable performance. My portfolio documents design decisions, tests and the next steps for the reference work."
+  },
+  "accent": "orange",
+  "certificationTargets": [
+    {
+      "name": "Databricks Data Engineer Associate",
+      "url": "https://www.databricks.com/learn/certification/data-engineer-associate"
+    }
+  ]
+}

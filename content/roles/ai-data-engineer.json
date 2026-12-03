@@ -1,0 +1,132 @@
+{
+  "id": "ai-data-engineer",
+  "name": "AI Data Engineer",
+  "priority": "primary",
+  "headline": "Testable document and retrieval pipelines",
+  "summary": "Build AI data infrastructure with repeatable indexing, access boundaries and evaluation tied to a labeled dataset.",
+  "description": "Track each result back to a source document and revision. Treat deletion, retrieval quality, citation checks and cost as pipeline requirements.",
+  "responsibilities": [
+    "Preserve source and ACL metadata through indexing",
+    "Measure retrieval and citation behavior",
+    "Version artifacts and operate evaluation gates"
+  ],
+  "groups": {
+    "Data and services": [
+      "python",
+      "sql",
+      "pyspark",
+      "apis",
+      "fastapi",
+      "pydantic",
+      "llms",
+      "embeddings",
+      "tokenization",
+      "document-parsing",
+      "ocr",
+      "data-preparation",
+      "deduplication",
+      "chunking",
+      "metadata-extraction",
+      "embedding-pipelines"
+    ],
+    "Index and retrieval": [
+      "vector-databases",
+      "pgvector",
+      "qdrant",
+      "azure-ai-search",
+      "databricks-vector-search",
+      "semantic-retrieval",
+      "lexical-retrieval",
+      "hybrid-retrieval",
+      "bm25",
+      "reranking",
+      "rag",
+      "incremental-indexing",
+      "deletion-propagation"
+    ],
+    "Tooling": [
+      "langchain",
+      "llamaindex",
+      "mlflow",
+      "hugging-face",
+      "azure-openai",
+      "mosaic-ai",
+      "model-serving",
+      "prompt-versioning",
+      "model-versioning"
+    ],
+    "Evaluation": [
+      "evaluation-datasets",
+      "recall-k",
+      "mrr",
+      "ndcg",
+      "groundedness",
+      "citation-accuracy",
+      "llm-tracing",
+      "regression-testing",
+      "evaluation-gates"
+    ],
+    "Governance and operations": [
+      "pii-redaction",
+      "access-controlled-retrieval",
+      "prompt-injection-defenses",
+      "data-retention",
+      "data-governance",
+      "token-cost",
+      "caching",
+      "batching",
+      "latency-optimization",
+      "ci-cd"
+    ]
+  },
+  "projects": [
+    "retrieval-evaluation",
+    "ai-platform"
+  ],
+  "credentials": [
+    "ai-900"
+  ],
+  "experience": [
+    "tcs",
+    "lti",
+    "infosys"
+  ],
+  "roadmap": [
+    "Create source-revision and ACL fixtures",
+    "Compare ranked outputs against relevance judgments",
+    "Add deletion propagation, grounded answers and an evaluation gate"
+  ],
+  "interview": [
+    {
+      "question": "How do you prove a removed document can no longer appear in an answer or cached result?",
+      "outline": "Check source deletion, index and cache invalidation, then rerun tenant-scoped retrieval and citation regression tests."
+    },
+    {
+      "question": "How do you tell poor retrieval from poor generation?",
+      "outline": "Score labeled retrieval before generation, then compare answers with frozen passages and isolate failures in grounding or citations."
+    },
+    {
+      "question": "What changes when you add an embedding model or alter chunk boundaries?",
+      "outline": "Version the index schema and model, backfill under a new revision, compare role-scoped relevance and latency and verify deletion before swapping traffic."
+    }
+  ],
+  "gap": "Add a versioned vector backend and compare it against the lexical baseline on a larger labeled corpus.",
+  "linkedin": {
+    "headlines": [
+      "AI Data Engineer | Testable document and retrieval pipelines",
+      "Data, Cloud & AI Engineering | Testable document and retrieval pipelines"
+    ],
+    "about": "I focus on testable document and retrieval pipelines. Build AI data infrastructure with repeatable indexing, access boundaries and evaluation tied to a labeled dataset. My portfolio documents design decisions, tests and the next steps for the reference work."
+  },
+  "accent": "purple",
+  "certificationTargets": [
+    {
+      "name": "Databricks Generative AI Engineer Associate",
+      "url": "https://www.databricks.com/learn/certification/genai-engineer-associate"
+    },
+    {
+      "name": "Microsoft Azure AI Apps and Agents Developer Associate",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/"
+    }
+  ]
+}

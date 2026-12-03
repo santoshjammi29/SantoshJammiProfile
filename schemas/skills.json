@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "aliases": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1
+      },
+      "roles": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": {
+          "enum": [
+            "ai-data-engineer",
+            "analytics-engineer",
+            "azure-data-engineer",
+            "data-architect",
+            "data-platform-engineer",
+            "databricks-engineer",
+            "devops-engineer",
+            "senior-data-engineer"
+          ]
+        },
+        "additionalProperties": {
+          "enum": [
+            "core",
+            "complementary"
+          ]
+        }
+      },
+      "difficulty": {
+        "enum": [
+          "foundational",
+          "applied",
+          "advanced"
+        ]
+      },
+      "evidence": {
+        "enum": [
+          "professional",
+          "implemented",
+          "research",
+          "developing",
+          "unverified"
+        ]
+      },
+      "projects": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "uniqueItems": true
+      },
+      "evidenceUrls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https://[^\\s]+$"
+        },
+        "uniqueItems": true
+      },
+      "lastVerified": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "public": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "aliases",
+      "category",
+      "roles",
+      "difficulty",
+      "evidence",
+      "projects",
+      "evidenceUrls",
+      "lastVerified",
+      "public"
+    ],
+    "additionalProperties": false
+  }
+}

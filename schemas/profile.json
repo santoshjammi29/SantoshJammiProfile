@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 65,
+      "pattern": "\\S"
+    },
+    "identity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "pattern": "\\S"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 125,
+      "pattern": "\\S"
+    },
+    "about": {
+      "type": "string",
+      "minLength": 1
+    },
+    "siteUrl": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://[^\\s]+$"
+    },
+    "github": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://[^\\s]+$"
+    },
+    "linkedin": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://[^\\s]+$"
+    },
+    "writing": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://[^\\s]+$"
+    }
+  },
+  "required": [
+    "name",
+    "identity",
+    "summary",
+    "about",
+    "siteUrl",
+    "github",
+    "linkedin",
+    "writing"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,97 @@
+{
+  "id": "azure-data-engineer",
+  "name": "Azure / Cloud Data Engineer",
+  "priority": "specialization",
+  "headline": "Azure data workloads with explicit identity and network boundaries",
+  "summary": "Design Azure ingestion paths with private connectivity, recoverable delivery and visibility across services.",
+  "description": "Choose between events and schedules, assign identities per workload and document DNS, access control and operational ownership.",
+  "responsibilities": [
+    "Design identity and private endpoint dependencies",
+    "Separate event routing from payload processing",
+    "Create runbooks for identity, network and quota failures"
+  ],
+  "groups": {
+    "Integration": [
+      "azure-data-factory",
+      "azure-functions",
+      "azure-logic-apps",
+      "event-hubs",
+      "event-grid",
+      "cdc"
+    ],
+    "Storage and analytics": [
+      "adls-gen2",
+      "azure-sql",
+      "azure-synapse",
+      "delta-lake"
+    ],
+    "Identity and networking": [
+      "key-vault",
+      "entra-id",
+      "azure-networking",
+      "private-endpoints",
+      "managed-identities"
+    ],
+    "Delivery and operations": [
+      "terraform",
+      "bicep",
+      "arm",
+      "azure-monitor",
+      "azure-devops",
+      "ci-cd",
+      "cost-optimization"
+    ]
+  },
+  "projects": [
+    "platform",
+    "release-promotion",
+    "lakehouse"
+  ],
+  "credentials": [
+    "az-900",
+    "dp-203"
+  ],
+  "experience": [
+    "tcs",
+    "lti",
+    "infosys"
+  ],
+  "roadmap": [
+    "Draw a private integration topology and DNS path",
+    "Deploy parameterized Dev and Test targets",
+    "Simulate an identity or DNS failure and document triage"
+  ],
+  "interview": [
+    {
+      "question": "Why can a managed identity authenticate successfully while the pipeline still cannot read storage?",
+      "outline": "Separate authorization, network reachability, private DNS and data-plane permissions."
+    },
+    {
+      "question": "When should you use Event Grid and Event Hubs together?",
+      "outline": "Separate event notifications from durable high-throughput event ingestion and document retry, ordering and ownership expectations."
+    },
+    {
+      "question": "An ADF trigger resumed but no rows arrived. Where do you start?",
+      "outline": "Check trigger and integration runtime state, then inspect the watermark, target permissions and source network path. Reconcile source and sink before retrying."
+    }
+  ],
+  "gap": "Run repeatable private-connectivity and identity checks against a sandbox.",
+  "linkedin": {
+    "headlines": [
+      "Azure / Cloud Data Engineer | Azure data workloads with explicit identity and network boundaries",
+      "Data, Cloud & AI Engineering | Azure data workloads with explicit identity and network boundaries"
+    ],
+    "about": "I focus on azure data workloads with explicit identity and network boundaries. Design Azure ingestion paths with private connectivity, recoverable delivery and visibility across services. My portfolio documents design decisions, tests and the next steps for the reference work."
+  },
+  "accent": "blue",
+  "certificationTargets": [
+    {
+      "name": "Microsoft Fabric Data Engineer Associate",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/"
+    },
+    {
+      "name": "Microsoft Azure Administrator Associate",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/"
+    }
+  ]
+}

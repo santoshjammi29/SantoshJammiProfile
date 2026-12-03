@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "organization": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dates": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "enum": [
+              "owner-reported",
+              "verified",
+              "unverified"
+            ]
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "organization",
+          "dates",
+          "source",
+          "verification",
+          "public"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "organization": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dates": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "enum": [
+              "owner-reported",
+              "verified",
+              "unverified"
+            ]
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "qualification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "organization",
+          "dates",
+          "source",
+          "verification",
+          "public",
+          "qualification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "verification": {
+            "enum": [
+              "verified",
+              "unverified"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://[^\\s]+$"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "public",
+          "verification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "verification": {
+            "enum": [
+              "verified",
+              "unverified"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://[^\\s]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "public",
+          "verification",
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "experience",
+    "education",
+    "certifications",
+    "achievements"
+  ],
+  "additionalProperties": false
+}

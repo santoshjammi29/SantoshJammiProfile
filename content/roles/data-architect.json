@@ -1,0 +1,94 @@
+{
+  "id": "data-architect",
+  "name": "Technical Data Architect",
+  "priority": "specialization",
+  "headline": "Architecture decisions grounded in failure modes and cost",
+  "summary": "Design data architectures with explicit consistency, governance, recovery and operational ownership.",
+  "description": "Use requirements and constraints to make decisions traceable. Test one recovery or migration path before describing the design as ready.",
+  "responsibilities": [
+    "Compare serving and integration alternatives",
+    "Specify ownership, security and recovery objectives",
+    "Publish decision records and change constraints"
+  ],
+  "groups": {
+    "Systems": [
+      "distributed-systems",
+      "lakehouse",
+      "warehouse",
+      "data-mesh",
+      "data-fabric",
+      "dimensional-modeling",
+      "streaming-ingestion",
+      "cdc"
+    ],
+    "Architecture controls": [
+      "security-architecture",
+      "data-governance",
+      "data-classification",
+      "lineage",
+      "disaster-recovery",
+      "rto",
+      "rpo",
+      "finops"
+    ],
+    "Decision process": [
+      "architecture-decision-records",
+      "stakeholder-communication",
+      "data-contracts",
+      "incident-response"
+    ]
+  },
+  "projects": [
+    "lakehouse",
+    "platform",
+    "observability",
+    "cdc-replay"
+  ],
+  "credentials": [
+    "dp-600",
+    "az-900"
+  ],
+  "experience": [
+    "tcs",
+    "lti",
+    "infosys"
+  ],
+  "roadmap": [
+    "Document constraints and evaluate alternatives",
+    "Map RTO and RPO to backups and failover",
+    "Exercise restore and write down the observed evidence"
+  ],
+  "interview": [
+    {
+      "question": "When would a warehouse-first architecture be a better fit than a lakehouse?",
+      "outline": "Compare serving patterns, team operations, interoperability requirements and cost under representative workloads."
+    },
+    {
+      "question": "How do you avoid treating RTO and RPO as paper targets?",
+      "outline": "Name the recovery owners and exercise a restore with known data. Measure Time to Restore and compare the recovered position against the objective."
+    },
+    {
+      "question": "When does a data mesh help?",
+      "outline": "Check whether domains can own contracts and operations. Compare the cost of distributed ownership, shared governance and escalation with a centralized service."
+    }
+  ],
+  "gap": "Record an executable recovery drill and a measured trade-off analysis.",
+  "linkedin": {
+    "headlines": [
+      "Technical Data Architect | Architecture decisions grounded in failure modes and cost",
+      "Data, Cloud & AI Engineering | Architecture decisions grounded in failure modes and cost"
+    ],
+    "about": "I focus on architecture decisions grounded in failure modes and cost. Design data architectures with explicit consistency, governance, recovery and operational ownership. My portfolio documents design decisions, tests and the next steps for the reference work."
+  },
+  "accent": "purple",
+  "certificationTargets": [
+    {
+      "name": "Microsoft Azure Solutions Architect Expert",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/"
+    },
+    {
+      "name": "Microsoft Fabric Analytics Engineer Associate",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/"
+    }
+  ]
+}

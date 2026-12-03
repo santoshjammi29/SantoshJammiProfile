@@ -1,0 +1,4074 @@
+[
+  {
+    "id": "python",
+    "name": "Python",
+    "aliases": [],
+    "category": "Programming",
+    "roles": {
+      "senior-data-engineer": "core",
+      "devops-engineer": "core",
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "foundational",
+    "evidence": "implemented",
+    "projects": [
+      "cdc-replay",
+      "release-promotion",
+      "retrieval-evaluation"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "sql",
+    "name": "SQL",
+    "aliases": [
+      "T-SQL",
+      "ANSI SQL"
+    ],
+    "category": "Programming",
+    "roles": {
+      "senior-data-engineer": "core",
+      "ai-data-engineer": "core",
+      "analytics-engineer": "core"
+    },
+    "difficulty": "foundational",
+    "evidence": "implemented",
+    "projects": [
+      "cdc-replay",
+      "fabric-analytics"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "pyspark",
+    "name": "PySpark",
+    "aliases": [
+      "Py Spark"
+    ],
+    "category": "Programming",
+    "roles": {
+      "senior-data-engineer": "core",
+      "databricks-engineer": "core",
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "spark-sql",
+    "name": "Spark SQL",
+    "aliases": [],
+    "category": "Programming",
+    "roles": {
+      "senior-data-engineer": "core",
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "bash",
+    "name": "Bash",
+    "aliases": [],
+    "category": "Programming",
+    "roles": {
+      "senior-data-engineer": "core",
+      "devops-engineer": "core"
+    },
+    "difficulty": "foundational",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "etl",
+    "name": "ETL",
+    "aliases": [],
+    "category": "Ingestion",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "elt",
+    "name": "ELT",
+    "aliases": [],
+    "category": "Ingestion",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "cdc",
+    "name": "CDC",
+    "aliases": [
+      "Change Data Capture"
+    ],
+    "category": "Ingestion",
+    "roles": {
+      "senior-data-engineer": "core",
+      "databricks-engineer": "core",
+      "azure-data-engineer": "core",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "cdc-replay"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "apis",
+    "name": "APIs",
+    "aliases": [],
+    "category": "Ingestion",
+    "roles": {
+      "senior-data-engineer": "core",
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "foundational",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "batch-ingestion",
+    "name": "Batch ingestion",
+    "aliases": [],
+    "category": "Ingestion",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "streaming-ingestion",
+    "name": "Streaming ingestion",
+    "aliases": [],
+    "category": "Ingestion",
+    "roles": {
+      "senior-data-engineer": "core",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "schema-evolution",
+    "name": "Schema evolution",
+    "aliases": [],
+    "category": "Ingestion",
+    "roles": {
+      "senior-data-engineer": "core",
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "incremental-loading",
+    "name": "Incremental loading",
+    "aliases": [],
+    "category": "Ingestion",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "cdc-replay"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "apache-spark",
+    "name": "Apache Spark",
+    "aliases": [
+      "Spark"
+    ],
+    "category": "Processing",
+    "roles": {
+      "senior-data-engineer": "core",
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "kafka",
+    "name": "Kafka",
+    "aliases": [],
+    "category": "Processing",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "airflow",
+    "name": "Airflow",
+    "aliases": [],
+    "category": "Processing",
+    "roles": {
+      "senior-data-engineer": "core",
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "dbt",
+    "name": "dbt",
+    "aliases": [],
+    "category": "Processing",
+    "roles": {
+      "senior-data-engineer": "core",
+      "analytics-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "duckdb",
+    "name": "DuckDB",
+    "aliases": [],
+    "category": "Processing",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "distributed-processing",
+    "name": "Distributed processing",
+    "aliases": [],
+    "category": "Processing",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "delta-lake",
+    "name": "Delta Lake",
+    "aliases": [],
+    "category": "Storage",
+    "roles": {
+      "senior-data-engineer": "core",
+      "databricks-engineer": "core",
+      "azure-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "iceberg",
+    "name": "Iceberg",
+    "aliases": [],
+    "category": "Storage",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "parquet",
+    "name": "Parquet",
+    "aliases": [],
+    "category": "Storage",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "adls-gen2",
+    "name": "ADLS Gen2",
+    "aliases": [
+      "ADLS",
+      "Azure Data Lake Storage Gen2"
+    ],
+    "category": "Storage",
+    "roles": {
+      "senior-data-engineer": "core",
+      "azure-data-engineer": "core",
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "relational-databases",
+    "name": "Relational databases",
+    "aliases": [],
+    "category": "Storage",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "dimensional-modeling",
+    "name": "Dimensional modeling",
+    "aliases": [],
+    "category": "Modeling",
+    "roles": {
+      "senior-data-engineer": "core",
+      "analytics-engineer": "core",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "fabric-analytics"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "kimball",
+    "name": "Kimball",
+    "aliases": [],
+    "category": "Modeling",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "star-schema",
+    "name": "Star schema",
+    "aliases": [],
+    "category": "Modeling",
+    "roles": {
+      "senior-data-engineer": "core",
+      "analytics-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-vault",
+    "name": "Data Vault",
+    "aliases": [],
+    "category": "Modeling",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "scd-type-1",
+    "name": "SCD Type 1",
+    "aliases": [],
+    "category": "Modeling",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "scd-type-2",
+    "name": "SCD Type 2",
+    "aliases": [],
+    "category": "Modeling",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "idempotency",
+    "name": "Idempotency",
+    "aliases": [],
+    "category": "Reliability",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "cdc-replay"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "checkpointing",
+    "name": "Checkpointing",
+    "aliases": [],
+    "category": "Reliability",
+    "roles": {
+      "senior-data-engineer": "core",
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "retries",
+    "name": "Retries",
+    "aliases": [],
+    "category": "Reliability",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "backfills",
+    "name": "Backfills",
+    "aliases": [],
+    "category": "Reliability",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "reconciliation",
+    "name": "Reconciliation",
+    "aliases": [],
+    "category": "Reliability",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "cdc-replay"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "data-contracts",
+    "name": "Data contracts",
+    "aliases": [],
+    "category": "Reliability",
+    "roles": {
+      "senior-data-engineer": "core",
+      "data-platform-engineer": "core",
+      "data-architect": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "failure-recovery",
+    "name": "Failure recovery",
+    "aliases": [],
+    "category": "Reliability",
+    "roles": {
+      "senior-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "spark-aqe",
+    "name": "Spark AQE",
+    "aliases": [
+      "AQE",
+      "Adaptive Query Execution"
+    ],
+    "category": "Performance",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "partition-pruning",
+    "name": "Partition pruning",
+    "aliases": [],
+    "category": "Performance",
+    "roles": {
+      "senior-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "join-strategy",
+    "name": "Join strategy",
+    "aliases": [],
+    "category": "Performance",
+    "roles": {
+      "senior-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "skew",
+    "name": "Skew",
+    "aliases": [],
+    "category": "Performance",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "shuffle",
+    "name": "Shuffle",
+    "aliases": [],
+    "category": "Performance",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "disk-spill",
+    "name": "Disk spill",
+    "aliases": [],
+    "category": "Performance",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "query-plans",
+    "name": "Query plans",
+    "aliases": [],
+    "category": "Performance",
+    "roles": {
+      "senior-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "memory-management",
+    "name": "Memory management",
+    "aliases": [],
+    "category": "Performance",
+    "roles": {
+      "senior-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "cataloging",
+    "name": "Cataloging",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "lineage",
+    "name": "Lineage",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "databricks-engineer": "complementary",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-classification",
+    "name": "Data classification",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "access-controls",
+    "name": "Access controls",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-quality",
+    "name": "Data quality",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "data-platform-engineer": "complementary",
+      "analytics-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "pipeline-monitoring",
+    "name": "Pipeline monitoring",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "slas",
+    "name": "SLAs",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "incident-response",
+    "name": "Incident response",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "devops-engineer": "complementary",
+      "data-platform-engineer": "complementary",
+      "data-architect": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "cost-optimization",
+    "name": "Cost optimization",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "senior-data-engineer": "complementary",
+      "databricks-engineer": "complementary",
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "powershell",
+    "name": "PowerShell",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "aliases": [
+      "git source control"
+    ],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "foundational",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "git-branching",
+    "name": "Git branching",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "rebase",
+    "name": "Rebase",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "cherry-pick",
+    "name": "Cherry-pick",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "revert",
+    "name": "Revert",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "reset",
+    "name": "Reset",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "conflict-resolution",
+    "name": "Conflict resolution",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "release-tags",
+    "name": "Release tags",
+    "aliases": [],
+    "category": "Automation",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-devops",
+    "name": "Azure DevOps",
+    "aliases": [
+      "ADO",
+      "Azure Pipelines"
+    ],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core",
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "github-actions",
+    "name": "GitHub Actions",
+    "aliases": [],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "jenkins",
+    "name": "Jenkins",
+    "aliases": [],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "gitlab-ci",
+    "name": "GitLab CI",
+    "aliases": [],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "ci-cd",
+    "name": "CI/CD",
+    "aliases": [
+      "CI CD",
+      "continuous integration and delivery"
+    ],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core",
+      "databricks-engineer": "complementary",
+      "ai-data-engineer": "complementary",
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "yaml",
+    "name": "YAML",
+    "aliases": [],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "reusable-templates",
+    "name": "Reusable templates",
+    "aliases": [],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "variable-groups",
+    "name": "Variable groups",
+    "aliases": [],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "artifact-versioning",
+    "name": "Artifact versioning",
+    "aliases": [],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "release-promotion"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "semantic-versioning",
+    "name": "Semantic versioning",
+    "aliases": [],
+    "category": "Delivery",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "terraform",
+    "name": "Terraform",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core",
+      "azure-data-engineer": "complementary",
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "bicep",
+    "name": "Bicep",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core",
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "arm",
+    "name": "ARM",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core",
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "ansible",
+    "name": "Ansible",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core",
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "helm",
+    "name": "Helm",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "aks",
+    "name": "AKS",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "gitops",
+    "name": "GitOps",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core",
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "argo-cd",
+    "name": "Argo CD",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core",
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "flux",
+    "name": "Flux",
+    "aliases": [],
+    "category": "Infrastructure",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-service-connections",
+    "name": "Azure service connections",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "service-principals",
+    "name": "Service principals",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core",
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "managed-identities",
+    "name": "Managed identities",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core",
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "oidc",
+    "name": "OIDC",
+    "aliases": [
+      "OpenID Connect"
+    ],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "workload-identity-federation",
+    "name": "Workload identity federation",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "key-vault",
+    "name": "Key Vault",
+    "aliases": [
+      "Azure Key Vault"
+    ],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core",
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "sonarqube",
+    "name": "SonarQube",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "checkmarx",
+    "name": "Checkmarx",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "gitleaks",
+    "name": "Gitleaks",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "trivy",
+    "name": "Trivy",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "sbom",
+    "name": "SBOM",
+    "aliases": [
+      "Software Bill of Materials"
+    ],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "supply-chain-security",
+    "name": "Supply-chain security",
+    "aliases": [],
+    "category": "Identity and security",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "branch-protection",
+    "name": "Branch protection",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "pull-request-policies",
+    "name": "Pull-request policies",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "deployment-approvals",
+    "name": "Deployment approvals",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "release-promotion"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "environment-checks",
+    "name": "Environment checks",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "servicenow",
+    "name": "ServiceNow",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "sm9",
+    "name": "SM9",
+    "aliases": [
+      "Service Manager"
+    ],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "blue-green-deployment",
+    "name": "Blue-green deployment",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "canary-deployment",
+    "name": "Canary deployment",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "rollback",
+    "name": "Rollback",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "release-promotion"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "roll-forward",
+    "name": "Roll-forward",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "database-migration-safety",
+    "name": "Database migration safety",
+    "aliases": [],
+    "category": "Release controls",
+    "roles": {
+      "devops-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "sql-server",
+    "name": "SQL Server",
+    "aliases": [],
+    "category": "Data deployments",
+    "roles": {
+      "devops-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "dacpac",
+    "name": "DACPAC",
+    "aliases": [
+      ".dacpac"
+    ],
+    "category": "Data deployments",
+    "roles": {
+      "devops-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "sqlpackage",
+    "name": "SqlPackage",
+    "aliases": [],
+    "category": "Data deployments",
+    "roles": {
+      "devops-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-data-factory",
+    "name": "Azure Data Factory",
+    "aliases": [
+      "ADF"
+    ],
+    "category": "Data deployments",
+    "roles": {
+      "devops-engineer": "complementary",
+      "azure-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-logic-apps",
+    "name": "Azure Logic Apps",
+    "aliases": [
+      "Logic Apps"
+    ],
+    "category": "Data deployments",
+    "roles": {
+      "devops-engineer": "complementary",
+      "azure-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "databricks",
+    "name": "Databricks",
+    "aliases": [],
+    "category": "Data deployments",
+    "roles": {
+      "devops-engineer": "complementary",
+      "databricks-engineer": "complementary",
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "microsoft-fabric",
+    "name": "Microsoft Fabric",
+    "aliases": [
+      "MS Fabric"
+    ],
+    "category": "Data deployments",
+    "roles": {
+      "devops-engineer": "complementary",
+      "analytics-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "power-bi",
+    "name": "Power BI",
+    "aliases": [
+      "PowerBI"
+    ],
+    "category": "Data deployments",
+    "roles": {
+      "devops-engineer": "complementary",
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "prometheus",
+    "name": "Prometheus",
+    "aliases": [],
+    "category": "Operations",
+    "roles": {
+      "devops-engineer": "complementary",
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "aliases": [],
+    "category": "Operations",
+    "roles": {
+      "devops-engineer": "complementary",
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-monitor",
+    "name": "Azure Monitor",
+    "aliases": [],
+    "category": "Operations",
+    "roles": {
+      "devops-engineer": "complementary",
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "opentelemetry",
+    "name": "OpenTelemetry",
+    "aliases": [],
+    "category": "Operations",
+    "roles": {
+      "devops-engineer": "complementary",
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "rca",
+    "name": "RCA",
+    "aliases": [],
+    "category": "Operations",
+    "roles": {
+      "devops-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "sli",
+    "name": "SLI",
+    "aliases": [
+      "Service Level Indicator"
+    ],
+    "category": "Operations",
+    "roles": {
+      "devops-engineer": "complementary",
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "slo",
+    "name": "SLO",
+    "aliases": [
+      "Service Level Objective"
+    ],
+    "category": "Operations",
+    "roles": {
+      "devops-engineer": "complementary",
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "spark-execution",
+    "name": "Spark execution",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "catalyst",
+    "name": "Catalyst",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "tungsten",
+    "name": "Tungsten",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "dag",
+    "name": "DAG",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "query-stages",
+    "name": "Query stages",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "photon",
+    "name": "Photon",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "executor-memory",
+    "name": "Executor memory",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "garbage-collection",
+    "name": "Garbage collection",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "oom",
+    "name": "OOM",
+    "aliases": [],
+    "category": "Execution",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "transaction-log",
+    "name": "Transaction log",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "acid",
+    "name": "ACID",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "merge",
+    "name": "MERGE",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "change-data-feed",
+    "name": "Change Data Feed",
+    "aliases": [
+      "CDF"
+    ],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "schema-enforcement",
+    "name": "Schema enforcement",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "liquid-clustering",
+    "name": "Liquid Clustering",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "optimize",
+    "name": "OPTIMIZE",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "file-compaction",
+    "name": "File compaction",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-skipping",
+    "name": "Data skipping",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "deletion-vectors",
+    "name": "Deletion vectors",
+    "aliases": [],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "delta-uniform",
+    "name": "Delta UniForm",
+    "aliases": [
+      "UniForm"
+    ],
+    "category": "Delta",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "auto-loader",
+    "name": "Auto Loader",
+    "aliases": [],
+    "category": "Streaming",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "structured-streaming",
+    "name": "Structured Streaming",
+    "aliases": [],
+    "category": "Streaming",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "watermarks",
+    "name": "Watermarks",
+    "aliases": [],
+    "category": "Streaming",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "stateful-processing",
+    "name": "Stateful processing",
+    "aliases": [],
+    "category": "Streaming",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "lakeflow-jobs",
+    "name": "Lakeflow Jobs",
+    "aliases": [
+      "Databricks Workflows",
+      "Databricks Jobs"
+    ],
+    "category": "Streaming",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "spark-declarative-pipelines-on-lakeflow",
+    "name": "Spark Declarative Pipelines on Lakeflow",
+    "aliases": [
+      "DLT",
+      "Delta Live Tables",
+      "Lakeflow Declarative Pipelines"
+    ],
+    "category": "Streaming",
+    "roles": {
+      "databricks-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "unity-catalog",
+    "name": "Unity Catalog",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "managed-tables",
+    "name": "Managed tables",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "external-tables",
+    "name": "External tables",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "volumes",
+    "name": "Volumes",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "catalogs",
+    "name": "Catalogs",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "schemas",
+    "name": "Schemas",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "privileges",
+    "name": "Privileges",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "row-filters",
+    "name": "Row filters",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "column-masks",
+    "name": "Column masks",
+    "aliases": [],
+    "category": "Governance",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "serverless-compute",
+    "name": "Serverless compute",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "databricks-cli",
+    "name": "Databricks CLI",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "databricks-rest-api",
+    "name": "Databricks REST API",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "declarative-automation-bundles",
+    "name": "Declarative Automation Bundles",
+    "aliases": [
+      "Databricks Asset Bundles",
+      "DAB"
+    ],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "databricks-terraform-provider",
+    "name": "Databricks Terraform provider",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "oauth",
+    "name": "OAuth",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "automated-tests",
+    "name": "Automated tests",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "system-tables",
+    "name": "System tables",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "workload-monitoring",
+    "name": "Workload monitoring",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "finops",
+    "name": "FinOps",
+    "aliases": [],
+    "category": "Delivery and cost",
+    "roles": {
+      "databricks-engineer": "complementary",
+      "data-platform-engineer": "complementary",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "fastapi",
+    "name": "FastAPI",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "pydantic",
+    "name": "Pydantic",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "llms",
+    "name": "LLMs",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "embeddings",
+    "name": "Embeddings",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "tokenization",
+    "name": "Tokenization",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "document-parsing",
+    "name": "Document parsing",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "ocr",
+    "name": "OCR",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-preparation",
+    "name": "Data preparation",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "deduplication",
+    "name": "Deduplication",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "chunking",
+    "name": "Chunking",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "ai-platform"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "metadata-extraction",
+    "name": "Metadata extraction",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "embedding-pipelines",
+    "name": "Embedding pipelines",
+    "aliases": [],
+    "category": "Data and services",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "vector-databases",
+    "name": "Vector databases",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "pgvector",
+    "name": "pgvector",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "qdrant",
+    "name": "Qdrant",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-ai-search",
+    "name": "Azure AI Search",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "databricks-vector-search",
+    "name": "Databricks Vector Search",
+    "aliases": [
+      "Mosaic AI Vector Search",
+      "Databricks AI Search"
+    ],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "semantic-retrieval",
+    "name": "Semantic retrieval",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "lexical-retrieval",
+    "name": "Lexical retrieval",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "retrieval-evaluation",
+      "ai-platform"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "hybrid-retrieval",
+    "name": "Hybrid retrieval",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "ai-platform"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "bm25",
+    "name": "BM25",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "reranking",
+    "name": "Reranking",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "rag",
+    "name": "RAG",
+    "aliases": [
+      "Retrieval-Augmented Generation",
+      "Retrieval Augmented Generation"
+    ],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "incremental-indexing",
+    "name": "Incremental indexing",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "deletion-propagation",
+    "name": "Deletion propagation",
+    "aliases": [],
+    "category": "Index and retrieval",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "retrieval-evaluation",
+      "ai-platform"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "langchain",
+    "name": "LangChain",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "llamaindex",
+    "name": "LlamaIndex",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "mlflow",
+    "name": "MLflow",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "hugging-face",
+    "name": "Hugging Face",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-openai",
+    "name": "Azure OpenAI",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "mosaic-ai",
+    "name": "Mosaic AI",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "model-serving",
+    "name": "Model serving",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "prompt-versioning",
+    "name": "Prompt versioning",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "model-versioning",
+    "name": "Model versioning",
+    "aliases": [],
+    "category": "Tooling",
+    "roles": {
+      "ai-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "evaluation-datasets",
+    "name": "Evaluation datasets",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "retrieval-evaluation"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "recall-k",
+    "name": "Recall@K",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "retrieval-evaluation"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "mrr",
+    "name": "MRR",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "retrieval-evaluation"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "ndcg",
+    "name": "nDCG",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "retrieval-evaluation"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "groundedness",
+    "name": "Groundedness",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "citation-accuracy",
+    "name": "Citation accuracy",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "ai-platform"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "llm-tracing",
+    "name": "LLM tracing",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "regression-testing",
+    "name": "Regression testing",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "evaluation-gates",
+    "name": "Evaluation gates",
+    "aliases": [],
+    "category": "Evaluation",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "pii-redaction",
+    "name": "PII redaction",
+    "aliases": [
+      "PII detection"
+    ],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "access-controlled-retrieval",
+    "name": "Access-controlled retrieval",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "retrieval-evaluation",
+      "ai-platform"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "prompt-injection-defenses",
+    "name": "Prompt-injection defenses",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-retention",
+    "name": "Data retention",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-governance",
+    "name": "Data governance",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "token-cost",
+    "name": "Token cost",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "caching",
+    "name": "Caching",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "batching",
+    "name": "Batching",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "latency-optimization",
+    "name": "Latency optimization",
+    "aliases": [],
+    "category": "Governance and operations",
+    "roles": {
+      "ai-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-functions",
+    "name": "Azure Functions",
+    "aliases": [],
+    "category": "Integration",
+    "roles": {
+      "azure-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "event-hubs",
+    "name": "Event Hubs",
+    "aliases": [],
+    "category": "Integration",
+    "roles": {
+      "azure-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "event-grid",
+    "name": "Event Grid",
+    "aliases": [],
+    "category": "Integration",
+    "roles": {
+      "azure-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-sql",
+    "name": "Azure SQL",
+    "aliases": [],
+    "category": "Storage and analytics",
+    "roles": {
+      "azure-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-synapse",
+    "name": "Azure Synapse",
+    "aliases": [
+      "Synapse Analytics"
+    ],
+    "category": "Storage and analytics",
+    "roles": {
+      "azure-data-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "entra-id",
+    "name": "Entra ID",
+    "aliases": [
+      "Azure AD",
+      "AAD"
+    ],
+    "category": "Identity and networking",
+    "roles": {
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "azure-networking",
+    "name": "Azure networking",
+    "aliases": [],
+    "category": "Identity and networking",
+    "roles": {
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "private-endpoints",
+    "name": "Private endpoints",
+    "aliases": [],
+    "category": "Identity and networking",
+    "roles": {
+      "azure-data-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "self-service-infrastructure",
+    "name": "Self-service infrastructure",
+    "aliases": [],
+    "category": "Platform interfaces",
+    "roles": {
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "golden-paths",
+    "name": "Golden paths",
+    "aliases": [],
+    "category": "Platform interfaces",
+    "roles": {
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "platform-apis",
+    "name": "Platform APIs",
+    "aliases": [],
+    "category": "Platform interfaces",
+    "roles": {
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "multi-tenancy",
+    "name": "Multi-tenancy",
+    "aliases": [],
+    "category": "Platform interfaces",
+    "roles": {
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "terraform-modules",
+    "name": "Terraform modules",
+    "aliases": [],
+    "category": "Provisioning",
+    "roles": {
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "policy-as-code",
+    "name": "Policy as code",
+    "aliases": [],
+    "category": "Provisioning",
+    "roles": {
+      "data-platform-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "orchestration",
+    "name": "Orchestration",
+    "aliases": [],
+    "category": "Data runtime",
+    "roles": {
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "observability",
+    "name": "Observability",
+    "aliases": [],
+    "category": "Operations",
+    "roles": {
+      "data-platform-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "onelake",
+    "name": "OneLake",
+    "aliases": [],
+    "category": "Fabric",
+    "roles": {
+      "analytics-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "lakehouse",
+    "name": "Lakehouse",
+    "aliases": [],
+    "category": "Fabric",
+    "roles": {
+      "analytics-engineer": "core",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "warehouse",
+    "name": "Warehouse",
+    "aliases": [],
+    "category": "Fabric",
+    "roles": {
+      "analytics-engineer": "core",
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "direct-lake",
+    "name": "Direct Lake",
+    "aliases": [],
+    "category": "Fabric",
+    "roles": {
+      "analytics-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "deployment-pipelines",
+    "name": "Deployment pipelines",
+    "aliases": [],
+    "category": "Fabric",
+    "roles": {
+      "analytics-engineer": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "dax",
+    "name": "DAX",
+    "aliases": [],
+    "category": "Semantic modeling",
+    "roles": {
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "power-query",
+    "name": "Power Query",
+    "aliases": [],
+    "category": "Semantic modeling",
+    "roles": {
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "semantic-models",
+    "name": "Semantic models",
+    "aliases": [],
+    "category": "Semantic modeling",
+    "roles": {
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "pbip",
+    "name": "PBIP",
+    "aliases": [],
+    "category": "Semantic modeling",
+    "roles": {
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "tmdl",
+    "name": "TMDL",
+    "aliases": [],
+    "category": "Semantic modeling",
+    "roles": {
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "rls",
+    "name": "RLS",
+    "aliases": [
+      "Row Level Security",
+      "Row-Level Security"
+    ],
+    "category": "Semantic modeling",
+    "roles": {
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "ols",
+    "name": "OLS",
+    "aliases": [
+      "Object Level Security",
+      "Object-Level Security"
+    ],
+    "category": "Semantic modeling",
+    "roles": {
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "metric-governance",
+    "name": "Metric governance",
+    "aliases": [],
+    "category": "Semantic modeling",
+    "roles": {
+      "analytics-engineer": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "implemented",
+    "projects": [
+      "fabric-analytics"
+    ],
+    "evidenceUrls": [],
+    "lastVerified": "2026-12-02",
+    "public": true
+  },
+  {
+    "id": "distributed-systems",
+    "name": "Distributed systems",
+    "aliases": [],
+    "category": "Systems",
+    "roles": {
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-mesh",
+    "name": "Data mesh",
+    "aliases": [],
+    "category": "Systems",
+    "roles": {
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "data-fabric",
+    "name": "Data fabric",
+    "aliases": [],
+    "category": "Systems",
+    "roles": {
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "security-architecture",
+    "name": "Security architecture",
+    "aliases": [],
+    "category": "Architecture controls",
+    "roles": {
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "disaster-recovery",
+    "name": "Disaster recovery",
+    "aliases": [],
+    "category": "Architecture controls",
+    "roles": {
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "rto",
+    "name": "RTO",
+    "aliases": [
+      "Recovery Time Objective"
+    ],
+    "category": "Architecture controls",
+    "roles": {
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "rpo",
+    "name": "RPO",
+    "aliases": [
+      "Recovery Point Objective"
+    ],
+    "category": "Architecture controls",
+    "roles": {
+      "data-architect": "core"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "architecture-decision-records",
+    "name": "Architecture decision records",
+    "aliases": [],
+    "category": "Decision process",
+    "roles": {
+      "data-architect": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  },
+  {
+    "id": "stakeholder-communication",
+    "name": "Stakeholder communication",
+    "aliases": [],
+    "category": "Decision process",
+    "roles": {
+      "data-architect": "complementary"
+    },
+    "difficulty": "applied",
+    "evidence": "developing",
+    "projects": [],
+    "evidenceUrls": [],
+    "lastVerified": null,
+    "public": true
+  }
+]

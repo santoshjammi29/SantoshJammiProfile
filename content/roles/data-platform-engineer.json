@@ -1,0 +1,99 @@
+{
+  "id": "data-platform-engineer",
+  "name": "Data Platform Engineer",
+  "priority": "specialization",
+  "headline": "Self-service data platforms with shared reliability controls",
+  "summary": "Design paved paths that let teams ship independently inside measurable policy, tenancy and reliability boundaries.",
+  "description": "Make the supported path easy to adopt. Measure onboarding time and distinguish owner, tenant and platform responsibilities.",
+  "responsibilities": [
+    "Define service contracts and golden paths",
+    "Design tenant isolation and policy gates",
+    "Instrument SLOs and per-tenant costs"
+  ],
+  "groups": {
+    "Platform interfaces": [
+      "self-service-infrastructure",
+      "golden-paths",
+      "platform-apis",
+      "data-contracts",
+      "multi-tenancy"
+    ],
+    "Provisioning": [
+      "terraform",
+      "terraform-modules",
+      "kubernetes",
+      "gitops",
+      "argo-cd",
+      "policy-as-code"
+    ],
+    "Data runtime": [
+      "airflow",
+      "orchestration",
+      "databricks",
+      "adls-gen2",
+      "data-quality"
+    ],
+    "Operations": [
+      "observability",
+      "opentelemetry",
+      "prometheus",
+      "grafana",
+      "sli",
+      "slo",
+      "incident-response",
+      "finops"
+    ]
+  },
+  "projects": [
+    "platform",
+    "observability",
+    "release-promotion",
+    "retrieval-evaluation"
+  ],
+  "credentials": [
+    "az-900"
+  ],
+  "experience": [
+    "tcs",
+    "lti",
+    "infosys"
+  ],
+  "roadmap": [
+    "Specify one onboarding contract and template",
+    "Exercise tenant isolation and policy rejection",
+    "Test alert routing and per-tenant cost allocation"
+  ],
+  "interview": [
+    {
+      "question": "How would you version a shared pipeline template without breaking dozens of tenants?",
+      "outline": "Pin versions, document compatibility and migrate cohorts after contract and rollback tests."
+    },
+    {
+      "question": "What is a reasonable service-level indicator for tenant onboarding?",
+      "outline": "Measure successful provisioning within an agreed duration using audit events. Segment by tenant path and report backlogs and policy rejections separately."
+    },
+    {
+      "question": "How do you prevent a tenant from crossing another tenant’s state boundary?",
+      "outline": "Separate state files, service identity and resource scope. Test denied reads and applies from a second tenant and audit policy decisions."
+    }
+  ],
+  "gap": "Build a two-tenant provisioning demo with policy tests and teardown.",
+  "linkedin": {
+    "headlines": [
+      "Data Platform Engineer | Self-service data platforms with shared reliability controls",
+      "Data, Cloud & AI Engineering | Self-service data platforms with shared reliability controls"
+    ],
+    "about": "I focus on self-service data platforms with shared reliability controls. Design paved paths that let teams ship independently inside measurable policy, tenancy and reliability boundaries. My portfolio documents design decisions, tests and the next steps for the reference work."
+  },
+  "accent": "teal",
+  "certificationTargets": [
+    {
+      "name": "Microsoft DevOps Engineer Expert",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/"
+    },
+    {
+      "name": "Certified Kubernetes Administrator",
+      "url": "https://training.linuxfoundation.org/training/certified-kubernetes-administrator-cka/"
+    }
+  ]
+}

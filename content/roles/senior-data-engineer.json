@@ -1,0 +1,136 @@
+{
+  "id": "senior-data-engineer",
+  "name": "Senior Data Engineer",
+  "priority": "primary",
+  "headline": "Reliable pipelines from ingestion to recovery",
+  "summary": "Design, develop and operate data pipelines that can be replayed, reconciled and diagnosed under load.",
+  "description": "Translate source change semantics into deterministic warehouse state. Instrument freshness and recovery so operators can tell a late feed from data loss.",
+  "responsibilities": [
+    "Model source contracts and dimensional outputs",
+    "Design replay, backfill and reconciliation paths",
+    "Tune Spark from query plans and execution metrics"
+  ],
+  "groups": {
+    "Programming": [
+      "python",
+      "sql",
+      "pyspark",
+      "spark-sql",
+      "bash"
+    ],
+    "Ingestion": [
+      "etl",
+      "elt",
+      "cdc",
+      "apis",
+      "batch-ingestion",
+      "streaming-ingestion",
+      "schema-evolution",
+      "incremental-loading"
+    ],
+    "Processing": [
+      "apache-spark",
+      "kafka",
+      "airflow",
+      "dbt",
+      "duckdb",
+      "distributed-processing"
+    ],
+    "Storage": [
+      "delta-lake",
+      "iceberg",
+      "parquet",
+      "adls-gen2",
+      "relational-databases"
+    ],
+    "Modeling": [
+      "dimensional-modeling",
+      "kimball",
+      "star-schema",
+      "data-vault",
+      "scd-type-1",
+      "scd-type-2"
+    ],
+    "Reliability": [
+      "idempotency",
+      "checkpointing",
+      "retries",
+      "backfills",
+      "reconciliation",
+      "data-contracts",
+      "failure-recovery"
+    ],
+    "Performance": [
+      "spark-aqe",
+      "partition-pruning",
+      "join-strategy",
+      "skew",
+      "shuffle",
+      "disk-spill",
+      "query-plans",
+      "memory-management"
+    ],
+    "Governance and operations": [
+      "cataloging",
+      "lineage",
+      "data-classification",
+      "access-controls",
+      "data-quality",
+      "pipeline-monitoring",
+      "slas",
+      "incident-response",
+      "cost-optimization"
+    ]
+  },
+  "projects": [
+    "cdc-replay",
+    "lakehouse"
+  ],
+  "credentials": [
+    "dp-203",
+    "dp-900"
+  ],
+  "experience": [
+    "tcs",
+    "lti",
+    "infosys"
+  ],
+  "roadmap": [
+    "Define event identity and a monotonic version",
+    "Build replay and tombstone tests",
+    "Compare equal-output Spark plans across repeated trials"
+  ],
+  "interview": [
+    {
+      "question": "How would you backfill a partition while the primary ingestion stream keeps running?",
+      "outline": "Isolate the write scope, record the source cutoff and reconcile counts and key versions before promoting."
+    },
+    {
+      "question": "How do you reconcile a CDC stream when sources disagree about row counts?",
+      "outline": "Compare per-source watermarks, extract checksums and state by business key. Isolate late events and use replay fixtures before rebuilding the output."
+    },
+    {
+      "question": "When should you change from a broadcast to a shuffle join?",
+      "outline": "Observe candidate relation size, spills, partition skew and executor memory. Compare the adaptive physical plan and output checksum for both options."
+    }
+  ],
+  "gap": "Publish a fixed-input Spark benchmark with plans, shuffle metrics and repeatable results.",
+  "linkedin": {
+    "headlines": [
+      "Senior Data Engineer | Reliable pipelines from ingestion to recovery",
+      "Data, Cloud & AI Engineering | Reliable pipelines from ingestion to recovery"
+    ],
+    "about": "I focus on reliable pipelines from ingestion to recovery. Design, develop and operate data pipelines that can be replayed, reconciled and diagnosed under load. My portfolio documents design decisions, tests and the next steps for the reference work."
+  },
+  "accent": "indigo",
+  "certificationTargets": [
+    {
+      "name": "Microsoft Fabric Data Engineer Associate",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/"
+    },
+    {
+      "name": "Databricks Data Engineer Associate",
+      "url": "https://www.databricks.com/learn/certification/data-engineer-associate"
+    }
+  ]
+}

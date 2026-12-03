@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "evidence": {
+        "enum": [
+          "professional",
+          "implemented",
+          "research",
+          "developing",
+          "unverified"
+        ]
+      },
+      "technologies": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "source": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_]*\\.py$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "architecture": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "result": {
+        "type": "string",
+        "minLength": 1
+      },
+      "roles": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "ai-data-engineer",
+            "analytics-engineer",
+            "azure-data-engineer",
+            "data-architect",
+            "data-platform-engineer",
+            "databricks-engineer",
+            "devops-engineer",
+            "senior-data-engineer"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "public": {
+        "type": "boolean"
+      },
+      "case": {
+        "type": "object",
+        "required": [
+          "problem",
+          "constraints",
+          "alternatives",
+          "operations",
+          "lessons"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "problem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "constraints": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alternatives": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lessons": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "benchmark": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*\\.py$"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "summary",
+      "evidence",
+      "technologies",
+      "source",
+      "architecture",
+      "result",
+      "roles",
+      "public",
+      "case"
+    ],
+    "additionalProperties": false
+  }
+}

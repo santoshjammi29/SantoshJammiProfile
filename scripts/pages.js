@@ -1,0 +1,136 @@
+import { evidenceLabels } from './content.js';
+import { html, route, items, link, tags, header, section, card, resumeFormats, newTab, diagram, controls, select, copyBlock } from './templates.js';
+
+const labels = (roles) => roles.map((role) => [role.id, role.name]);
+const evidenceChoices = (records) => Object.entries(evidenceLabels).filter(([key]) => records.some((record) => record.evidence === key));
+
+function projectCard(project, root) {
+  return card(project.name, root + route('case-studies', project.id), project.summary, evidenceLabels[project.evidence],
+    tags(project.technologies), `data-filter-item data-role="${html(project.roles.join(' '))}" data-evidence="${project.evidence}" data-tech="${html(project.technologies.join('|'))}"`);
+}
+
+function roleCard(role, root) {
+  return card(role.name, root + route('roles', role.id), role.headline, '', '<span class="card-arrow" aria-hidden="true">↗</span>',
+    `data-filter-item data-role="${role.id}"`);
+}
+
+function skillCard(skill, root, role) {
+  const sources = [
+    ...skill.projects.map((id) => link(root + route('case-studies', id), 'Project evidence')),
+    ...skill.evidenceUrls.map((url) => link(url, 'Supporting evidence')),
+  ];
+  return `<article class="skill-row" data-filter-item data-role="${html(Object.keys(skill.roles).join(' '))}" data-evidence="${skill.evidence}" data-terms="${html(skill.aliases.join(' '))}">
+    <h3>${html(skill.name)}</h3><p>${html(evidenceLabels[skill.evidence])}${role ? ` · ${html(skill.roles[role.id])}` : ''} · ${html(skill.difficulty)}${skill.lastVerified ? ` · Reviewed <time datetime="${skill.lastVerified}">${skill.lastVerified}</time>` : ''}</p>
+    ${skill.aliases.length ? `<p>Also called ${html(skill.aliases.join(', '))}</p>` : ''}
+    ${sources.length ? `<ul class="download-links">${sources.map((source) => `<li>${source}</li>`).join('')}</ul>` : ''}
+  </article>`;
+}
+
+function home({ profile, roles, projects }) {
+  return `<section class="hero">
+  <div class="hero-main"><p class="kicker">Engineering portfolio</p><h1>${html(profile.identity)}</h1><p class="hero-summary">${html(profile.summary)}</p><div class="hero-actions">${link('projects/', 'Explore projects', 'class="button primary"')}${link('resume/', 'View résumés', 'class="button secondary"')}</div></div>
+  <aside class="hero-aside" aria-label="Portfolio focus"><p>Engineering focus</p><ul><li><strong><a href="case-studies/cdc-replay/">Reliable pipelines</a></strong><span>Replay, reconcile, and recover</span></li><li><strong><a href="case-studies/release-promotion/">Automated delivery</a></strong><span>Build once, promote by digest</span></li><li><strong><a href="case-studies/retrieval-evaluation/">AI data infrastructure</a></strong><span>Index, retrieve, and evaluate</span></li></ul></aside>
+</section>
+<section class="section"><div class="section-heading"><div><h2>Primary career tracks</h2><p>Role-specific competencies, projects, and résumés.</p></div>${link('roles/', 'All eight tracks →')}</div><div class="grid role-grid">${roles.filter((role) => role.priority === 'primary').map((role) => roleCard(role, '')).join('')}</div></section>
+<section class="section"><div class="section-heading"><div><h2>Selected engineering work</h2><p>Executable references with sources and tests.</p></div>${link('projects/', 'Project directory →')}</div><div class="grid">${projects.filter((project) => project.evidence === 'implemented').map((project) => projectCard(project, '')).join('')}</div></section>
+<section class="section callout"><div><h2>Review a job description</h2><p>Compare role requirements with the evidence in this portfolio. Pasted text stays in your browser.</p></div>${link('match/', 'Open job matcher', 'class="button secondary"')}</section>`;
+}
+
+function rolePage(data, role) {
+  const root = '../../';
+  const keywordSkills = Object.values(role.groups).flat().map((id) => data.skills.find((skill) => skill.id === id))
+    .filter((skill) => skill.roles[role.id] === 'core');
+  const related = role.projects.map((id) => data.projects.find((project) => project.id === id));
+  const history = data.history.experience.filter((row) => role.experience.includes(row.id));
+  const certs = data.history.certifications.filter((row) => role.credentials.includes(row.id));
+  const interview = role.interview.map(({ question, outline }) => `<details><summary>${html(question)}</summary><p>${html(outline)}</p></details>`).join('');
+  const matrix = Object.entries(role.groups).map(([group, ids]) =>
+    `<details class="matrix-group"><summary>${html(group)} <span>${ids.length} skills</span></summary><div class="skill-grid">${ids.map((id) => skillCard(data.skills.find((skill) => skill.id === id), root, role)).join('')}</div></details>`).join('');
+  return header(role.name, role.headline)
+    + `<p class="lede">${html(role.summary)}</p><p>${html(role.description)}</p><div class="hero-actions">${link(root + route('resume', role.id), 'Open role résumé', `class="button primary" ${newTab}`)}${link(root + `match/?role=${role.id}`, 'Match a job description', 'class="button secondary"')}</div>`
+    + section('Responsibilities', items(role.responsibilities))
+    + section('Competency matrix', `<p>Core and complementary skills for this target track. Each entry shows its evidence level and searchable terminology.</p>${matrix}`)
+    + section('Job-description terminology', '<p>Common terms for this track. Open a competency to see the evidence level before using it in an application.</p>' + tags(keywordSkills.slice(0, 16).map((skill) => skill.name)))
+    + section('Projects and architecture', `<div class="grid">${related.map((project) => projectCard(project, root)).join('')}</div>`)
+    + section('Professional timeline', `<p>Employment chronology is owner-reported. Verified work highlights appear when supporting records are available.</p>${history.map((row) => `<details><summary>${html(row.organization)} <span>${html(row.dates)}</span></summary><p>${html(row.title ?? 'Employment entry')}</p>${row.highlights ? items(row.highlights) : ''}</details>`).join('')}`)
+    + section('Credential mapping', `<h3>Published credentials</h3>${certs.length ? `<ul>${certs.map((row) => `<li>${link(row.url, row.name)}</li>`).join('')}</ul>` : '<p>Issuer verification is pending.</p>'}
+      <h3>Relevant study and certification paths</h3><ul>${role.certificationTargets.map(({ name, url }) => `<li>${link(url, name)}</li>`).join('')}</ul>`)
+    + section('Interview preparation', interview)
+    + section('Learning roadmap', items(role.roadmap, 'ol') + `<p><strong>Development priority</strong> ${html(role.gap)}</p>`)
+    + section('LinkedIn draft', role.linkedin.headlines.map((line) => copyBlock(line, 'Copy LinkedIn headline')).join('') + copyBlock(role.linkedin.about, 'Copy LinkedIn About'));
+}
+
+function projectCase(project) {
+  const { problem, constraints, alternatives, operations, lessons } = project.case;
+  return `<p class="kicker">${html(evidenceLabels[project.evidence])} · Personal reference</p>` + header(project.name, project.summary)
+    + section('Context and requirements', `<p>${html(problem)}</p><p>${html(constraints)}</p>`)
+    + section('Architecture', diagram(project.architecture))
+    + section('Alternatives and implementation', `<p>${html(alternatives)}</p>${project.source ? `<p>${link('../../labs/' + project.source, 'Download executable Python reference', 'download')} · ${link('../../labs/test_labs.py', 'Download test suite', 'download')} · ${link('../../labs/LICENSE', 'License')}</p><p>Save the Python lab sources from the project directory inside a folder named <code>labs</code>. From its parent, run <code>python3 -m labs.${html(project.source.slice(0, -3))}</code>. To run the shared suite, place <code>test_labs.py</code> next to the folder and run <code>python3 -m unittest test_labs</code>.</p>` : ''}`)
+    + (project.benchmark ? section('Spark join benchmark', `<p>${link('../../labs/' + project.benchmark, 'Download the synthetic Spark benchmark', 'download')}. Install PySpark 3.5.8 and Java 17, then run <code>python3 ${html(project.benchmark)} --rows 100000 --trials 3</code>. It verifies the physical join strategies and checks equal outputs.</p>`) : '')
+    + section('Security, cost and operations', `<p>${html(operations)}</p>`)
+    + section('Results and lessons', `<p>${html(project.result)}</p><p>${html(lessons)}</p>`);
+}
+
+export function resumePage(variant, root) {
+  return `<article class="resume-sheet"><h1>${html(variant.name)}</h1><p class="resume-headline">${html(variant.headline)}</p>
+<div class="download-links resume-contact">${variant.links.map((url) => link(url, url)).join('')}</div>
+<h2>Professional summary</h2><p>${html(variant.summary)}</p>
+${variant.sections.map(([title, values, list]) => `<section><h2>${html(title)}</h2>${list ? items(values) : values.map((value) => `<p>${html(value)}</p>`).join('')}</section>`).join('')}
+</article><div class="resume-tools">${resumeFormats(root, variant.id)}<button type="button" data-print class="quiet">Print résumé</button></div>`;
+}
+
+export function pages(data, variants, recruiter) {
+  const { profile, roles, projects, skills } = data;
+  const roleChoices = labels(roles);
+  const technologies = [...new Set(projects.flatMap((project) => project.technologies))].sort();
+  const result = [];
+  const add = (path, title, description, body, accent) => result.push({ path, title, description, body, accent });
+  add('', profile.identity, profile.summary, home(data));
+  add('roles/', 'Career tracks', 'Explore eight data, cloud and AI engineering career tracks.',
+    header('Career tracks', 'Explore skills, projects, interview preparation, and résumés for each specialization.')
+    + ['primary', 'specialization'].map((priority) => section(priority === 'primary' ? 'Primary tracks' : 'Additional specializations',
+      `<div class="grid role-grid">${roles.filter((role) => role.priority === priority).map((role) => roleCard(role, '../')).join('')}</div>`)).join(''));
+  for (const role of roles) add(route('roles', role.id), role.name, role.summary, rolePage(data, role), role.accent);
+  add('projects/', 'Projects', 'Find engineering projects by role, technology and evidence level.',
+    header('Projects', 'Find executable labs and reference designs by role, technology, or evidence level.')
+    + controls('Search projects', select('role', 'Track', roleChoices) + select('tech', 'Technology', technologies.map((value) => [value, value])) + select('evidence', 'Evidence', evidenceChoices(projects)))
+    + `<div class="grid" data-filter-list>${projects.map((project) => projectCard(project, '../')).join('')}</div>`);
+  add('skills/', 'Skills explorer', 'Search competencies and inspect the evidence behind each skill.',
+    header('Skills explorer', 'Search engineering competencies, aliases, and supporting project evidence.')
+    + controls('Search skills', select('role', 'Track', roleChoices) + select('evidence', 'Evidence', evidenceChoices(skills)))
+    + `<div class="skill-grid" data-filter-list>${[...skills].sort((a, b) => a.name.localeCompare(b.name, 'en')).map((skill) => skillCard(skill, '../')).join('')}</div>`);
+  add('case-studies/', 'Case studies', 'Read engineering case studies about architecture, constraints and operational trade-offs.',
+    header('Case studies', 'See the requirements, design choices, failure modes, and observed or proposed checks behind each reference.')
+    + `<div class="grid">${projects.map((project) => projectCard(project, '../')).join('')}</div>`);
+  for (const project of projects) add(route('case-studies', project.id), project.name, project.summary, projectCase(project));
+  add('resume/', 'Résumés', 'Read the general résumé or one of eight role-specific editions.',
+    header('Résumés', 'Choose a role to open its full résumé in a new tab.')
+    + `<div class="grid">${variants.map((variant) =>
+      card(variant.label, '../' + route('resume', variant.id), variant.summary, '', '', '', newTab)).join('')}</div>`);
+  for (const variant of variants) add(route('resume', variant.id), `${variant.label} résumé`.replace('résumé résumé', 'résumé'), variant.summary, resumePage(variant, '../../'));
+  add('blog/', 'Technical writing', 'Explore engineering notes, case studies and the Modern Data Engineer learning portal.',
+    header('Technical writing', 'Architecture decisions and reproducible experiments from the portfolio.')
+    + section('Engineering notes', `<div class="grid">${projects.filter((project) => project.evidence === 'implemented').map((project) => projectCard(project, '../')).join('')}</div>`)
+    + section('Learning portal', `<p>${link(profile.writing, 'Modern Data Engineer')}</p>`));
+  add('contact/', 'Contact', 'Connect with Santosh Jammi for engineering work and open-source collaboration.',
+    header('Contact', 'Connect about data platforms, automated delivery, and AI data infrastructure.')
+    + `<div class="hero-actions">${link(profile.linkedin, 'Connect on LinkedIn', 'class="button primary"')}${link(profile.github, 'View GitHub profile', 'class="button secondary"')}</div>`
+    + section('Recruiter and collaboration kit', `<p>${link('../recruiter/', 'View headlines, About drafts, and introduction templates')}</p>`));
+  add('recruiter/', 'Recruiter kit', 'Copy role-specific LinkedIn drafts and introduction templates.',
+    header('Recruiter kit', 'Role-specific headlines, summaries, and short introductions.')
+    + section('Professional identity', copyBlock(recruiter.umbrella, 'Copy umbrella headline') + copyBlock(profile.about, 'Copy umbrella About'))
+    + section('Introductions', Object.entries(recruiter.messages).map(([name, value]) => `<h3>${html(name)}</h3>${copyBlock(value, `Copy ${name}`)}`).join(''))
+    + section('Featured work', `<div class="grid">${projects.filter((project) => project.evidence === 'implemented').map((project) => projectCard(project, '../')).join('')}</div>`)
+    + section('Technical post ideas', items(recruiter.posts))
+    + section('Role-specific drafts', `<div class="grid role-grid">${roles.map((role) => roleCard(role, '../')).join('')}</div>`));
+  add('search/', 'Search the portfolio', 'Search role pages, projects, skills, case studies and downloads.',
+    header('Search the portfolio', 'Find a track, project, skill, or résumé.')
+    + controls('Search the portfolio', '')
+    + `<div class="grid" data-filter-list>${roles.map((role) => roleCard(role, '../')).join('')}${projects.map((project) => projectCard(project, '../')).join('')}${variants.map((variant) => card(variant.label, '../' + route('resume', variant.id), variant.summary, 'Résumé', '', 'data-filter-item', newTab)).join('')}${skills.map((skill) => skillCard(skill, '../')).join('')}</div>`);
+  add('match/', 'Job description matcher', 'Compare requirements with documented engineering evidence on this device.',
+    header('Job description matcher', 'A heuristic comparison against this portfolio’s evidence. Pasted job descriptions stay in your browser.')
+    + `<form id="match-form" class="match-form"><fieldset disabled>${select('target', 'Target track', roleChoices).replace('<option value="">All</option>', '<option value="">Choose a track</option>')}
+<label>Job description<textarea name="description" rows="10" maxlength="30000" required placeholder="Paste the role responsibilities and qualifications"></textarea></label>
+<button class="button primary" type="submit">Compare requirements</button></fieldset><p id="match-status" role="status"></p></form><div id="match-results"></div><noscript><p>Enable JavaScript to compare requirements locally.</p></noscript>`);
+  return result;
+}

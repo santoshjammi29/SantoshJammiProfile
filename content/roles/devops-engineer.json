@@ -1,0 +1,151 @@
+{
+  "id": "devops-engineer",
+  "name": "DevOps / DataOps Engineer",
+  "priority": "primary",
+  "headline": "Repeatable releases for data systems",
+  "summary": "Design release workflows with immutable artifacts, scoped identities and recoverable schema changes.",
+  "description": "Treat deployment as a controlled promotion of one artifact across environments. Capture the decision, the runtime checks and the recovery procedure.",
+  "responsibilities": [
+    "Define build once and promote by digest",
+    "Use federated identities and environmental checks",
+    "Exercise rollback and migration runbooks"
+  ],
+  "groups": {
+    "Automation": [
+      "linux",
+      "bash",
+      "powershell",
+      "python",
+      "git",
+      "git-branching",
+      "rebase",
+      "cherry-pick",
+      "revert",
+      "reset",
+      "conflict-resolution",
+      "release-tags"
+    ],
+    "Delivery": [
+      "azure-devops",
+      "github-actions",
+      "jenkins",
+      "gitlab-ci",
+      "ci-cd",
+      "yaml",
+      "reusable-templates",
+      "variable-groups",
+      "artifact-versioning",
+      "semantic-versioning"
+    ],
+    "Infrastructure": [
+      "terraform",
+      "bicep",
+      "arm",
+      "ansible",
+      "docker",
+      "kubernetes",
+      "helm",
+      "aks",
+      "gitops",
+      "argo-cd",
+      "flux"
+    ],
+    "Identity and security": [
+      "azure-service-connections",
+      "service-principals",
+      "managed-identities",
+      "oidc",
+      "workload-identity-federation",
+      "key-vault",
+      "sonarqube",
+      "checkmarx",
+      "gitleaks",
+      "trivy",
+      "sbom",
+      "supply-chain-security"
+    ],
+    "Release controls": [
+      "branch-protection",
+      "pull-request-policies",
+      "deployment-approvals",
+      "environment-checks",
+      "servicenow",
+      "sm9",
+      "blue-green-deployment",
+      "canary-deployment",
+      "rollback",
+      "roll-forward",
+      "database-migration-safety"
+    ],
+    "Data deployments": [
+      "sql-server",
+      "dacpac",
+      "sqlpackage",
+      "azure-data-factory",
+      "azure-logic-apps",
+      "databricks",
+      "microsoft-fabric",
+      "power-bi"
+    ],
+    "Operations": [
+      "prometheus",
+      "grafana",
+      "azure-monitor",
+      "opentelemetry",
+      "incident-response",
+      "rca",
+      "sli",
+      "slo"
+    ]
+  },
+  "projects": [
+    "release-promotion",
+    "platform"
+  ],
+  "credentials": [
+    "az-900"
+  ],
+  "experience": [
+    "tcs",
+    "lti",
+    "infosys"
+  ],
+  "roadmap": [
+    "Build a releasable package and attach its hash",
+    "Simulate Dev through Production with environment-bound approval",
+    "Exercise a forward-only database change with an older app"
+  ],
+  "interview": [
+    {
+      "question": "How do you recover when a database migration succeeds and the application rollout fails?",
+      "outline": "Check schema backward compatibility, stop traffic shift and redeploy the prior app or roll forward the database deliberately."
+    },
+    {
+      "question": "Why can an OIDC token be valid in Dev and rejected by Production?",
+      "outline": "Compare environment subject and audience to the workload federation policy, then check the runtime identity and target resource permissions."
+    },
+    {
+      "question": "How do you prove the UAT deployment is the same build you promote?",
+      "outline": "Record one digest in the build manifest, verify it before all deployment stages, and attach the signed approval and result to the release record."
+    }
+  ],
+  "gap": "Exercise Azure service connections and rollback with an isolated subscription.",
+  "linkedin": {
+    "headlines": [
+      "DevOps / DataOps Engineer | Repeatable releases for data systems",
+      "Data, Cloud & AI Engineering | Repeatable releases for data systems"
+    ],
+    "about": "I focus on repeatable releases for data systems. Design release workflows with immutable artifacts, scoped identities and recoverable schema changes. My portfolio documents design decisions, tests and the next steps for the reference work."
+  },
+  "accent": "teal",
+  "certificationTargets": [
+    {
+      "name": "Microsoft DevOps Engineer Expert",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/"
+    },
+    {
+      "name": "Certified Kubernetes Administrator",
+      "url": "https://training.linuxfoundation.org/training/certified-kubernetes-administrator-cka/"
+    }
+  ]
+}

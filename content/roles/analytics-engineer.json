@@ -1,0 +1,92 @@
+{
+  "id": "analytics-engineer",
+  "name": "Analytics / Microsoft Fabric Engineer",
+  "priority": "specialization",
+  "headline": "Governed analytics from warehouse grain to semantic model",
+  "summary": "Build analytics references around consistent metric definitions, secure semantic models and reproducible deployment.",
+  "description": "Start with the grain and test contracts at each layer. Review how storage mode, capacity and identity affect the reader experience.",
+  "responsibilities": [
+    "Model dimensions and facts at a declared grain",
+    "Validate measures and role-based visibility",
+    "Version semantic models and control deployment stages"
+  ],
+  "groups": {
+    "Transformation": [
+      "sql",
+      "dbt",
+      "dimensional-modeling",
+      "star-schema",
+      "data-quality"
+    ],
+    "Fabric": [
+      "microsoft-fabric",
+      "onelake",
+      "lakehouse",
+      "warehouse",
+      "direct-lake",
+      "deployment-pipelines"
+    ],
+    "Semantic modeling": [
+      "power-bi",
+      "dax",
+      "power-query",
+      "semantic-models",
+      "pbip",
+      "tmdl",
+      "rls",
+      "ols",
+      "metric-governance"
+    ]
+  },
+  "projects": [
+    "fabric-analytics",
+    "lakehouse"
+  ],
+  "credentials": [
+    "dp-600",
+    "pl-300"
+  ],
+  "experience": [
+    "tcs",
+    "lti",
+    "infosys"
+  ],
+  "roadmap": [
+    "Define fact grain and reconciliation queries",
+    "Create measures and test row and object access",
+    "Capture deployment and capacity behavior on realistic synthetic volume"
+  ],
+  "interview": [
+    {
+      "question": "What makes a metric change safe to release when multiple reports consume it?",
+      "outline": "Version the definition, reconcile representative segments and test the affected reports and security roles."
+    },
+    {
+      "question": "How do you catch double-counting caused by a grain mismatch?",
+      "outline": "Declare the grain, test uniqueness at the fact key and compare pre-join and post-join reconciliation by representative dimensions."
+    },
+    {
+      "question": "What would you test before changing a model from Import to Direct Lake?",
+      "outline": "Measure representative measures and fallback behavior, confirm capacity limits and validate identical RLS and OLS outcomes."
+    }
+  ],
+  "gap": "Demonstrate a tenant-tested semantic model with governed measures and rollback.",
+  "linkedin": {
+    "headlines": [
+      "Analytics / Microsoft Fabric Engineer | Governed analytics from warehouse grain to semantic model",
+      "Data, Cloud & AI Engineering | Governed analytics from warehouse grain to semantic model"
+    ],
+    "about": "I focus on governed analytics from warehouse grain to semantic model. Build analytics references around consistent metric definitions, secure semantic models and reproducible deployment. My portfolio documents design decisions, tests and the next steps for the reference work."
+  },
+  "accent": "orange",
+  "certificationTargets": [
+    {
+      "name": "Microsoft Fabric Analytics Engineer Associate",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/"
+    },
+    {
+      "name": "Microsoft Power BI Data Analyst Associate",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
+    }
+  ]
+}

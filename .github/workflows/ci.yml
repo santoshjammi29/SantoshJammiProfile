@@ -1,0 +1,66 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Build and validate the public artifact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: auto
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: |
+          npm ci
+          python3 -m pip install -r requirements.txt
+      - name: Check source, schemas, links, and deterministic output
+        run: |
+          npm run lint
+          npm run check
+          npm test
+          git diff --check
+      - name: Check tracked history and staging output for secrets
+        run: |
+          go install github.com/zricethezav/gitleaks/v8@v8.30.0
+          "$(go env GOPATH)/bin/gitleaks" git --redact --no-banner .
+          "$(go env GOPATH)/bin/gitleaks" dir --redact --no-banner dist
+      - name: Check dependency advisories
+        run: |
+          npm audit --audit-level=high
+          python3 -m venv "$RUNNER_TEMP/portfolio-audit"
+          "$RUNNER_TEMP/portfolio-audit/bin/pip" install pip-audit==2.10.1
+          "$RUNNER_TEMP/portfolio-audit/bin/pip-audit" -r requirements.txt
+      - name: Run the Chromium accessibility and subpath smoke suite
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:browser
+      - name: Store the preview artifact for review
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: portfolio-preview
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7

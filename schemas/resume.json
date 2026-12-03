@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["source", "employment", "employmentTitle", "certifications", "highlights", "variants"],
+  "additionalProperties": false,
+  "properties": {
+    "source": {"$ref": "#/definitions/text"},
+    "employment": {"$ref": "#/definitions/text"},
+    "employmentTitle": {"$ref": "#/definitions/text"},
+    "certifications": {"$ref": "#/definitions/list"},
+    "highlights": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/definitions/text"}},
+    "variants": {
+      "type": "object", "minProperties": 9, "maxProperties": 9,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["summary", "competencies", "priorities"],
+        "additionalProperties": false,
+        "properties": {
+          "summary": {"$ref": "#/definitions/text"},
+          "competencies": {"$ref": "#/definitions/list"},
+          "priorities": {"$ref": "#/definitions/list"}
+        }
+      }
+    }
+  },
+  "definitions": {
+    "text": {"type": "string", "minLength": 1},
+    "list": {"type": "array", "items": {"$ref": "#/definitions/text"}, "uniqueItems": true, "minItems": 1}
+  }
+}
