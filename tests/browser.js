@@ -232,6 +232,10 @@ try {
   const missing = await page.request.get(root + 'roles/invalid/');
   assert.equal(missing.status(), 404);
   assert.match(await missing.text(), /<h1>Page not found<\/h1>/);
+  await navigate(page, 'recruiter/devops-engineer/');
+  assert.ok(await page.getByRole('heading', { name: 'Hiring for DevOps / DataOps Engineer' }).isVisible());
+  assert.ok(await page.getByRole('link', { name: 'Download PDF' }).isVisible());
+  await accessibility(page, 'DataOps recruiter brief');
   await navigate(page, 'privacy/');
   await accessibility(page, 'Privacy');
   for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
@@ -240,7 +244,7 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Lab reflows at ' + width);
   }
   assert.deepEqual(errors, []);
-  console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 17 axe checks.');
+  console.log('Chromium passed subpath navigation, all role routes, theme, filters, search, clipboard, downloads, print, matcher privacy, keyboard, reduced motion and 18 axe checks.');
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.close(resolve));

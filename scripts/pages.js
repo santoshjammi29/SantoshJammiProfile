@@ -69,7 +69,7 @@ function rolePage(data, role) {
   const matrix = Object.entries(role.groups).map(([group, ids]) =>
     `<details class="matrix-group"><summary>${html(group)} <span>${ids.length} skills</span></summary><div class="skill-grid">${ids.map((id) => skillCard(data.skills.find((skill) => skill.id === id), root, role)).join('')}</div></details>`).join('');
   return header(role.name, role.headline)
-    + `<p class="lede">${html(role.summary)}</p><p>${html(role.description)}</p><div class="hero-actions">${link(root + route('resume', role.id), 'Open role résumé', `class="button primary" ${newTab}`)}${link(root + `match/?role=${role.id}`, 'Match a job description', 'class="button secondary"')}</div>`
+    + `<p class="lede">${html(role.summary)}</p><p>${html(role.description)}</p><div class="hero-actions">${link(root + route('resume', role.id), 'Open role résumé', `class="button primary" ${newTab}`)}${link(root + `match/?role=${role.id}`, 'Match a job description', 'class="button secondary"')}${link(root + route('recruiter', role.id), 'Open recruiter brief', 'class="button secondary"')}</div>`
     + section('Responsibilities', items(role.responsibilities))
     + section('Competency matrix', `<p>Core and complementary skills for this target track. Each entry shows its evidence level and searchable terminology.</p>${matrix}`)
     + section('Job-description terminology', '<p>Common terms for this track. Open a competency to see the evidence level before using it in an application.</p>' + tags(keywordSkills.slice(0, 16).map((skill) => skill.name)))
@@ -80,6 +80,27 @@ function rolePage(data, role) {
     + section('Interview preparation', interview)
     + section('Learning roadmap', items(role.roadmap, 'ol') + `<p><strong>Development priority</strong> ${html(role.gap)}</p>`)
     + section('LinkedIn draft', role.linkedin.headlines.map((line) => copyBlock(line, 'Copy LinkedIn headline')).join('') + copyBlock(role.linkedin.about, 'Copy LinkedIn About'));
+}
+
+function recruiterRole(data, role, variant) {
+  const root = '../../';
+  const selection = data.resume.variants[role.id];
+  const employment = data.history.experience.filter(({ id }) => role.experience.includes(id));
+  const references = role.projects.map((id) => data.projects.find((project) => project.id === id));
+  const verifiedCredentials = data.history.certifications.filter(({ id }) => role.credentials.includes(id));
+  return header('Hiring for ' + role.name, variant.summary)
+    + `<div class="hero-actions">
+      ${link(root + route('resume', role.id), 'View résumé', 'class="button primary"')}
+      ${link(root + route('resume', role.id) + 'resume.pdf', 'Download PDF', 'class="button secondary" download')}
+      ${link(data.profile.linkedin, 'Contact on LinkedIn', 'class="button secondary"')}</div>`
+    + section('Relevant competencies', items(selection.competencies))
+    + section('Selected professional work', '<p>These examples come from the owner-supplied résumé.</p>'
+      + items(selection.priorities.map((id) => data.resume.highlights[id])))
+    + (employment.length ? section('Career history', employment.map((row) => employmentDetails(row, data.resume)).join('')) : '')
+    + (verifiedCredentials.length ? section('Verified credentials',
+      '<ul>' + verifiedCredentials.map(({ url, name }) => '<li>' + link(url, name) + '</li>').join('') + '</ul>') : '')
+    + section('Project evidence', `<div class="grid">${references.map((project) => projectCard(project, root)).join('')}</div>`)
+    + `<p>${link(root + route('roles', role.id), 'Explore the competency matrix and interview questions')}</p>`;
 }
 
 function projectCase(project) {
@@ -160,7 +181,12 @@ export function pages(data, variants, recruiter) {
     + section('Introductions', Object.entries(recruiter.messages).map(([name, value]) => `<h3>${html(name)}</h3>${copyBlock(value, `Copy ${name}`)}`).join(''))
     + section('Featured work', `<div class="grid">${projects.filter((project) => project.evidence === 'implemented').map((project) => projectCard(project, '../')).join('')}</div>`)
     + section('Technical post ideas', items(recruiter.posts))
-    + section('Role-specific drafts', `<div class="grid role-grid">${roles.map((role) => roleCard(role, '../')).join('')}</div>`));
+    + section('Recruiter briefs by role', `<div class="grid role-grid">${roles.map((role) =>
+      card(role.name, role.id + '/', role.headline, '')).join('')}</div>`));
+  for (const role of roles) {
+    const variant = variants.find(({ id }) => id === role.id);
+    add(route('recruiter', role.id), role.name + ' recruiter brief', variant.summary, recruiterRole(data, role, variant), role.accent);
+  }
   add('search/', 'Search the portfolio', 'Search role pages, projects, skills, case studies and downloads.',
     header('Search the portfolio', 'Find experience, a track, project, skill, or résumé.')
     + controls('Search the portfolio', '')

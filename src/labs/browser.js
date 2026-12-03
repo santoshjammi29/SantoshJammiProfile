@@ -39,9 +39,16 @@ if (form) {
 
   form.querySelector('fieldset').disabled = false;
   form.addEventListener('submit', (event) => { event.preventDefault(); update(); });
-  form.addEventListener('reset', () => queueMicrotask(update));
-  form.querySelector('[data-example]').addEventListener('click', () => {
-    for (const [key, value] of Object.entries({ ...defaults(lab), ...lab.example })) form.elements.namedItem(key).value = value;
+  function applyPreset(overrides = {}) {
+    for (const [key, value] of Object.entries({ ...defaults(lab), ...overrides })) {
+      form.elements.namedItem(key).value = value;
+    }
     update();
+  }
+
+  form.addEventListener('reset', (event) => {
+    event.preventDefault();
+    applyPreset();
   });
+  form.querySelector('[data-example]').addEventListener('click', () => applyPreset(lab.example));
 }

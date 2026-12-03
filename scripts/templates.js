@@ -18,7 +18,7 @@ const nav = [
 ];
 
 const collections = {
-  roles: 'Career tracks', 'case-studies': 'Case studies', resume: 'Résumés', blog: 'Writing', 'engineering-lab': 'Engineering lab',
+  roles: 'Career tracks', recruiter: 'Recruiter kit', 'case-studies': 'Case studies', resume: 'Résumés', blog: 'Writing', 'engineering-lab': 'Engineering lab',
 };
 
 export const contentPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'";

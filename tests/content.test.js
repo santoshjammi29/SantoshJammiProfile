@@ -93,3 +93,13 @@ test('CDC scenarios preserve version order, tombstones, and transaction rollback
   assert.equal(conflict.rows.has('B'), false);
   assert.equal(conflict.rows.get('A').value, 'active');
 });
+
+
+test('automatic job matching explains evidence and leaves unknown descriptions unclassified', () => {
+  const result = analyze('Required: PySpark, Delta Lake, Unity Catalog. Preferred: Structured Streaming.', 'auto', data);
+  assert.ok(result.role);
+  assert.equal(result.role.id, result.recommendations[0].id);
+  assert.ok(result.recommendations[0].points > 0);
+  assert.ok(Object.values(result.buckets).flat().every(({ reason }) => typeof reason === 'string'));
+  assert.equal(analyze('Required: unrelated certification', 'auto', data).role, null);
+});

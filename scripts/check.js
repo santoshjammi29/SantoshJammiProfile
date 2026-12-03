@@ -35,7 +35,10 @@ for (const module of ['ai-analytics', 'browser', 'catalogue', 'data', 'ops', 'sh
 for (const { id } of engineeringLabs) expected.add('engineering-lab/' + id + '/index.html');
 expected.add('engineering-lab/cdc-replay/index.html');
 for (const article of knowledgePages()) expected.add(article.path + 'index.html');
-for (const id of roleOrder) expected.add(`roles/${id}/index.html`);
+for (const id of roleOrder) {
+  expected.add(`roles/${id}/index.html`);
+  expected.add(`recruiter/${id}/index.html`);
+}
 for (const project of data.projects) {
   expected.add(`case-studies/${project.id}/index.html`);
   if (project.source) expected.add(`labs/${project.source}`);
