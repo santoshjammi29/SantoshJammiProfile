@@ -12,6 +12,7 @@
     "check": "node scripts/check.js",
     "test:browser": "node tests/browser.js",
     "lint": "eslint .",
+    "prepare": "bash .githooks/install-hooks.sh || true",
     "pretest": "npm run build"
   },
   "devDependencies": {
