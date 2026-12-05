@@ -6,7 +6,19 @@ I’m Santosh Jammi, a Lead Data Engineer working on regulated banking data plat
 
 The portfolio includes eight career tracks and nine tailored résumés (general plus eight role-specific editions) covering data engineering, DataOps, Databricks, AI data engineering, Azure, data platforms, Microsoft Fabric analytics, and technical data architecture. The job description matcher runs locally in the browser.
 
-## Preview the portfolio
+## Topics Directory at a Glance
+
+| Level | Start here |
+| --- | --- |
+| Explore | [Browse the portfolio](https://santosh-jammi-portfolio.pages.dev/) · [Follow the learning topics](topics/README.md) |
+| Practice | [Study the flagship project specifications](docs/flagship-specifications.md) · [Review synthetic lab results](docs/local-lab-results.md) |
+| Design | [Trace the static generation decision](docs/adr/0001-static-generation.md) · [Review the synthetic lab design](docs/adr/0002-synthetic-engineering-labs.md) |
+| Operations | [Review the privacy design](docs/security-and-privacy.md) · [Check deployment and maintenance](docs/deployment.md) |
+
+<a id="preview-the-portfolio"></a>
+
+<details>
+<summary>Quickstart — preview the portfolio locally</summary>
 
 Use Node.js 24 and Python 3.12 from the repository root.
 
@@ -20,6 +32,8 @@ npm run preview
 ```
 
 Open [the local portfolio](http://127.0.0.1:4173/SantoshJammiProfile/). Follow the résumé link and open a role page to check that navigation works under the repository subpath. Use `PREVIEW_BASE=/` to test root hosting.
+
+</details>
 
 ## Verify a change
 
