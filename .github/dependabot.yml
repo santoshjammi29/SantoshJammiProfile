@@ -10,6 +10,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # pypdf 7.x changes plain-mode y-coordinate line grouping on PDF footers
+      - dependency-name: "pypdf"
+        versions: [">= 7.0.0"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
