@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Santosh Jammi · Senior Data Engineer &amp; Lakehouse Architect</title>
+<meta name="description" content="Santosh Jammi builds banking data platforms on Azure, Databricks, and Microsoft Fabric. Explore engineering case studies, Spark sizing labs, production incident runbooks, and role-tailored résumés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script id="theme-init">
+(function(){
+  try {
+    var t = localStorage.getItem('theme') || 'dark';
+    var valid = {dark:1,light:1,grey:1,'e-ink':1};
+    if (!valid[t]) t = 'dark';
+    var r = document.documentElement;
+    r.classList.remove('dark','light','grey','e-ink');
+    r.classList.add(t);
+    var m = document.querySelector('meta[name="color-scheme"]');
+    if (m) m.content = (t === 'light' || t === 'e-ink') ? 'light' : 'dark';
+    var s = localStorage.getItem('text-scale');
+    if (s && {sm:1,base:1,lg:1,xl:1}[s]) r.classList.add('scale-' + s);
+  } catch (e) {}
+})();
+</script>
+<style>CSS_HERE</style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip" href="#work">Skip to projects</a>
+<div class="aurora-bg" aria-hidden="true">
+  <div class="aurora-orb aurora-orb-1"></div>
+  <div class="aurora-orb aurora-orb-2"></div>
+</div>
+
+<div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar-header">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">SJ</span>
+        <span class="brand-text">
+          <strong>Santosh Jammi</strong>
+          <small>Lakehouse Architect</small>
+        </span>
+      </a>
+      <button id="sidebarToggle" class="icon-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">‹</button>
+    </div>
+
+    <div class="sidebar-search">
+      <button id="cmdkBtn" class="search-trigger" type="button" aria-label="Search workspace">
+        <span class="search-trigger-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="nav-label">Search workspace…</span>
+        </span>
+        <kbd class="kbd-chip nav-label">⌘K</kbd>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Sections">
+      <div class="nav-group">
+        <div class="nav-group-title">Start</div>
+        <a class="nav-link active" href="#top" data-nav="top">
+          <span class="nav-dot dot-blue" aria-hidden="true"></span>
+          <span class="nav-label">Overview</span>
+        </a>
+        <a class="nav-link" href="#skills" data-nav="skills">
+          <span class="nav-dot dot-cyan" aria-hidden="true"></span>
+          <span class="nav-label">Skills Matrix</span>
+          <span class="nav-pill pill-info">6 pillars</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Engineering</div>
+        <a class="nav-link" href="#work" data-nav="work">
+          <span class="nav-dot dot-blue" aria-hidden="true"></span>
+          <span class="nav-label">Case Studies</span>
+          <span class="nav-pill pill-easy">8</span>
+        </a>
+        <a class="nav-link" href="#lab" data-nav="lab">
+          <span class="nav-dot dot-cyan" aria-hidden="true"></span>
+          <span class="nav-label">Spark Sizing Lab</span>
+          <span class="nav-pill pill-info">3 models</span>
+        </a>
+        <a class="nav-link" href="#operations" data-nav="operations">
+          <span class="nav-dot dot-amber" aria-hidden="true"></span>
+          <span class="nav-label">Incident Runbooks</span>
+          <span class="nav-pill pill-hard">30</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">Career &amp; Résumés</div>
+        <a class="nav-link" href="#career" data-nav="career">
+          <span class="nav-dot dot-emerald" aria-hidden="true"></span>
+          <span class="nav-label">Experience</span>
+          <span class="nav-pill pill-easy">8+ yrs</span>
+        </a>
+        <a class="nav-link" href="#resume" data-nav="resume">
+          <span class="nav-dot dot-purple" aria-hidden="true"></span>
+          <span class="nav-label">Role Résumés</span>
+          <span class="nav-pill pill-architect">9 PDFs</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-title">MDE Reference</div>
+        <a class="nav-link" href="#ecosystem" data-nav="ecosystem">
+          <span class="nav-dot dot-blue" aria-hidden="true"></span>
+          <span class="nav-label">Ecosystem Hub</span>
+          <span class="nav-pill pill-info">12.2k</span>
+        </a>
+        <a class="nav-link" href="https://moderndataengineer.uk/" target="_blank" rel="noopener noreferrer">
+          <span class="nav-dot dot-sky" aria-hidden="true"></span>
+          <span class="nav-label">moderndataengineer.uk</span>
+          <span class="nav-ext" aria-hidden="true">↗</span>
+        </a>
+        <a class="nav-link" href="https://github.com/santoshjammi29/data-engineering-handbook" target="_blank" rel="noopener noreferrer">
+          <span class="nav-dot dot-emerald" aria-hidden="true"></span>
+          <span class="nav-label">DE Handbook Repo</span>
+          <span class="nav-ext" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="control-block">
+        <div class="control-label">
+          <span>Theme</span>
+          <button id="theme" class="quick-theme-btn" type="button" aria-pressed="false" aria-label="Switch to light theme" title="Toggle light/dark theme">☼</button>
+        </div>
+        <div class="theme-grid" id="themeSwitcher" role="group" aria-label="Color theme">
+          <button type="button" data-theme-opt="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-theme-opt="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-opt="grey" aria-pressed="false">Grey</button>
+          <button type="button" data-theme-opt="e-ink" aria-pressed="false">E-Ink</button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-label">
+          <span>Text Size</span>
+          <span class="mono-dim" id="scaleLabel">100%</span>
+        </div>
+        <div class="scale-grid" id="scaleSwitcher" role="group" aria-label="Text size">
+          <button type="button" data-scale-opt="sm" aria-pressed="false">A-</button>
+          <button type="button" data-scale-opt="base" aria-pressed="true">100%</button>
+          <button type="button" data-scale-opt="lg" aria-pressed="false">A+</button>
+          <button type="button" data-scale-opt="xl" aria-pressed="false">XL</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content-shell">
+    <header class="mobile-header">
+      <button id="mobileMenuBtn" class="icon-btn" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <a class="brand brand-compact" href="#top">
+        <span class="brand-mark" aria-hidden="true">SJ</span>
+        <strong>Santosh Jammi</strong>
+      </a>
+      <div class="mobile-header-actions">
+        <button id="mobileCmdkBtn" class="icon-btn" type="button" aria-label="Search workspace">⌕</button>
+        <a class="btn-sm btn-primary" href="#resume">PDF ↓</a>
+      </div>
+    </header>
+
+    <div class="announcement-bar">
+      <div class="announcement-inner">
+        <div class="announcement-left">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="announcement-text">Azure · Databricks · Microsoft Fabric · Banking Data Platforms</span>
+        </div>
+        <div class="announcement-right">
+          <a class="chip-link" href="https://moderndataengineer.uk/" target="_blank" rel="noopener noreferrer">
+            <span>moderndataengineer.uk · 12,257 items</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="chip-link chip-link-accent" href="resume/general.pdf">Résumé PDF ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <main id="top" class="workspace-main" tabindex="-1">
+      <div class="workspace-container">
+        <section class="hero-workspace" aria-labelledby="heroHeading">
+          <div class="hero-copy">
+            <div class="status-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>PORTFOLIO WORKSPACE · SENIOR DATA ENGINEER</span>
+            </div>
+            <h1 id="heroHeading">Santosh Jammi<span class="accent-dot">.</span></h1>
+            <p class="hero-subtitle">Senior Data Engineer &amp; Lakehouse Architect</p>
+            <p id="intro" class="hero-lead"></p>
+            <div class="buttons">
+              <a class="primary" href="#work">Explore case studies ↓</a>
+              <a class="outline" href="resume/general.pdf">View résumé PDF ↗</a>
+              <a class="outline" href="https://moderndataengineer.uk/" target="_blank" rel="noopener noreferrer">Study hub ↗</a>
+              <button id="heroCmdkBtn" type="button" class="outline cmdk-inline">
+                <span>Quick search</span>
+                <kbd class="kbd-chip">⌘K</kbd>
+              </button>
+            </div>
+          </div>
+          <figure class="hero-diagram-card">
+            <div class="diagram-header">
+              <span class="mono-tag">MEDALLION ARCHITECTURE</span>
+              <span class="mono-dim">Bronze → Silver → Gold</span>
+            </div>
+            SVG_HERE
+          </figure>
+        </section>
+
+        <div class="facts" aria-label="Key career highlights">
+          <div class="fact-card">
+            <span class="fact-kicker">TENURE</span>
+            <strong>8+ years</strong>
+            <span>Data engineering</span>
+          </div>
+          <div class="fact-card">
+            <span class="fact-kicker">DOMAIN</span>
+            <strong>Banking</strong>
+            <span>Regulated data delivery</span>
+          </div>
+          <div class="fact-card">
+            <span class="fact-kicker">DELIVERY</span>
+            <strong>Netherlands</strong>
+            <span>Onsite cutover coordination</span>
+          </div>
+          <div class="fact-card">
+            <span class="fact-kicker">DATAOPS</span>
+            <strong>Azure DevOps</strong>
+            <span>Release automation</span>
+          </div>
+        </div>
+
+        <section class="panel-card" aria-labelledby="focusHeading">
+          <div class="section-head-inline">
+            <div>
+              <span class="section-kicker">WORKSPACE TRACKS</span>
+              <h2 id="focusHeading" class="section-title-sm">What would you like to inspect?</h2>
+            </div>
+            <a class="text-link" href="https://moderndataengineer.uk/guided-learning" target="_blank" rel="noopener noreferrer">Full study curriculum ↗</a>
+          </div>
+          <div class="focus-grid">
+            <a class="focus-tile" href="#work" data-jump-group="1">
+              <span class="step-badge badge-blue">01</span>
+              <div class="min-w-0">
+                <strong>Lakehouse &amp; CDC Patterns</strong>
+                <span>Idempotent Delta MERGE, ordered replay, and missing-batch reconciliation</span>
+              </div>
+            </a>
+            <a class="focus-tile" href="#lab">
+              <span class="step-badge badge-cyan">02</span>
+              <div class="min-w-0">
+                <strong>Spark Sizing &amp; Internals</strong>
+                <span>Interactive wave, shuffle partition, and unit-cost models + 15 PySpark drills</span>
+              </div>
+            </a>
+            <a class="focus-tile" href="#operations">
+              <span class="step-badge badge-emerald">03</span>
+              <div class="min-w-0">
+                <strong>Production Runbooks</strong>
+                <span>30 searchable incident scenarios across Spark, Delta, Azure, SQL, and DataOps</span>
+              </div>
+            </a>
+            <a class="focus-tile" href="#resume">
+              <span class="step-badge badge-purple">04</span>
+              <div class="min-w-0">
+                <strong>Role Editions &amp; JD Matcher</strong>
+                <span>9 role-tailored PDFs plus local-only job requirement overlap analysis</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section id="skills" class="workspace-section" aria-labelledby="skillsHeading">
+          <div class="section-head">
+            <div>
+              <small class="section-kicker">COMPETENCY MATRIX · REPLICATED FROM MODERNDATAENGINEER.UK</small>
+              <h2 id="skillsHeading">Skills &amp; architecture stack</h2>
+              <p class="section-desc">Six core lakehouse engineering pillars aligned to modern Azure, Databricks, and Microsoft Fabric delivery. Click any domain or skill to filter.</p>
+            </div>
+            <div class="skill-search-wrap">
+              <input id="skillFilter" type="search" aria-label="Filter skills" placeholder="Filter skills (Delta, Photon, Fabric)…">
+            </div>
+          </div>
+          <div id="skillsGrid" class="skills-grid"></div>
+        </section>
+
+        <section id="work" class="workspace-section" aria-labelledby="workHeading">
+          <div class="section-head">
+            <div>
+              <small class="section-kicker">01 / SELECTED WORK</small>
+              <h2 id="workHeading">Engineering projects</h2>
+              <p class="section-desc">Explore a design decision, its failure modes, and the local verification test behind it. All examples use synthetic fixtures.</p>
+            </div>
+          </div>
+          <div class="filter-deck">
+            <div id="filters" class="filter-pills" role="group" aria-label="Project categories"></div>
+          </div>
+          <div id="cards" class="cards-grid"></div>
+          <div class="section-actions">
+            <button id="more" type="button" class="outline">Show all 8 projects ↓</button>
+          </div>
+        </section>
+
+        <section id="lab" class="workspace-section" aria-labelledby="labHeading">
+          <div class="section-head">
+            <div>
+              <small class="section-kicker">02 / INTERACTIVE LAB</small>
+              <h2 id="labHeading">Size a Spark workload</h2>
+              <p class="section-desc">Change one assumption at a time. These calculations model ideal capacity and do not predict production runtime.</p>
+            </div>
+          </div>
+          <div class="lab-shell">
+            <div class="lab-controls">
+              <div id="models" class="filter-pills" role="group" aria-label="Sizing models"></div>
+              <div id="fields" class="fields-grid"></div>
+            </div>
+            <aside class="lab-output" aria-live="polite" id="answer"></aside>
+          </div>
+          <details class="code-disclosure">
+            <summary>Inspect 15 PySpark exercises <span class="mono-dim">labs/spark_trials.py</span></summary>
+            <p class="disclosure-note">These are unexecuted synthetic exercises. Use a disposable Spark session and inspect the physical plans before drawing performance conclusions.</p>
+            <pre id="trials"></pre>
+          </details>
+        </section>
+
+        <section id="operations" class="workspace-section" aria-labelledby="opsHeading">
+          <div class="section-head">
+            <div>
+              <small class="section-kicker">03 / OPERATIONS</small>
+              <h2 id="opsHeading">Production troubleshooting</h2>
+              <p class="section-desc">Thirty practice scenarios. Search by symptom (<kbd class="kbd-chip">/</kbd> to focus) or filter by technology.</p>
+            </div>
+          </div>
+          <div class="filter-deck ops-filter-bar">
+            <input id="search" aria-label="Search incidents" type="search" placeholder="Search skew, spill, rollback… (Press /)">
+            <select id="category" aria-label="Technology"><option value="">All technologies</option></select>
+          </div>
+          <div id="list" class="incident-list"></div>
+          <div class="section-actions">
+            <button id="expand" type="button" class="outline">Show all scenarios</button>
+          </div>
+        </section>
+
+        <section id="career" class="workspace-section" aria-labelledby="careerHeading">
+          <div class="section-head">
+            <div>
+              <small class="section-kicker">04 / EXPERIENCE</small>
+              <h2 id="careerHeading">Career history</h2>
+              <p class="section-desc">Verified delivery track record across regulated banking platforms, Azure lakehouses, and enterprise BI.</p>
+            </div>
+          </div>
+          <div id="jobs" class="jobs-timeline"></div>
+        </section>
+
+        <section id="resume" class="workspace-section" aria-labelledby="resumeHeading">
+          <div class="section-head">
+            <div>
+              <small class="section-kicker">05 / RÉSUMÉS</small>
+              <h2 id="resumeHeading">Choose a role</h2>
+              <p class="section-desc">Each edition uses the same employment history. The emphasis and featured synthetic case study change with the target role.</p>
+            </div>
+          </div>
+          <div class="resume-controls">
+            <label class="select-label">Résumé edition <select id="roles"></select></label>
+          </div>
+          <div class="role" id="brief"></div>
+        </section>
+
+        <section id="ecosystem" class="workspace-section" aria-labelledby="ecoHeading">
+          <div class="section-head">
+            <div>
+              <small class="section-kicker">06 / ECOSYSTEM &amp; CONTACT</small>
+              <h2 id="ecoHeading">Modern Data Engineer reference ecosystem</h2>
+              <p class="section-desc">Companion study portal, open-source engineering handbook, and direct links.</p>
+            </div>
+          </div>
+          <div id="ecosystemGrid" class="ecosystem-grid"></div>
+          <div id="contact" class="contact-strip">
+            <div>
+              <h3>Let’s talk about data platforms.</h3>
+              <p class="section-desc">Direct channels for engineering leadership, architecture reviews, and lakehouse roles.</p>
+            </div>
+            <div id="links" class="buttons"></div>
+          </div>
+        </section>
+
+        <footer class="workspace-footer">
+          <span>Santosh Jammi · Senior Data Engineer</span>
+          <span class="mono-dim">Static single-file build · All lab outputs use synthetic fixtures</span>
+        </footer>
+      </div>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Quick mobile navigation">
+      <a href="#top">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Projects</a>
+      <a href="#lab">Lab</a>
+      <a href="#resume">Résumé</a>
+    </nav>
+
+    <button id="backToTop" class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+  </div>
+</div>
+
+<dialog id="detail" closedby="any" aria-labelledby="caseTitle">
+  <div class="dialog-bar">
+    <span class="mono-tag">CASE STUDY · LOCAL SYNTHETIC FIXTURE</span>
+    <button id="close" class="icon-btn" type="button" aria-label="Close project">×</button>
+  </div>
+  <article id="study"></article>
+</dialog>
+
+<dialog id="cmdk" class="cmdk-dialog" closedby="any" aria-label="Command palette">
+  <div class="cmdk-head">
+    <input id="cmdkInput" type="search" aria-label="Search projects, incidents, skills, and résumés" placeholder="Jump to project, incident, skill, or résumé…">
+    <button id="cmdkClose" class="icon-btn" type="button" aria-label="Close search">×</button>
+  </div>
+  <div id="cmdkResults" class="cmdk-results" role="listbox"></div>
+  <div class="cmdk-foot">
+    <span><kbd class="kbd-chip">↵</kbd> Open</span>
+    <span><kbd class="kbd-chip">Esc</kbd> Close</span>
+    <span class="mono-dim">Local instant index</span>
+  </div>
+</dialog>
+
+<script>const data=DATA_HERE;
+JS_HERE</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+{
+  "name": "Santosh Jammi",
+  "identity": "Senior Data Engineer",
+  "location": "Hyderabad, India",
+  "summary": "I build Azure data platforms for banking teams, from the first change event to a reconciled report. My work spans Databricks, Microsoft Fabric and controlled releases with Azure DevOps.",
+  "siteUrl": "https://santosh-jammi-portfolio.pages.dev/",
+  "pagesUrl": "https://santoshjammi29.github.io/SantoshJammiProfile/",
+  "github": "https://github.com/santoshjammi29",
+  "linkedin": "https://www.linkedin.com/in/santoshjammi29/",
+  "writing": "https://moderndataengineer.uk/",
+  "history": [
+    [
+      "Tata Consultancy Services",
+      "04/2022 – present",
+      "Senior Data Engineer",
+      "Led technical coordination for a Netherlands banking production cutover across product owners, architects, and offshore engineering teams. Designed Azure Databricks and Medallion pipelines with ordered CDC/Delta MERGE processing and controlled Azure DevOps releases across Dev, QA, UAT, and Production."
+    ],
+    [
+      "Larsen & Toubro Infotech Limited",
+      "04/2021 – 04/2022",
+      "Senior Data Engineer",
+      "Re-architected Azure Data Factory ingestion pipelines to eliminate small-file overhead across lakehouse storage, and redesigned Power BI semantic models with aggregation tables for faster executive reporting."
+    ],
+    [
+      "Infosys Limited",
+      "12/2017 – 04/2021",
+      "System Engineer to Technology Analyst",
+      "Promoted twice from System Engineer to Technology Analyst; engineered SQL/ETL data quality checks, reconciliation controls, and enterprise reporting workflows."
+    ]
+  ],
+  "education": {
+    "id": "btech",
+    "organization": "Raghu Engineering College",
+    "location": "Visakhapatnam, India",
+    "dates": "08/2013 – 05/2017",
+    "qualification": "B.Tech — Electrical & Electronics Engineering (70%)",
+    "source": "Career profile",
+    "public": true
+  },
+  "languages": [
+    "English (Duolingo 140/160)",
+    "Hindi"
+  ],
+  "certifications": [
+    [
+      "Microsoft Certified: Fabric Analytics Engineer Associate",
+      "DP-600"
+    ],
+    [
+      "Microsoft Certified: Azure Data Engineer Associate",
+      "DP-203"
+    ],
+    [
+      "Microsoft Certified: Power BI Data Analyst Associate",
+      "PL-300"
+    ],
+    [
+      "Microsoft Certified: Azure AI Fundamentals",
+      "AI-900"
+    ],
+    [
+      "Microsoft Certified: Azure Data Fundamentals",
+      "DP-900"
+    ],
+    [
+      "Microsoft Certified: Azure Fundamentals",
+      "AZ-900"
+    ]
+  ],
+  "summaryBullets": [
+    "Strategic Lead Data Engineer with 8+ years of experience and a proven 5-year track record leading high-performance engineering teams and direct stakeholder engagements.",
+    "Expert in designing scalable Lakehouse architectures on Microsoft Azure, Databricks, and Microsoft Fabric, bridging business objectives with governed technical delivery.",
+    "Specializes in Cloud FinOps, reducing operational costs and latency through compute optimization (DIUs, cluster parallelism, Delta tuning) and SLA governance.",
+    "Deep domain expertise in the EU BFSI sector, ensuring strict GDPR/data sovereignty compliance while delivering 99.9% platform reliability."
+  ],
+  "experience": [
+    {
+      "org": "Tata Consultancy Services",
+      "role": "Senior Data Engineer",
+      "dates": "04/2022 – present",
+      "location": "Hyderabad, India",
+      "bullets": [
+        [
+          "Onsite Leadership",
+          "Primary technical point of contact for Product Owners and Architects during a Netherlands production cutover; facilitated requirement discovery, managed offshore delivery of 5+ engineers, and ensured zero schedule slippage."
+        ],
+        [
+          "Lakehouse & Idempotency",
+          "Designed a robust Medallion Architecture (Bronze/Silver/Gold) managing 5TB+ data, implementing idempotent ETL/Delta MERGE patterns and strict integrity constraints for 100% consistency."
+        ],
+        [
+          "Cloud FinOps",
+          "Led compute optimization (DIUs, parallelism) and resolved Integration Runtime bottlenecks, reducing data pipeline latency by 40% and delivering recurring cloud cost savings."
+        ],
+        [
+          "Fabric & Power BI",
+          "Architected resilient Microsoft Fabric semantic models using Direct Lake over OneLake, eliminating scheduled refresh failures and ensuring high availability for C-level dashboards."
+        ],
+        [
+          "DevOps & Schema Evolution",
+          "Automated CI/CD via Azure DevOps YAML across Dev, QA, UAT, and Production with approval gates, rollback strategies, and controlled schema evolution."
+        ]
+      ]
+    },
+    {
+      "org": "Larsen & Toubro Infotech Limited",
+      "role": "Senior Data Engineer",
+      "dates": "04/2021 – 04/2022",
+      "location": "Bengaluru, India",
+      "bullets": [
+        [
+          "ETL Performance",
+          "Re-engineered legacy pipelines using Azure Data Factory; resolved small-file overhead and cut query execution times by 40%."
+        ],
+        [
+          "Reporting",
+          "Redesigned Power BI semantic models with aggregation tables, improving report load speeds by 25% for high-availability executive dashboards."
+        ]
+      ]
+    },
+    {
+      "org": "Infosys Limited",
+      "subroles": [
+        {
+          "role": "Technology Analyst",
+          "dates": "01/2021 – 04/2021",
+          "location": "Hyderabad, India",
+          "bullets": [
+            [
+              "Data Quality",
+              "Improved data model accuracy by 20% via automated data cleansing and validation frameworks."
+            ],
+            [
+              "Security",
+              "Integrated Power BI with SaaS applications, implementing Row-Level Security (RLS) for sensitive financial data."
+            ]
+          ]
+        },
+        {
+          "role": "Senior System Engineer",
+          "dates": "01/2020 – 01/2021",
+          "location": "Hyderabad, India",
+          "bullets": [
+            [
+              "Data Products",
+              "Collaborated with cross-functional teams to deliver high-impact data products using SQL Server and Azure services for large-scale processing."
+            ],
+            [
+              "Query Tuning",
+              "Increased data processing efficiency by 15% through advanced T-SQL query tuning and performance optimization."
+            ]
+          ]
+        },
+        {
+          "role": "System Engineer",
+          "dates": "12/2017 – 01/2020",
+          "location": "Hyderabad, India",
+          "bullets": [
+            [
+              "BI Governance",
+              "Implemented robust data security via RLS and role-based access controls in Power BI, managing end-to-end reporting lifecycles from modeling to deployment."
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "lakehouse",
+      "title": "Unified Lakehouse & Open Formats",
+      "accent": "blue",
+      "refPath": "/concepts",
+      "refLabel": "Lakehouse Concepts",
+      "items": [
+        "Medallion Architecture",
+        "Delta Lake 3.x",
+        "Liquid Clustering",
+        "Deletion Vectors",
+        "Change Data Feed (CDF)",
+        "Apache Iceberg & UniForm",
+        "Microsoft Fabric OneLake",
+        "Direct Lake Mode"
+      ]
+    },
+    {
+      "id": "compute",
+      "title": "Distributed Compute & Spark Internals",
+      "accent": "cyan",
+      "refPath": "/code-practice",
+      "refLabel": "PySpark & SQL Drills",
+      "items": [
+        "Apache Spark 3.5+ / 4.0",
+        "PySpark & Spark SQL",
+        "Databricks Photon",
+        "Adaptive Query Execution (AQE)",
+        "Skew & Spill Triage",
+        "Catalyst & Tungsten",
+        "Idempotent MERGE INTO",
+        "SCD Type 2"
+      ]
+    },
+    {
+      "id": "azure",
+      "title": "Azure & Real-Time Streaming",
+      "accent": "sky",
+      "refPath": "/architecture",
+      "refLabel": "Architecture Scenarios",
+      "items": [
+        "Azure Data Factory (ADF)",
+        "Azure Databricks",
+        "ADLS Gen2",
+        "Azure Event Hubs",
+        "Spark Structured Streaming",
+        "Auto Loader (cloudFiles)",
+        "RocksDB State Store",
+        "Private Endpoints & Key Vault"
+      ]
+    },
+    {
+      "id": "dataops",
+      "title": "DataOps, CI/CD & Governance",
+      "accent": "emerald",
+      "refPath": "/dataops",
+      "refLabel": "DataOps & SDLC",
+      "items": [
+        "Azure DevOps YAML",
+        "Databricks Asset Bundles (DABs)",
+        "Unity Catalog 3-Level",
+        "Microsoft Purview",
+        "Row & Column Security (RLS/CLS)",
+        "Immutable Artifact Promotion",
+        "Data Reconciliation",
+        "Cutover & Rollback Planning"
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics, Modeling & SQL",
+      "accent": "purple",
+      "refPath": "/guided-learning",
+      "refLabel": "Guided Tracks",
+      "items": [
+        "ANSI SQL & Windows",
+        "Kimball Star Schema",
+        "Semantic Models & Grain",
+        "Power BI Aggregations",
+        "dbt Core",
+        "SQL Server & T-SQL",
+        "DuckDB",
+        "Data Contracts"
+      ]
+    },
+    {
+      "id": "finops",
+      "title": "Cloud FinOps & AI Data Prep",
+      "accent": "amber",
+      "refPath": "/stages",
+      "refLabel": "Mastery Stages",
+      "items": [
+        "Databricks DBU Tuning",
+        "Fabric CU Guardrails",
+        "System Tables Attribution",
+        "Unit Cost per Delivery",
+        "RAG Data Preparation",
+        "Metadata & Tenant Filtering",
+        "Retrieval Evaluation",
+        "Schema Evolution"
+      ]
+    }
+  ],
+  "ecosystem": [
+    {
+      "title": "Modern Data Engineer Hub",
+      "badge": "12,257 items",
+      "accent": "blue",
+      "url": "https://moderndataengineer.uk/",
+      "description": "Structured study workspace with 927 concepts, 7,147 Q&As, 3,311 architecture scenarios, 419 code drills, and 74 whiteboards."
+    },
+    {
+      "title": "Data Engineering Handbook",
+      "badge": "6 core tracks",
+      "accent": "emerald",
+      "url": "https://github.com/santoshjammi29/data-engineering-handbook",
+      "description": "Public monorepo covering Databricks, PySpark, SQL/dbt, Data System Design, DataOps/Security, and Python Full-Stack."
+    },
+    {
+      "title": "Architecture Scenarios & Whiteboards",
+      "badge": "3,311 scenarios",
+      "accent": "purple",
+      "url": "https://moderndataengineer.uk/architecture",
+      "description": "Production trade-offs across Medallion lakehouses, streaming backpressure, Unity Catalog governance, and FinOps."
+    },
+    {
+      "title": "DataOps & SDLC Playbook",
+      "badge": "152 controls",
+      "accent": "amber",
+      "url": "https://moderndataengineer.uk/dataops",
+      "description": "Release gates, secret management, CI/CD promotion checks, and incident response runbooks for regulated delivery."
+    }
+  ],
+  "roles": [
+    [
+      "general",
+      "Engineering overview",
+      "Reliable banking data platforms, governed analytics and release engineering.",
+      0
+    ],
+    [
+      "senior-data-engineer",
+      "Senior Data Engineer",
+      "Designing incremental pipelines that survive late events, corrections and repeated deliveries.",
+      0
+    ],
+    [
+      "devops-engineer",
+      "DataOps & DevOps Engineer",
+      "Controlled Azure DevOps promotions, environment configuration and database change safety.",
+      2
+    ],
+    [
+      "databricks-engineer",
+      "Databricks Engineer",
+      "Spark execution plans, skew diagnosis and reliable Delta Lake updates.",
+      1
+    ],
+    [
+      "ai-data-engineer",
+      "AI Data Engineer",
+      "Governed data preparation and evaluation of retrieval quality using synthetic fixtures.",
+      6
+    ],
+    [
+      "azure-data-engineer",
+      "Azure Data Engineer",
+      "Azure Data Factory orchestration, incremental ingestion and production recovery.",
+      3
+    ],
+    [
+      "data-platform-engineer",
+      "Data Platform Engineer",
+      "Shared pipelines, service ownership, workload isolation and data reliability.",
+      4
+    ],
+    [
+      "analytics-engineer",
+      "Fabric Analytics Engineer",
+      "Microsoft Fabric analytics, semantic model grain and Power BI performance.",
+      5
+    ],
+    [
+      "data-architect",
+      "Technical Data Architect",
+      "Architecture decisions for lakehouse design, integration and regulated delivery.",
+      7
+    ]
+  ]
+}

@@ -1,0 +1,71 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build and verify static site
+        run: |
+          python3 -m pip install reportlab
+          python3 labs/run.py
+          python3 build.py
+          python3 -m unittest discover -s tests -v
+          git diff --check
+          npm install --no-save --ignore-scripts happy-dom@21.0.4
+          node tests/site.mjs
+      - name: Stage public artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site/resume
+          cp index.html _site/index.html
+          cp resume/*.pdf _site/resume/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy approved artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Smoke-test deployed site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          base="${PAGE_URL%/}"
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "$base/" -o /tmp/portfolio-home.html
+          grep -q 'Santosh Jammi' /tmp/portfolio-home.html
+          curl --fail --silent --show-error --retry 3 "$base/resume/general.pdf" -o /tmp/portfolio-resume.pdf
+          test "$(head -c 5 /tmp/portfolio-resume.pdf)" = '%PDF-'

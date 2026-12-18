@@ -1,0 +1,10 @@
+title = "SantoshJammiProfile Gitleaks Security Profile"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlisted test fixtures and example placeholders"
+paths = [
+    '''tests/.*''',
+]
