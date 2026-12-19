@@ -2,7 +2,7 @@
   "name": "Santosh Jammi",
   "identity": "Senior Data Engineer",
   "location": "Hyderabad, India",
-  "summary": "I build Azure data platforms for banking teams, from the first change event to a reconciled report. My work spans Databricks, Microsoft Fabric and controlled releases with Azure DevOps.",
+  "summary": "I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, controlled CI/CD, and AI-ready data foundations.",
   "siteUrl": "https://santosh-jammi-portfolio.pages.dev/",
   "pagesUrl": "https://santoshjammi29.github.io/SantoshJammiProfile/",
   "github": "https://github.com/santoshjammi29",
@@ -68,10 +68,10 @@
     ]
   ],
   "summaryBullets": [
-    "Strategic Lead Data Engineer with 8+ years of experience and a proven 5-year track record leading high-performance engineering teams and direct stakeholder engagements.",
-    "Expert in designing scalable Lakehouse architectures on Microsoft Azure, Databricks, and Microsoft Fabric, bridging business objectives with governed technical delivery.",
-    "Specializes in Cloud FinOps, reducing operational costs and latency through compute optimization (DIUs, cluster parallelism, Delta tuning) and SLA governance.",
-    "Deep domain expertise in the EU BFSI sector, ensuring strict GDPR/data sovereignty compliance while delivering 99.9% platform reliability."
+    "Lead Data & Platform Engineer with 8+ years in regulated EU banking (BFSI), owning end-to-end delivery from stakeholder discovery through zero-slippage production cutovers.",
+    "Architects reliable 5TB+ Lakehouse platforms on Azure, Databricks, and Microsoft Fabric—ordered CDC, idempotent Delta MERGE, Unity Catalog governance, and Direct Lake analytics.",
+    "Drives Cloud FinOps and compute optimization (ADF DIUs, cluster parallelism, small-file elimination), cutting pipeline latency by 40% with recurring cloud savings.",
+    "Applies lineage, deduplication, deletion propagation, and GDPR controls across analytics and AI/RAG-ready data foundations at 99.9% platform reliability."
   ],
   "experience": [
     {
@@ -303,19 +303,19 @@
     [
       "general",
       "Engineering overview",
-      "Reliable banking data platforms, governed analytics and release engineering.",
+      "End-to-end regulated banking data platforms: Lakehouse reliability, FinOps, controlled releases, and AI-ready data governance.",
       0
     ],
     [
       "senior-data-engineer",
       "Senior Data Engineer",
-      "Designing incremental pipelines that survive late events, corrections and repeated deliveries.",
+      "Production-grade incremental pipelines built to survive late events, deletes, retries, and schema drift without silent data loss.",
       0
     ],
     [
       "devops-engineer",
       "DataOps & DevOps Engineer",
-      "Controlled Azure DevOps promotions, environment configuration and database change safety.",
+      "Immutable Azure DevOps YAML promotions, environment isolation, Key Vault secrets, schema compatibility gates, and rollback safety.",
       2
     ],
     [
@@ -333,19 +333,19 @@
     [
       "azure-data-engineer",
       "Azure Data Engineer",
-      "Azure Data Factory orchestration, incremental ingestion and production recovery.",
+      "High-throughput ADLS Gen2 and ADF orchestration, DIU/IR tuning, Auto Loader ingestion, and fault-tolerant production recovery.",
       3
     ],
     [
       "data-platform-engineer",
       "Data Platform Engineer",
-      "Shared pipelines, service ownership, workload isolation and data reliability.",
+      "Reusable ingestion frameworks, multi-team platform contracts, workload isolation, observability, and SLA-backed operational ownership.",
       4
     ],
     [
       "analytics-engineer",
       "Fabric Analytics Engineer",
-      "Microsoft Fabric analytics, semantic model grain and Power BI performance.",
+      "Microsoft Fabric OneLake and Direct Lake semantic models, exact-grain Kimball modeling, aggregation tuning, and governed Power BI delivery.",
       5
     ],
     [

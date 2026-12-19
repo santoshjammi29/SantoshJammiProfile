@@ -5,7 +5,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-santoshjammi29-0a66c2?style=for-the-badge)](https://www.linkedin.com/in/santoshjammi29/)
 [![Modern Data Engineer](https://img.shields.io/badge/Handbook-moderndataengineer.uk-334155?style=for-the-badge)](https://moderndataengineer.uk/)
 
-I build Azure data platforms for banking teams, from the first change event to a reconciled report. My work spans Databricks, Microsoft Fabric and controlled releases with Azure DevOps. **8+ years** delivering regulated banking data platforms, lakehouse migrations, and production cutovers across Azure, Databricks, and Microsoft Fabric.
+I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, controlled CI/CD, and AI-ready data foundations. **8+ years** delivering regulated banking data platforms, lakehouse migrations, and production cutovers across Azure, Databricks, and Microsoft Fabric.
 
 > **Quick links:** [Live Interactive Portfolio](https://santoshjammi29.github.io/SantoshJammiProfile/) · [General Résumé (PDF)](resume/general.pdf) · [LinkedIn](https://www.linkedin.com/in/santoshjammi29/) · [Engineering Handbook](https://moderndataengineer.uk/) · [Career Hub](https://santosh-jammi-portfolio.pages.dev/)
 
@@ -17,14 +17,14 @@ Every résumé below is a deterministic, 2-page executive A4 PDF tailored to a s
 
 | Target Role | Core Focus | Résumé | Paired Case Study |
 | :--- | :--- | :---: | :--- |
-| **Engineering overview** | Reliable banking data platforms, governed analytics and release engineering. | [PDF](resume/general.pdf) | [Replaying a payment feed](docs/01.md) |
-| **Senior Data Engineer** | Designing incremental pipelines that survive late events, corrections and repeated deliveries. | [PDF](resume/senior-data-engineer.pdf) | [Replaying a payment feed](docs/01.md) |
-| **DataOps & DevOps Engineer** | Controlled Azure DevOps promotions, environment configuration and database change safety. | [PDF](resume/devops-engineer.pdf) | [Promoting one release safely](docs/03.md) |
+| **Engineering overview** | End-to-end regulated banking data platforms: Lakehouse reliability, FinOps, controlled releases, and AI-ready data governance. | [PDF](resume/general.pdf) | [Replaying a payment feed](docs/01.md) |
+| **Senior Data Engineer** | Production-grade incremental pipelines built to survive late events, deletes, retries, and schema drift without silent data loss. | [PDF](resume/senior-data-engineer.pdf) | [Replaying a payment feed](docs/01.md) |
+| **DataOps & DevOps Engineer** | Immutable Azure DevOps YAML promotions, environment isolation, Key Vault secrets, schema compatibility gates, and rollback safety. | [PDF](resume/devops-engineer.pdf) | [Promoting one release safely](docs/03.md) |
 | **Databricks Engineer** | Spark 3.5+ execution tuning, skew diagnosis, Delta Lake 3.x (Liquid Clustering, CDF, MERGE) and cost-aware production pipelines. | [PDF](resume/databricks-engineer.pdf) | [Finding the slowest Spark task](docs/02.md) |
 | **AI Data Engineer** | Enterprise data foundations for AI/RAG: governed ingestion, tenant-isolated metadata filtering, incremental CDC updates, and retrieval evaluation. | [PDF](resume/ai-data-engineer.pdf) | [Filtering a retrieval corpus](docs/07.md) |
-| **Azure Data Engineer** | Azure Data Factory orchestration, incremental ingestion and production recovery. | [PDF](resume/azure-data-engineer.pdf) | [Catching up after a traffic spike](docs/04.md) |
-| **Data Platform Engineer** | Shared pipelines, service ownership, workload isolation and data reliability. | [PDF](resume/data-platform-engineer.pdf) | [Detecting a missing delivery](docs/05.md) |
-| **Fabric Analytics Engineer** | Microsoft Fabric analytics, semantic model grain and Power BI performance. | [PDF](resume/analytics-engineer.pdf) | [Fixing an inflated sales metric](docs/06.md) |
+| **Azure Data Engineer** | High-throughput ADLS Gen2 and ADF orchestration, DIU/IR tuning, Auto Loader ingestion, and fault-tolerant production recovery. | [PDF](resume/azure-data-engineer.pdf) | [Catching up after a traffic spike](docs/04.md) |
+| **Data Platform Engineer** | Reusable ingestion frameworks, multi-team platform contracts, workload isolation, observability, and SLA-backed operational ownership. | [PDF](resume/data-platform-engineer.pdf) | [Detecting a missing delivery](docs/05.md) |
+| **Fabric Analytics Engineer** | Microsoft Fabric OneLake and Direct Lake semantic models, exact-grain Kimball modeling, aggregation tuning, and governed Power BI delivery. | [PDF](resume/analytics-engineer.pdf) | [Fixing an inflated sales metric](docs/06.md) |
 | **Technical Data Architect** | Customer-facing architecture from discovery to production cutover: lakehouse design, ambiguous requirement scoping, integration trade-offs, and regulated delivery. | [PDF](resume/data-architect.pdf) | [Pricing a successful delivery](docs/08.md) |
 
 ---
