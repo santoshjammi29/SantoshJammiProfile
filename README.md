@@ -20,12 +20,12 @@ Every résumé below is a deterministic, 2-page executive A4 PDF tailored to a s
 | **Engineering overview** | Reliable banking data platforms, governed analytics and release engineering. | [PDF](resume/general.pdf) | [Replaying a payment feed](docs/01.md) |
 | **Senior Data Engineer** | Designing incremental pipelines that survive late events, corrections and repeated deliveries. | [PDF](resume/senior-data-engineer.pdf) | [Replaying a payment feed](docs/01.md) |
 | **DataOps & DevOps Engineer** | Controlled Azure DevOps promotions, environment configuration and database change safety. | [PDF](resume/devops-engineer.pdf) | [Promoting one release safely](docs/03.md) |
-| **Databricks Engineer** | Spark execution plans, skew diagnosis and reliable Delta Lake updates. | [PDF](resume/databricks-engineer.pdf) | [Finding the slowest Spark task](docs/02.md) |
-| **AI Data Engineer** | Governed data preparation and evaluation of retrieval quality using synthetic fixtures. | [PDF](resume/ai-data-engineer.pdf) | [Filtering a retrieval corpus](docs/07.md) |
+| **Databricks Engineer** | Spark 3.5+ execution tuning, skew diagnosis, Delta Lake 3.x (Liquid Clustering, CDF, MERGE) and cost-aware production pipelines. | [PDF](resume/databricks-engineer.pdf) | [Finding the slowest Spark task](docs/02.md) |
+| **AI Data Engineer** | Enterprise data foundations for AI/RAG: governed ingestion, tenant-isolated metadata filtering, incremental CDC updates, and retrieval evaluation. | [PDF](resume/ai-data-engineer.pdf) | [Filtering a retrieval corpus](docs/07.md) |
 | **Azure Data Engineer** | Azure Data Factory orchestration, incremental ingestion and production recovery. | [PDF](resume/azure-data-engineer.pdf) | [Catching up after a traffic spike](docs/04.md) |
 | **Data Platform Engineer** | Shared pipelines, service ownership, workload isolation and data reliability. | [PDF](resume/data-platform-engineer.pdf) | [Detecting a missing delivery](docs/05.md) |
 | **Fabric Analytics Engineer** | Microsoft Fabric analytics, semantic model grain and Power BI performance. | [PDF](resume/analytics-engineer.pdf) | [Fixing an inflated sales metric](docs/06.md) |
-| **Technical Data Architect** | Architecture decisions for lakehouse design, integration and regulated delivery. | [PDF](resume/data-architect.pdf) | [Pricing a successful delivery](docs/08.md) |
+| **Technical Data Architect** | Customer-facing architecture from discovery to production cutover: lakehouse design, ambiguous requirement scoping, integration trade-offs, and regulated delivery. | [PDF](resume/data-architect.pdf) | [Pricing a successful delivery](docs/08.md) |
 
 ---
 

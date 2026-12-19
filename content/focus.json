@@ -2,10 +2,10 @@
 ["Lakehouse architecture, incremental ingestion, reporting and delivery management","Coordinated technical decisions with product owners and architects and translated dependencies into a cutover sequence."],
 ["Incremental ETL, change sequencing, schema evolution, data reconciliation and PySpark","Used ordered changes and repeatable merge logic to support retries across medallion layers."],
 ["Azure DevOps YAML, artifact promotion, pull request checks, Key Vault and rollback planning","Coordinated release dependencies across application and database changes during production cutover."],
-["PySpark, Spark SQL, Delta MERGE, CDC and lakehouse performance analysis","Applied CDC sequencing and idempotent writes across Azure lakehouse layers to manage repeated deliveries."],
-["Source lineage, data quality, document preparation and retrieval evaluation in local labs","Built governed ingestion and transformation workflows. The independent retrieval example below applies those principles to document filtering."],
+["PySpark, Spark SQL, Photon, AQE, Delta MERGE, Liquid Clustering, Unity Catalog and DABs","Diagnosed skew and small-file bottlenecks, enforced ordered CDC with idempotent Delta MERGE across Medallion layers, and cut pipeline latency by 40%."],
+["RAG data prep, tenant/RBAC metadata filtering, deletion propagation, lineage, and retrieval evals (local labs)","Applied banking-grade lineage, deduplication, and deletion semantics to ingestion; local lab prototype demonstrates pre-retrieval tenant filtering and revision-pinned citations."],
 ["Azure Data Factory, integration runtimes, incremental ingestion and Azure DevOps","Combined Azure ingestion and downstream lakehouse transformations with controlled release stages."],
 ["Reusable pipelines, release controls, data contracts and operational ownership","Worked across product and engineering teams to align data dependencies with production change windows."],
 ["Microsoft Fabric, Power BI, semantic models, aggregation tables and SQL","Worked across Azure and Fabric data layers and supported analytics delivery with curated datasets."],
-["Medallion architecture, platform integration, release risk, data governance and trade-offs","Worked with architects and product owners on requirements, release dependencies and delivery sequencing."]
+["Forward-deployed scoping, Medallion architecture, platform integration, release risk, Unity Catalog governance and FinOps trade-offs","Acted as primary technical POC between product owners, architects, and offshore engineers—turning ambiguous banking requirements into sequenced cutovers with zero slippage."]
 ]

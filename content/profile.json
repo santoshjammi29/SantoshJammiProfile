@@ -321,13 +321,13 @@
     [
       "databricks-engineer",
       "Databricks Engineer",
-      "Spark execution plans, skew diagnosis and reliable Delta Lake updates.",
+      "Spark 3.5+ execution tuning, skew diagnosis, Delta Lake 3.x (Liquid Clustering, CDF, MERGE) and cost-aware production pipelines.",
       1
     ],
     [
       "ai-data-engineer",
       "AI Data Engineer",
-      "Governed data preparation and evaluation of retrieval quality using synthetic fixtures.",
+      "Enterprise data foundations for AI/RAG: governed ingestion, tenant-isolated metadata filtering, incremental CDC updates, and retrieval evaluation.",
       6
     ],
     [
@@ -351,7 +351,7 @@
     [
       "data-architect",
       "Technical Data Architect",
-      "Architecture decisions for lakehouse design, integration and regulated delivery.",
+      "Customer-facing architecture from discovery to production cutover: lakehouse design, ambiguous requirement scoping, integration trade-offs, and regulated delivery.",
       7
     ]
   ]
