@@ -2,7 +2,7 @@
   "name": "Santosh Jammi",
   "identity": "Senior Data Engineer",
   "location": "Hyderabad, India",
-  "summary": "I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, controlled CI/CD, and AI-ready data foundations.",
+  "summary": "I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, controlled CI/CD, intermediate AI literacy, and foundational forward-deployed engineering (FDE).",
   "siteUrl": "https://santosh-jammi-portfolio.pages.dev/",
   "pagesUrl": "https://santoshjammi29.github.io/SantoshJammiProfile/",
   "github": "https://github.com/santoshjammi29",
@@ -71,7 +71,7 @@
     "Lead Data & Platform Engineer with 8+ years in regulated EU banking (BFSI), owning end-to-end delivery from stakeholder discovery through zero-slippage production cutovers.",
     "Architects reliable 5TB+ Lakehouse platforms on Azure, Databricks, and Microsoft Fabric—ordered CDC, idempotent Delta MERGE, Unity Catalog governance, and Direct Lake analytics.",
     "Drives Cloud FinOps and compute optimization (ADF DIUs, cluster parallelism, small-file elimination), cutting pipeline latency by 40% with recurring cloud savings.",
-    "Applies lineage, deduplication, deletion propagation, and GDPR controls across analytics and AI/RAG-ready data foundations at 99.9% platform reliability."
+    "Brings intermediate AI literacy (RAG data prep, metadata/tenant filtering, retrieval evals, AI-900) and beginner FDE foundations (scoping, rapid vertical slices, cutover coordination)."
   ],
   "experience": [
     {
@@ -253,19 +253,19 @@
     },
     {
       "id": "finops",
-      "title": "Cloud FinOps & AI Data Prep",
+      "title": "AI Literacy, FDE Foundations & FinOps",
       "accent": "amber",
       "refPath": "/stages",
       "refLabel": "Mastery Stages",
       "items": [
+        "AI Literacy (Intermediate)",
+        "RAG Data Prep & Evals",
+        "Tenant & Metadata Filtering",
+        "Agentic & Prompt Workflows",
+        "FDE Foundations (Beginner)",
+        "Customer Scoping & Cutover",
         "Databricks DBU Tuning",
-        "Fabric CU Guardrails",
-        "System Tables Attribution",
-        "Unit Cost per Delivery",
-        "RAG Data Preparation",
-        "Metadata & Tenant Filtering",
-        "Retrieval Evaluation",
-        "Schema Evolution"
+        "Fabric CU & Unit Cost"
       ]
     }
   ],

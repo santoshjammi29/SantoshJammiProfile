@@ -5,7 +5,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-santoshjammi29-0a66c2?style=for-the-badge)](https://www.linkedin.com/in/santoshjammi29/)
 [![Modern Data Engineer](https://img.shields.io/badge/Handbook-moderndataengineer.uk-334155?style=for-the-badge)](https://moderndataengineer.uk/)
 
-I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, controlled CI/CD, and AI-ready data foundations. **8+ years** delivering regulated banking data platforms, lakehouse migrations, and production cutovers across Azure, Databricks, and Microsoft Fabric.
+I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, controlled CI/CD, intermediate AI literacy, and foundational forward-deployed engineering (FDE). **8+ years** delivering regulated banking data platforms, lakehouse migrations, and production cutovers across Azure, Databricks, and Microsoft Fabric.
 
 > **Quick links:** [Live Interactive Portfolio](https://santoshjammi29.github.io/SantoshJammiProfile/) · [General Résumé (PDF)](resume/general.pdf) · [LinkedIn](https://www.linkedin.com/in/santoshjammi29/) · [Engineering Handbook](https://moderndataengineer.uk/) · [Career Hub](https://santosh-jammi-portfolio.pages.dev/)
 
@@ -38,7 +38,7 @@ Every résumé below is a deterministic, 2-page executive A4 PDF tailored to a s
 | **Azure & Real-Time Streaming** | Azure Data Factory (ADF), Azure Databricks, ADLS Gen2, Azure Event Hubs, Spark Structured Streaming, Auto Loader (cloudFiles), RocksDB State Store, Private Endpoints & Key Vault | [Architecture Scenarios](https://moderndataengineer.uk/architecture) |
 | **DataOps, CI/CD & Governance** | Azure DevOps YAML, Databricks Asset Bundles (DABs), Unity Catalog 3-Level, Microsoft Purview, Row & Column Security (RLS/CLS), Immutable Artifact Promotion, Data Reconciliation, Cutover & Rollback Planning | [DataOps & SDLC](https://moderndataengineer.uk/dataops) |
 | **Analytics, Modeling & SQL** | ANSI SQL & Windows, Kimball Star Schema, Semantic Models & Grain, Power BI Aggregations, dbt Core, SQL Server & T-SQL, DuckDB, Data Contracts | [Guided Tracks](https://moderndataengineer.uk/guided-learning) |
-| **Cloud FinOps & AI Data Prep** | Databricks DBU Tuning, Fabric CU Guardrails, System Tables Attribution, Unit Cost per Delivery, RAG Data Preparation, Metadata & Tenant Filtering, Retrieval Evaluation, Schema Evolution | [Mastery Stages](https://moderndataengineer.uk/stages) |
+| **AI Literacy, FDE Foundations & FinOps** | AI Literacy (Intermediate), RAG Data Prep & Evals, Tenant & Metadata Filtering, Agentic & Prompt Workflows, FDE Foundations (Beginner), Customer Scoping & Cutover, Databricks DBU Tuning, Fabric CU & Unit Cost | [Mastery Stages](https://moderndataengineer.uk/stages) |
 
 ---
 
