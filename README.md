@@ -92,7 +92,7 @@ flowchart LR
 
 | Resource | Scale | Overview |
 | :--- | :---: | :--- |
-| **[Modern Data Engineer Hub](https://moderndataengineer.uk/)** | `12,257 items` | Structured study workspace with 927 concepts, 7,147 Q&As, 3,311 architecture scenarios, 419 code drills, and 89 whiteboards. |
+| **[Modern Data Engineer Hub](https://moderndataengineer.uk/)** | `12,257 items` | Structured study workspace with 927 concepts, 7,147 Q&As, 3,311 architecture scenarios, 419 code drills, and 95 whiteboards. |
 | **[Data Engineering Handbook](https://github.com/santoshjammi29/data-engineering-handbook)** | `6 core tracks` | Public monorepo covering Databricks, PySpark, SQL/dbt, Data System Design, DataOps/Security, and Python Full-Stack. |
 | **[Architecture Scenarios & Whiteboards](https://moderndataengineer.uk/architecture)** | `3,311 scenarios` | Production trade-offs across Medallion lakehouses, streaming backpressure, Unity Catalog governance, and FinOps. |
 | **[DataOps & SDLC Playbook](https://moderndataengineer.uk/dataops)** | `152 controls` | Release gates, secret management, CI/CD promotion checks, and incident response runbooks for regulated delivery. |
