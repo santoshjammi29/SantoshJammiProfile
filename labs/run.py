@@ -1,4 +1,24 @@
-"""Deterministic teaching fixtures, independent of cloud credentials."""
+"""Deterministic local synthetic teaching fixtures, independent of cloud credentials.
+
+Each function isolates one core production mechanic (local Python/SQLite only,
+never a cloud benchmark or client deployment):
+- replay(): Lakehouse architecture, Medallion ordered CDC sequencing, incremental ETL,
+  idempotent Delta MERGE, schema evolution, reconciliation (PySpark pattern model).
+- skew(): Databricks PySpark / Spark SQL skew, Photon & AQE planning, Liquid Clustering,
+  and Unity Catalog governance sizing checks.
+- promote(): CI/CD, Azure DevOps YAML, DABs, PR gates, Key Vault, immutable artifact
+  promotion, release controls, release risk, and rollback planning simulator.
+- stream(): Azure Data Factory, ADLS Gen2, Auto Loader, DIU & IR tuning, incremental
+  ingestion, and queue-drain backpressure model.
+- missing(): Reusable ingestion frameworks, data contracts, observability, SLA ownership,
+  and reconciliation manifest checks.
+- reporting(): Microsoft Fabric, OneLake, Direct Lake, Power BI semantic models,
+  Kimball grain, and aggregation tables double-counting guard.
+- retrieve(): RAG data prep, tenant/RBAC metadata filtering, deletion propagation,
+  lineage, and retrieval evals (local synthetic metadata filter).
+- cost(): Cloud FinOps, FinOps trade-offs, forward-deployed scoping, platform integration,
+  and regulated cutover ownership unit-cost comparison.
+"""
 import json
 from pathlib import Path
 from collections import Counter

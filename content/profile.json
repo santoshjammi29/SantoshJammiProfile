@@ -82,11 +82,11 @@
       "bullets": [
         [
           "Onsite Leadership",
-          "Primary technical point of contact for Product Owners and Architects during a Netherlands production cutover; led forward-deployed scoping, reusable ingestion frameworks, SLA observability, and offshore delivery of 5+ engineers with zero schedule slippage."
+          "Primary technical point of contact for Product Owners and Architects during a Netherlands regulated cutover ownership window; led forward-deployed scoping, platform integration, release risk controls, data contracts, reusable ingestion frameworks, SLA ownership, observability, and offshore delivery of 5+ engineers with zero schedule slippage."
         ],
         [
           "Lakehouse & Idempotency",
-          "Designed a robust Medallion Architecture (Bronze/Silver/Gold) managing 5TB+ data using PySpark, ordered CDC, and idempotent ETL/Delta MERGE patterns with strict integrity constraints for 100% consistency."
+          "Designed a robust Medallion Architecture (Bronze/Silver/Gold) on ADLS Gen2 managing 5TB+ data via incremental ETL, Auto Loader incremental ingestion, PySpark, ordered CDC, Liquid Clustering, Unity Catalog lineage, deletion propagation, and idempotent Delta MERGE for 100% consistency."
         ],
         [
           "Cloud FinOps",
@@ -98,7 +98,7 @@
         ],
         [
           "DevOps & Schema Evolution",
-          "Automated CI/CD via Azure DevOps YAML across Dev, QA, UAT, and Production with PR gates, approval checks, Key Vault secrets, Databricks Asset Bundles (DABs), rollback strategies, and controlled schema evolution."
+          "Automated CI/CD via Azure DevOps YAML across Dev, QA, UAT, and Production with PR gates, approval checks, immutable artifact promotion, Key Vault secrets, Databricks Asset Bundles (DABs), rollback planning, and controlled schema evolution."
         ]
       ]
     },
@@ -196,8 +196,8 @@
         "Adaptive Query Execution (AQE)",
         "Skew & Spill Triage",
         "Catalyst & Tungsten",
-        "Idempotent MERGE INTO",
-        "SCD Type 2"
+        "Incremental MERGE & Schema Evolution",
+        "SCD Type 2 & Reconciliation"
       ]
     },
     {
@@ -212,7 +212,7 @@
         "ADLS Gen2 & DIU/IR Tuning",
         "Azure Event Hubs",
         "Spark Structured Streaming",
-        "Auto Loader & Incremental Ingestion",
+        "Reusable Ingestion & Auto Loader",
         "RocksDB State Store",
         "Private Endpoints & Key Vault"
       ]
@@ -231,7 +231,7 @@
         "Row & Column Security (RLS/CLS)",
         "Immutable Promotion & PR Gates",
         "Data Reconciliation & Observability",
-        "Cutover, Rollback & Release Controls"
+        "Cutover, Rollback Planning & Release Risk"
       ]
     },
     {
@@ -248,7 +248,7 @@
         "dbt Core",
         "SQL Server & T-SQL",
         "DuckDB",
-        "Data Contracts & SLA Controls"
+        "Data Contracts & SLA Ownership"
       ]
     },
     {
@@ -260,12 +260,12 @@
       "items": [
         "AI Literacy (Intermediate)",
         "RAG Data Prep, Lineage & Evals",
-        "Tenant/RBAC Filtering & Deletions",
-        "Agentic & Prompt Workflows",
+        "Tenant/RBAC & Deletion Propagation",
+        "Agentic & Retrieval Evals (Local Labs)",
         "FDE Foundations (Beginner)",
-        "Forward-Deployed Scoping & Cutover",
+        "Platform Integration & Cutover Ownership",
         "Databricks DBU Tuning",
-        "Fabric CU, FinOps & Unit Cost"
+        "Fabric CU & FinOps Trade-offs"
       ]
     }
   ],

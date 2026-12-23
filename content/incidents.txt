@@ -1,30 +1,30 @@
-Spark|One long reducer|Compare max and median shuffle read for the same tasks.|Profile hot keys and test preaggregation. Reconcile totals.
+Spark|One long reducer|Compare max and median shuffle read for the same PySpark tasks under AQE.|Profile hot keys, check Photon plan, and test preaggregation. Reconcile totals.
 Spark|All reducers spill|Compare spill across tasks and inspect working memory.|Reduce row width and test smaller partitions. Record time and spill.
 Spark|Driver exits during collection|Inspect the last action and driver result size.|Aggregate remotely and bound the collected result. Check driver peak.
 Spark|Broadcast exhausts workers|Compare build size to executor headroom.|Remove forced broadcast and compare the executed plan.
 Spark|Idle scan slots|Check codec and number of input splits.|Use splittable files upstream and recheck scan concurrency.
 Spark|Unexpected repeated scans|Find separate actions rebuilding the same lineage.|Test reuse with caching, then unpersist. Include materialization time.
-Delta|Slow MERGE|Separate target scan time from file rewrite time.|Test layout with typical lookup keys and validate old corrections.
-Delta|Duplicate update keys|Group source events by key and sequence.|Quarantine conflicting ties and rerun with deterministic versions.
-Delta|Historical read fails|Check both retention policies and file availability.|Use a verified backup if the snapshot is unavailable. Test recovery.
-Delta|Too many small files|Compare file count with scan bytes.|Test compaction and adjust write cadence. Compare read cost.
-Delta|Concurrent writes conflict|Inspect overlapping keys and table history.|Reread the target and reapply only safe changes. Reconcile keys.
-Azure|Copy activity stalls|Compare source, integration runtime and sink throughput.|Tune the limiting side and verify rows per second.
-Azure|Incremental load misses updates|Look for identical boundary timestamps.|Use a stable tie-breaker and replay the boundary with deduplication.
+Delta|Slow MERGE|Separate target scan time from file rewrite time in Lakehouse architecture.|Test Liquid Clustering layout with typical lookup keys and validate old corrections.
+Delta|Duplicate update keys|Group source events by ordered CDC sequencing key and version.|Quarantine conflicting ties and rerun incremental ETL with deterministic reconciliation.
+Delta|Historical read fails|Check both retention policies and ADLS Gen2 file availability.|Use a verified backup if the snapshot is unavailable. Test recovery.
+Delta|Too many small files|Compare file count with scan bytes and FinOps cost.|Test compaction, adjust Auto Loader write cadence, and compare read cost.
+Delta|Concurrent writes conflict|Inspect overlapping keys and Medallion architecture table history.|Reread the target and reapply only safe changes. Reconcile keys.
+Azure|Copy activity stalls|Compare source, DIU & IR tuning, and sink throughput.|Tune the limiting side and verify rows per second.
+Azure|Incremental load misses updates|Look for identical boundary timestamps in reusable ingestion frameworks.|Use a stable tie-breaker and replay the boundary with deduplication.
 Azure|New field stops ingestion|Check raw payload, source evolution mode and target schema.|Review the new contract and resume with existing progress.
 Azure|Consumer starts too early|Compare producer commits with consumer start.|Use explicit dependencies and verify the published version.
-SQL|Fees are counted twice|Measure matches per order.|Aggregate at order grain and compare independent control totals.
+SQL|Fees are counted twice|Measure matches per order in Microsoft Fabric OneLake Direct Lake Power BI semantic models.|Aggregate at Kimball grain with aggregation tables and compare control totals.
 SQL|A report regresses|Compare actual and estimated cardinality.|Check statistics and predicates. Compare logical reads.
 SQL|Long blocking chain|Identify the head transaction and duration.|Shorten transactions in a test environment and monitor lock waits.
 SQL|Dates shift at midnight|Compare source zones and reporting boundaries.|Normalize instants and test half-open date windows.
 Streaming|Backlog grows|Measure arrival and completion rates over the same interval.|Remove sink pressure and verify positive drain capacity.
 Streaming|State store grows|Check active keys and event-time progress.|Apply an agreed lateness policy and monitor excluded events.
 Streaming|A retry duplicates a batch|Compare checkpoint progress and sink commits.|Use a stable delivery key and replay the failed batch twice.
-DataOps|Release digest changed|Compare approved digest and deployed artifact from Azure DevOps YAML.|Stop promotion at PR gates and restore the reviewed immutable package.
-DataOps|Rollback fails after migration|Check previous application compatibility with new schema evolution.|Test a forward repair, release controls, and preserve valid writes.
-DataOps|Build differs across environments|Compare dependency locks, Key Vault config and DABs build identifiers.|Build once and promote the same artifact. Verify digest.
-Platform|Job waits for compute|Compare provisioning events with first task time.|Review regional capacity and test an approved node type.
-Platform|Job identity lacks access|Compare run identity, Unity Catalog governance and RBAC permissions.|Grant narrowly scoped access and retest using the job principal with lineage intact.
+DataOps|Release digest changed|Compare approved digest and CI/CD artifact from Azure DevOps YAML.|Stop promotion at PR gates and restore the reviewed immutable package.
+DataOps|Rollback fails after migration|Check previous application compatibility with new schema evolution and release risk.|Test rollback planning, forward repair, release controls, and preserve valid writes.
+DataOps|Build differs across environments|Compare dependency locks, Key Vault config, and DABs build identifiers.|Build once and promote the same artifact during regulated cutover ownership. Verify digest.
+Platform|Job waits for compute|Compare provisioning events with first task time and FinOps trade-offs.|Review regional capacity, SLA ownership, and test an approved node type.
+Platform|Job identity lacks access|Compare run identity, Unity Catalog governance, tenant/RBAC metadata filtering, and RAG data prep permissions.|Grant narrowly scoped access, enforce deletion propagation, and retest retrieval evals with lineage intact.
 Platform|Private endpoint unavailable|Compare expected DNS resolution from the runtime with the approved configuration.|Correct the approved network configuration and retry a health check.
 Quality|Equal counts hide missing rows|Compare independent manifest IDs against data contracts in both directions.|Repair missing keys, enforce SLA observability and remove duplicate deliveries.
 Quality|Currency totals diverge|Group by currency and value date before conversion.|Apply the approved rate version and reconcile by currency.
