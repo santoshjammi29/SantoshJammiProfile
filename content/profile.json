@@ -82,23 +82,23 @@
       "bullets": [
         [
           "Onsite Leadership",
-          "Primary technical point of contact for Product Owners and Architects during a Netherlands production cutover; facilitated requirement discovery, managed offshore delivery of 5+ engineers, and ensured zero schedule slippage."
+          "Primary technical point of contact for Product Owners and Architects during a Netherlands production cutover; led forward-deployed scoping, reusable ingestion frameworks, SLA observability, and offshore delivery of 5+ engineers with zero schedule slippage."
         ],
         [
           "Lakehouse & Idempotency",
-          "Designed a robust Medallion Architecture (Bronze/Silver/Gold) managing 5TB+ data, implementing idempotent ETL/Delta MERGE patterns and strict integrity constraints for 100% consistency."
+          "Designed a robust Medallion Architecture (Bronze/Silver/Gold) managing 5TB+ data using PySpark, ordered CDC, and idempotent ETL/Delta MERGE patterns with strict integrity constraints for 100% consistency."
         ],
         [
           "Cloud FinOps",
-          "Led compute optimization (DIUs, parallelism) and resolved Integration Runtime bottlenecks, reducing data pipeline latency by 40% and delivering recurring cloud cost savings."
+          "Led compute optimization (ADF DIUs, Integration Runtime parallelism) and Photon/AQE tuning to resolve bottlenecks, reducing data pipeline latency by 40% and delivering recurring cloud cost savings."
         ],
         [
           "Fabric & Power BI",
-          "Architected resilient Microsoft Fabric semantic models using Direct Lake over OneLake, eliminating scheduled refresh failures and ensuring high availability for C-level dashboards."
+          "Architected resilient Microsoft Fabric semantic models using Direct Lake over OneLake with Kimball grain and aggregation tables, eliminating scheduled refresh failures for C-level dashboards."
         ],
         [
           "DevOps & Schema Evolution",
-          "Automated CI/CD via Azure DevOps YAML across Dev, QA, UAT, and Production with approval gates, rollback strategies, and controlled schema evolution."
+          "Automated CI/CD via Azure DevOps YAML across Dev, QA, UAT, and Production with PR gates, approval checks, Key Vault secrets, Databricks Asset Bundles (DABs), rollback strategies, and controlled schema evolution."
         ]
       ]
     },
@@ -173,7 +173,7 @@
       "refPath": "/concepts",
       "refLabel": "Lakehouse Concepts",
       "items": [
-        "Medallion Architecture",
+        "Medallion Architecture & Ordered CDC",
         "Delta Lake 3.x",
         "Liquid Clustering",
         "Deletion Vectors",
@@ -209,10 +209,10 @@
       "items": [
         "Azure Data Factory (ADF)",
         "Azure Databricks",
-        "ADLS Gen2",
+        "ADLS Gen2 & DIU/IR Tuning",
         "Azure Event Hubs",
         "Spark Structured Streaming",
-        "Auto Loader (cloudFiles)",
+        "Auto Loader & Incremental Ingestion",
         "RocksDB State Store",
         "Private Endpoints & Key Vault"
       ]
@@ -229,9 +229,9 @@
         "Unity Catalog 3-Level",
         "Microsoft Purview",
         "Row & Column Security (RLS/CLS)",
-        "Immutable Artifact Promotion",
-        "Data Reconciliation",
-        "Cutover & Rollback Planning"
+        "Immutable Promotion & PR Gates",
+        "Data Reconciliation & Observability",
+        "Cutover, Rollback & Release Controls"
       ]
     },
     {
@@ -244,11 +244,11 @@
         "ANSI SQL & Windows",
         "Kimball Star Schema",
         "Semantic Models & Grain",
-        "Power BI Aggregations",
+        "Power BI Aggregation Tables",
         "dbt Core",
         "SQL Server & T-SQL",
         "DuckDB",
-        "Data Contracts"
+        "Data Contracts & SLA Controls"
       ]
     },
     {
@@ -259,34 +259,34 @@
       "refLabel": "Mastery Stages",
       "items": [
         "AI Literacy (Intermediate)",
-        "RAG Data Prep & Evals",
-        "Tenant & Metadata Filtering",
+        "RAG Data Prep, Lineage & Evals",
+        "Tenant/RBAC Filtering & Deletions",
         "Agentic & Prompt Workflows",
         "FDE Foundations (Beginner)",
-        "Customer Scoping & Cutover",
+        "Forward-Deployed Scoping & Cutover",
         "Databricks DBU Tuning",
-        "Fabric CU & Unit Cost"
+        "Fabric CU, FinOps & Unit Cost"
       ]
     }
   ],
   "ecosystem": [
     {
       "title": "Modern Data Engineer Hub",
-      "badge": "12,257 items",
+      "badge": "12,976 items",
       "accent": "blue",
       "url": "https://moderndataengineer.uk/",
-      "description": "Structured study workspace with 927 concepts, 7,147 Q&As, 3,311 architecture scenarios, 419 code drills, and 95 whiteboards."
+      "description": "Structured study workspace indexing 12,976 searchable docs: 1,141 concepts, 3,352 architecture scenarios, 95 whiteboards, and a 1,200-concept curriculum."
     },
     {
       "title": "Data Engineering Handbook",
-      "badge": "6 core tracks",
+      "badge": "6 tracks · 12 labs",
       "accent": "emerald",
       "url": "https://github.com/santoshjammi29/data-engineering-handbook",
-      "description": "Public monorepo covering Databricks, PySpark, SQL/dbt, Data System Design, DataOps/Security, and Python Full-Stack."
+      "description": "Public monorepo covering Databricks, PySpark, SQL/dbt, Data System Design, DataOps/Security, Python Full-Stack, 7 production chronicles, and 12 verified labs."
     },
     {
       "title": "Architecture Scenarios & Whiteboards",
-      "badge": "3,311 scenarios",
+      "badge": "3,352 scenarios",
       "accent": "purple",
       "url": "https://moderndataengineer.uk/architecture",
       "description": "Production trade-offs across Medallion lakehouses, streaming backpressure, Unity Catalog governance, and FinOps."

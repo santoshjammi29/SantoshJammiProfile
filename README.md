@@ -33,12 +33,12 @@ Every résumé below is a deterministic, 2-page executive A4 PDF tailored to a s
 
 | Pillar | Capabilities & Tools | Reference Track |
 | :--- | :--- | :--- |
-| **Unified Lakehouse & Open Formats** | Medallion Architecture, Delta Lake 3.x, Liquid Clustering, Deletion Vectors, Change Data Feed (CDF), Apache Iceberg & UniForm, Microsoft Fabric OneLake, Direct Lake Mode | [Lakehouse Concepts](https://moderndataengineer.uk/concepts) |
+| **Unified Lakehouse & Open Formats** | Medallion Architecture & Ordered CDC, Delta Lake 3.x, Liquid Clustering, Deletion Vectors, Change Data Feed (CDF), Apache Iceberg & UniForm, Microsoft Fabric OneLake, Direct Lake Mode | [Lakehouse Concepts](https://moderndataengineer.uk/concepts) |
 | **Distributed Compute & Spark Internals** | Apache Spark 3.5+ / 4.0, PySpark & Spark SQL, Databricks Photon, Adaptive Query Execution (AQE), Skew & Spill Triage, Catalyst & Tungsten, Idempotent MERGE INTO, SCD Type 2 | [PySpark & SQL Drills](https://moderndataengineer.uk/code-practice) |
-| **Azure & Real-Time Streaming** | Azure Data Factory (ADF), Azure Databricks, ADLS Gen2, Azure Event Hubs, Spark Structured Streaming, Auto Loader (cloudFiles), RocksDB State Store, Private Endpoints & Key Vault | [Architecture Scenarios](https://moderndataengineer.uk/architecture) |
-| **DataOps, CI/CD & Governance** | Azure DevOps YAML, Databricks Asset Bundles (DABs), Unity Catalog 3-Level, Microsoft Purview, Row & Column Security (RLS/CLS), Immutable Artifact Promotion, Data Reconciliation, Cutover & Rollback Planning | [DataOps & SDLC](https://moderndataengineer.uk/dataops) |
-| **Analytics, Modeling & SQL** | ANSI SQL & Windows, Kimball Star Schema, Semantic Models & Grain, Power BI Aggregations, dbt Core, SQL Server & T-SQL, DuckDB, Data Contracts | [Guided Tracks](https://moderndataengineer.uk/guided-learning) |
-| **AI Literacy, FDE Foundations & FinOps** | AI Literacy (Intermediate), RAG Data Prep & Evals, Tenant & Metadata Filtering, Agentic & Prompt Workflows, FDE Foundations (Beginner), Customer Scoping & Cutover, Databricks DBU Tuning, Fabric CU & Unit Cost | [Mastery Stages](https://moderndataengineer.uk/stages) |
+| **Azure & Real-Time Streaming** | Azure Data Factory (ADF), Azure Databricks, ADLS Gen2 & DIU/IR Tuning, Azure Event Hubs, Spark Structured Streaming, Auto Loader & Incremental Ingestion, RocksDB State Store, Private Endpoints & Key Vault | [Architecture Scenarios](https://moderndataengineer.uk/architecture) |
+| **DataOps, CI/CD & Governance** | Azure DevOps YAML, Databricks Asset Bundles (DABs), Unity Catalog 3-Level, Microsoft Purview, Row & Column Security (RLS/CLS), Immutable Promotion & PR Gates, Data Reconciliation & Observability, Cutover, Rollback & Release Controls | [DataOps & SDLC](https://moderndataengineer.uk/dataops) |
+| **Analytics, Modeling & SQL** | ANSI SQL & Windows, Kimball Star Schema, Semantic Models & Grain, Power BI Aggregation Tables, dbt Core, SQL Server & T-SQL, DuckDB, Data Contracts & SLA Controls | [Guided Tracks](https://moderndataengineer.uk/guided-learning) |
+| **AI Literacy, FDE Foundations & FinOps** | AI Literacy (Intermediate), RAG Data Prep, Lineage & Evals, Tenant/RBAC Filtering & Deletions, Agentic & Prompt Workflows, FDE Foundations (Beginner), Forward-Deployed Scoping & Cutover, Databricks DBU Tuning, Fabric CU, FinOps & Unit Cost | [Mastery Stages](https://moderndataengineer.uk/stages) |
 
 ---
 
@@ -79,11 +79,11 @@ flowchart LR
 | :--- | :--- | :--- | :--- | :--- |
 | Banking lakehouse | **[Replaying a payment feed](docs/01.md)** | Delta Lake · PySpark · CDC | `8,000 live keys` | Keep the greatest source sequence per key, including deletes. A hard delete loses the last version and lets an old insert reappear. |
 | Databricks | **[Finding the slowest Spark task](docs/02.md)** | Spark SQL · AQE · PySpark | `900,010 rows on one key` | More hash buckets cannot split a single ordered merchant window. For an additive total, combine partial sums. Preserve ordering if the consumer needs individual ranks. |
-| DataOps | **[Promoting one release safely](docs/03.md)** | Azure DevOps · SQL · CI/CD | `4 release outcomes` | Bind approvals to an immutable artifact. When schema changes make an earlier application incompatible, use a forward repair instead of blindly reverting. |
+| DataOps | **[Promoting one release safely](docs/03.md)** | Azure DevOps YAML · DABs · CI/CD | `4 release outcomes` | Bind PR gates and approvals to an immutable artifact. When schema changes make an earlier application incompatible, use a forward repair instead of blindly reverting. |
 | Streaming | **[Catching up after a traffic spike](docs/04.md)** | Event Hubs · Structured Streaming | `60,000 events behind` | When arrivals exceed service capacity the queue grows. Fix sink pressure before adding readers if writes are saturated. |
-| Data quality | **[Detecting a missing delivery](docs/05.md)** | Python · SQL · Observability | `1 missing batch` | Compare independent source IDs before publishing. Row counts alone can hide an omission offset by a duplicate. |
+| Data quality | **[Detecting a missing delivery](docs/05.md)** | Python · SQL · Observability · SLA | `1 missing batch` | Compare independent source IDs against the data contract before publishing. Row counts alone can hide an omission offset by a duplicate. |
 | Microsoft Fabric | **[Fixing an inflated sales metric](docs/06.md)** | SQL · Power BI · Semantic models | `40 corrected to 20` | Aggregate each measure at its defined grain. Distinct fee amounts would also be wrong because two orders can legitimately have the same fee. |
-| AI data | **[Filtering a retrieval corpus](docs/07.md)** | Python · Metadata · Evaluation | `1 eligible document` | Filter candidate records before ranking and validate returned source IDs. A relevance score cannot establish access rights. |
+| AI data | **[Filtering a retrieval corpus](docs/07.md)** | Python · RAG · RBAC · Lineage | `1 eligible document` | Enforce tenant/RBAC metadata filtering and deletion propagation before ranking and validate returned source IDs. A relevance score cannot establish access rights. |
 | Cloud FinOps | **[Pricing a successful delivery](docs/08.md)** | FinOps · Workload sizing | `5 vs 6 units per delivery` | Measure total billed cost divided by reconciled deliveries. Keep missed deadlines visible even if the average cost falls. |
 
 ---
@@ -92,9 +92,9 @@ flowchart LR
 
 | Resource | Scale | Overview |
 | :--- | :---: | :--- |
-| **[Modern Data Engineer Hub](https://moderndataengineer.uk/)** | `12,257 items` | Structured study workspace with 927 concepts, 7,147 Q&As, 3,311 architecture scenarios, 419 code drills, and 95 whiteboards. |
-| **[Data Engineering Handbook](https://github.com/santoshjammi29/data-engineering-handbook)** | `6 core tracks` | Public monorepo covering Databricks, PySpark, SQL/dbt, Data System Design, DataOps/Security, and Python Full-Stack. |
-| **[Architecture Scenarios & Whiteboards](https://moderndataengineer.uk/architecture)** | `3,311 scenarios` | Production trade-offs across Medallion lakehouses, streaming backpressure, Unity Catalog governance, and FinOps. |
+| **[Modern Data Engineer Hub](https://moderndataengineer.uk/)** | `12,976 items` | Structured study workspace indexing 12,976 searchable docs: 1,141 concepts, 3,352 architecture scenarios, 95 whiteboards, and a 1,200-concept curriculum. |
+| **[Data Engineering Handbook](https://github.com/santoshjammi29/data-engineering-handbook)** | `6 tracks · 12 labs` | Public monorepo covering Databricks, PySpark, SQL/dbt, Data System Design, DataOps/Security, Python Full-Stack, 7 production chronicles, and 12 verified labs. |
+| **[Architecture Scenarios & Whiteboards](https://moderndataengineer.uk/architecture)** | `3,352 scenarios` | Production trade-offs across Medallion lakehouses, streaming backpressure, Unity Catalog governance, and FinOps. |
 | **[DataOps & SDLC Playbook](https://moderndataengineer.uk/dataops)** | `152 controls` | Release gates, secret management, CI/CD promotion checks, and incident response runbooks for regulated delivery. |
 
 ---

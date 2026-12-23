@@ -20,11 +20,11 @@ SQL|Dates shift at midnight|Compare source zones and reporting boundaries.|Norma
 Streaming|Backlog grows|Measure arrival and completion rates over the same interval.|Remove sink pressure and verify positive drain capacity.
 Streaming|State store grows|Check active keys and event-time progress.|Apply an agreed lateness policy and monitor excluded events.
 Streaming|A retry duplicates a batch|Compare checkpoint progress and sink commits.|Use a stable delivery key and replay the failed batch twice.
-DataOps|Release digest changed|Compare approved digest and deployed artifact.|Stop promotion and restore the reviewed immutable package.
-DataOps|Rollback fails after migration|Check previous application compatibility with new schema.|Test a forward repair and preserve valid writes.
-DataOps|Build differs across environments|Compare dependency locks and build identifiers.|Build once and promote the same artifact. Verify digest.
+DataOps|Release digest changed|Compare approved digest and deployed artifact from Azure DevOps YAML.|Stop promotion at PR gates and restore the reviewed immutable package.
+DataOps|Rollback fails after migration|Check previous application compatibility with new schema evolution.|Test a forward repair, release controls, and preserve valid writes.
+DataOps|Build differs across environments|Compare dependency locks, Key Vault config and DABs build identifiers.|Build once and promote the same artifact. Verify digest.
 Platform|Job waits for compute|Compare provisioning events with first task time.|Review regional capacity and test an approved node type.
-Platform|Job identity lacks access|Compare run identity, catalog and schema permissions.|Grant narrowly scoped access and retest using the job principal.
+Platform|Job identity lacks access|Compare run identity, Unity Catalog governance and RBAC permissions.|Grant narrowly scoped access and retest using the job principal with lineage intact.
 Platform|Private endpoint unavailable|Compare expected DNS resolution from the runtime with the approved configuration.|Correct the approved network configuration and retry a health check.
-Quality|Equal counts hide missing rows|Compare independent manifest IDs in both directions.|Repair missing keys and remove duplicate deliveries.
+Quality|Equal counts hide missing rows|Compare independent manifest IDs against data contracts in both directions.|Repair missing keys, enforce SLA observability and remove duplicate deliveries.
 Quality|Currency totals diverge|Group by currency and value date before conversion.|Apply the approved rate version and reconcile by currency.
