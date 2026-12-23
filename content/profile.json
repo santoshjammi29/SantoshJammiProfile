@@ -2,7 +2,7 @@
   "name": "Santosh Jammi",
   "identity": "Senior Data Engineer",
   "location": "Hyderabad, India",
-  "summary": "I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, controlled CI/CD, intermediate AI literacy, and foundational forward-deployed engineering (FDE).",
+  "summary": "I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, Airflow & ADF orchestration, dbt Core, BCDR/Private Link resilience, and open-source Python/FastAPI/Polars/Next.js tooling, with intermediate AI literacy and FDE foundations.",
   "siteUrl": "https://santosh-jammi-portfolio.pages.dev/",
   "pagesUrl": "https://santoshjammi29.github.io/SantoshJammiProfile/",
   "github": "https://github.com/santoshjammi29",
@@ -69,9 +69,9 @@
   ],
   "summaryBullets": [
     "Lead Data & Platform Engineer with 8+ years in regulated EU banking (BFSI), owning end-to-end delivery from stakeholder discovery through zero-slippage production cutovers.",
-    "Architects reliable 5TB+ Lakehouse platforms on Azure, Databricks, and Microsoft Fabric—ordered CDC, idempotent Delta MERGE, Unity Catalog governance, and Direct Lake analytics.",
-    "Drives Cloud FinOps and compute optimization (ADF DIUs, cluster parallelism, small-file elimination), cutting pipeline latency by 40% with recurring cloud savings.",
-    "Brings intermediate AI literacy (RAG data prep, metadata/tenant filtering, retrieval evals, AI-900) and beginner FDE foundations (scoping, rapid vertical slices, cutover coordination)."
+    "Architects 5TB+ Lakehouse platforms on Azure, Databricks, and Microsoft Fabric—ordered CDC, idempotent Delta MERGE, Unity Catalog governance, Direct Lake analytics, and Kimball/dbt modeling.",
+    "Drives Cloud FinOps, ADF DIU/IR parallelism, and Photon/AQE tuning (40% pipeline latency reduction), alongside Private Endpoints, Key Vault, and rollback/resilience controls.",
+    "Maintains open-source handbook & web tooling across Python Full-Stack (FastAPI, Polars, DuckDB, Next.js 16), Airflow DAGs/backfills, dbt Slim CI, BCDR RPO/RTO playbooks, intermediate AI literacy (AI-900), and beginner FDE foundations."
   ],
   "experience": [
     {
@@ -173,14 +173,14 @@
       "refPath": "/concepts",
       "refLabel": "Lakehouse Concepts",
       "items": [
-        "Medallion Architecture & Ordered CDC",
+        "Medallion & Ordered CDC",
         "Delta Lake 3.x",
         "Liquid Clustering",
         "Deletion Vectors",
         "Change Data Feed (CDF)",
-        "Apache Iceberg & UniForm",
-        "Microsoft Fabric OneLake",
-        "Direct Lake Mode"
+        "Iceberg & UniForm",
+        "Fabric OneLake & Direct Lake",
+        "BCDR Deep Clone"
       ]
     },
     {
@@ -190,31 +190,30 @@
       "refPath": "/code-practice",
       "refLabel": "PySpark & SQL Drills",
       "items": [
-        "Apache Spark 3.5+ / 4.0",
+        "Apache Spark 3.5+/4.0",
         "PySpark & Spark SQL",
-        "Databricks Photon",
-        "Adaptive Query Execution (AQE)",
+        "Databricks Photon & AQE",
         "Skew & Spill Triage",
         "Catalyst & Tungsten",
-        "Incremental MERGE & Schema Evolution",
-        "SCD Type 2 & Reconciliation"
+        "Incremental MERGE",
+        "Python 3.12+ (Polars & Arrow)",
+        "FastAPI & DuckDB"
       ]
     },
     {
       "id": "azure",
-      "title": "Azure & Real-Time Streaming",
+      "title": "Azure, Orchestration & Network Resilience",
       "accent": "sky",
-      "refPath": "/architecture",
-      "refLabel": "Architecture Scenarios",
+      "refPath": "/resilience",
+      "refLabel": "Resilience & Airflow",
       "items": [
-        "Azure Data Factory (ADF)",
+        "ADF (DIU/IR)",
         "Azure Databricks",
-        "ADLS Gen2 & DIU/IR Tuning",
-        "Azure Event Hubs",
-        "Spark Structured Streaming",
-        "Reusable Ingestion & Auto Loader",
-        "RocksDB State Store",
-        "Private Endpoints & Key Vault"
+        "Apache Airflow (Deferrable Ops & Backfills)",
+        "Event Hubs & Auto Loader",
+        "VNet & Private Link DNS",
+        "BCDR RPO/RTO Failover",
+        "Key Vault & MI"
       ]
     },
     {
@@ -225,133 +224,131 @@
       "refLabel": "DataOps & SDLC",
       "items": [
         "Azure DevOps YAML",
-        "Databricks Asset Bundles (DABs)",
-        "Unity Catalog 3-Level",
-        "Microsoft Purview",
-        "Row & Column Security (RLS/CLS)",
+        "DABs",
+        "Unity Catalog & Purview",
+        "RLS/CLS",
         "Immutable Promotion & PR Gates",
-        "Data Reconciliation & Observability",
-        "Cutover, Rollback Planning & Release Risk"
+        "Terraform & Bicep IaC",
+        "Rollback & DR Rehearsals",
+        "Data Contracts & SLA"
       ]
     },
     {
       "id": "analytics",
-      "title": "Analytics, Modeling & SQL",
+      "title": "Analytics, dbt & Semantic BI",
       "accent": "purple",
-      "refPath": "/guided-learning",
-      "refLabel": "Guided Tracks",
+      "refPath": "/dbt",
+      "refLabel": "dbt & BI Tracks",
       "items": [
         "ANSI SQL & Windows",
+        "dbt Core, Mesh & Slim CI",
+        "dbt Contracts & Microbatch",
         "Kimball Star Schema",
-        "Semantic Models & Grain",
-        "Power BI Aggregation Tables",
-        "dbt Core",
+        "Power BI (DAX & VertiPaq)",
         "SQL Server & T-SQL",
         "DuckDB",
-        "Data Contracts & SLA Ownership"
+        "Semantic Grain & SLA"
       ]
     },
     {
       "id": "finops",
-      "title": "AI Literacy, FDE Foundations & FinOps",
+      "title": "Python Full-Stack, AI & FinOps",
       "accent": "amber",
-      "refPath": "/stages",
-      "refLabel": "Mastery Stages",
+      "refPath": "/python",
+      "refLabel": "Python Full-Stack & AI",
       "items": [
-        "AI Literacy (Intermediate)",
-        "RAG Data Prep, Lineage & Evals",
-        "Tenant/RBAC & Deletion Propagation",
-        "Agentic & Retrieval Evals (Local Labs)",
-        "FDE Foundations (Beginner)",
-        "Platform Integration & Cutover Ownership",
-        "Databricks DBU Tuning",
-        "Fabric CU & FinOps Trade-offs"
+        "FastAPI & Pydantic v2",
+        "Next.js 16, React 19 & Cloudflare R2",
+        "Polars & DuckDB Controls",
+        "AI Literacy (RAG, RBAC & Evals)",
+        "FDE Cutover Foundations",
+        "DBU & Fabric CU FinOps"
       ]
     }
   ],
   "ecosystem": [
     {
       "title": "Modern Data Engineer Hub",
-      "badge": "12,976 items",
+      "badge": "14,300 items",
       "accent": "blue",
       "url": "https://moderndataengineer.uk/",
-      "description": "Structured study workspace indexing 12,976 searchable docs: 1,141 concepts, 3,352 architecture scenarios, 95 whiteboards, and a 1,200-concept curriculum."
+      "description": "Next.js 16 + Cloudflare R2 study workspace indexing 14,300 records: 2,147 concepts, 3,591 scenarios, 95 whiteboards, and a 1,200-concept curriculum."
     },
     {
       "title": "Data Engineering Handbook",
-      "badge": "6 tracks · 12 labs",
+      "badge": "6 tracks · 95 WBs",
       "accent": "emerald",
       "url": "https://github.com/santoshjammi29/data-engineering-handbook",
-      "description": "Public monorepo covering Databricks, PySpark, SQL/dbt, Data System Design, DataOps/Security, Python Full-Stack, 7 production chronicles, and 12 verified labs."
+      "description": "Monorepo spanning Databricks, PySpark, sql/dbt (74 files), Airflow/BCDR, Fabric/Power BI labs, and python-fullstack-engineering (FastAPI/Polars/DuckDB)."
     },
     {
-      "title": "Architecture Scenarios & Whiteboards",
-      "badge": "3,352 scenarios",
+      "title": "Architecture, BCDR & Airflow",
+      "badge": "3,591 scenarios",
       "accent": "purple",
       "url": "https://moderndataengineer.uk/architecture",
-      "description": "Production trade-offs across Medallion lakehouses, streaming backpressure, Unity Catalog governance, and FinOps."
+      "description": "Production trade-offs across Medallion lakehouses, Airflow deferrable DAGs & backfills, Private Link/BCDR RPO-RTO failover, and FinOps."
     },
     {
-      "title": "DataOps & SDLC Playbook",
-      "badge": "152 controls",
+      "title": "dbt, DataOps & Python Labs",
+      "badge": "11 calculators",
       "accent": "amber",
-      "url": "https://moderndataengineer.uk/dataops",
-      "description": "Release gates, secret management, CI/CD promotion checks, and incident response runbooks for regulated delivery."
+      "url": "https://moderndataengineer.uk/labs",
+      "description": "Interactive Spark, Fabric CU, VertiPaq, RPO/RTO & dbt Slim CI labs, 152 SDLC controls, and FastAPI/Polars banking control patterns."
     }
   ],
   "roles": [
     [
       "general",
       "Engineering overview",
-      "End-to-end regulated banking data platforms: Lakehouse reliability, FinOps, controlled releases, and AI-ready data governance.",
+      "End-to-end regulated banking data platforms: Lakehouse reliability, Airflow/ADF orchestration, BCDR resilience, dbt & FinOps, and Python full-stack tooling.",
       0
     ],
     [
       "senior-data-engineer",
       "Senior Data Engineer",
-      "Production-grade incremental pipelines built to survive late events, deletes, retries, and schema drift without silent data loss.",
+      "Production-grade incremental pipelines (PySpark, dbt microbatch, Airflow/ADF backfills) built to survive late events, deletes, retries, and schema drift.",
       0
     ],
     [
       "devops-engineer",
       "DataOps & DevOps Engineer",
-      "Immutable Azure DevOps YAML promotions, environment isolation, Key Vault secrets, schema compatibility gates, and rollback safety.",
+      "Immutable Azure DevOps YAML promotions, environment isolation, Key Vault secrets, Private Link DNS, BCDR RPO/RTO failover, Terraform/Bicep IaC, and rollback safety.",
       2
     ],
     [
       "databricks-engineer",
       "Databricks Engineer",
-      "Spark 3.5+ execution tuning, skew diagnosis, Delta Lake 3.x (Liquid Clustering, CDF, MERGE) and cost-aware production pipelines.",
+      "Spark 3.5+ execution tuning, skew diagnosis, Delta Lake 3.x (Liquid Clustering, CDF, MERGE), Deep Clone DR, and cost-aware production pipelines.",
       1
     ],
     [
       "ai-data-engineer",
       "AI Data Engineer",
-      "Enterprise data foundations for AI/RAG: governed ingestion, tenant-isolated metadata filtering, incremental CDC updates, and retrieval evaluation.",
+      "Enterprise data foundations for AI/RAG: FastAPI & Pydantic v2 services, Polars/DuckDB prep, tenant-isolated metadata filtering, CDC updates, and retrieval evaluation.",
       6
     ],
     [
       "azure-data-engineer",
       "Azure Data Engineer",
-      "High-throughput ADLS Gen2 and ADF orchestration, DIU/IR tuning, Auto Loader ingestion, and fault-tolerant production recovery.",
+      "High-throughput ADLS Gen2 and ADF orchestration, DIU/IR tuning, Auto Loader ingestion, Private Endpoints/DNS, and BCDR geo-failover recovery.",
       3
     ],
     [
       "data-platform-engineer",
       "Data Platform Engineer",
-      "Reusable ingestion frameworks, multi-team platform contracts, workload isolation, observability, and SLA-backed operational ownership.",
+      "Reusable Python/FastAPI/Polars platform tooling, Airflow DAG scheduling, dbt Mesh contracts, BCDR resilience, observability, and SLA ownership.",
       4
     ],
     [
       "analytics-engineer",
       "Fabric Analytics Engineer",
-      "Microsoft Fabric OneLake and Direct Lake semantic models, exact-grain Kimball modeling, aggregation tuning, and governed Power BI delivery.",
+      "Microsoft Fabric OneLake and Direct Lake semantic models, dbt Core/Mesh & Slim CI, Power BI VertiPaq & DAX tuning, and exact-grain Kimball delivery.",
       5
     ],
     [
       "data-architect",
       "Technical Data Architect",
-      "Customer-facing architecture from discovery to production cutover: lakehouse design, ambiguous requirement scoping, integration trade-offs, and regulated delivery.",
+      "Customer-facing architecture from discovery to cutover: lakehouse & BCDR RPO/RTO design, Airflow/dbt/Fabric integration trade-offs, and Next.js/Python platforms.",
       7
     ]
   ]

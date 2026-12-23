@@ -11,9 +11,9 @@ Delta|Too many small files|Compare file count with scan bytes and FinOps cost.|T
 Delta|Concurrent writes conflict|Inspect overlapping keys and Medallion architecture table history.|Reread the target and reapply only safe changes. Reconcile keys.
 Azure|Copy activity stalls|Compare source, DIU & IR tuning, and sink throughput.|Tune the limiting side and verify rows per second.
 Azure|Incremental load misses updates|Look for identical boundary timestamps in reusable ingestion frameworks.|Use a stable tie-breaker and replay the boundary with deduplication.
-Azure|New field stops ingestion|Check raw payload, source evolution mode and target schema.|Review the new contract and resume with existing progress.
-Azure|Consumer starts too early|Compare producer commits with consumer start.|Use explicit dependencies and verify the published version.
-SQL|Fees are counted twice|Measure matches per order in Microsoft Fabric OneLake Direct Lake Power BI semantic models.|Aggregate at Kimball grain with aggregation tables and compare control totals.
+Azure|New field stops ingestion|Check raw payload, dbt Slim CI state:modified+ contract checks, source evolution mode, and target schema.|Enforce dbt contract: {enforced: true}, review microbatch backfill impact, and resume with existing progress.
+Azure|Consumer starts too early|Compare Airflow/ADF producer commits, deferrable sensor Triggerer state, and consumer start.|Use explicit dataset/asset dependencies, bounded --max-active-runs backfill, and verify the published version.
+SQL|Fees are counted twice|Measure matches per order in dbt Mesh marts, Fabric OneLake Direct Lake, and Power BI VertiPaq/DAX models.|Aggregate at Kimball grain with aggregation tables, verify dbt contract enforcement, and compare control totals.
 SQL|A report regresses|Compare actual and estimated cardinality.|Check statistics and predicates. Compare logical reads.
 SQL|Long blocking chain|Identify the head transaction and duration.|Shorten transactions in a test environment and monitor lock waits.
 SQL|Dates shift at midnight|Compare source zones and reporting boundaries.|Normalize instants and test half-open date windows.
@@ -21,10 +21,10 @@ Streaming|Backlog grows|Measure arrival and completion rates over the same inter
 Streaming|State store grows|Check active keys and event-time progress.|Apply an agreed lateness policy and monitor excluded events.
 Streaming|A retry duplicates a batch|Compare checkpoint progress and sink commits.|Use a stable delivery key and replay the failed batch twice.
 DataOps|Release digest changed|Compare approved digest and CI/CD artifact from Azure DevOps YAML.|Stop promotion at PR gates and restore the reviewed immutable package.
-DataOps|Rollback fails after migration|Check previous application compatibility with new schema evolution and release risk.|Test rollback planning, forward repair, release controls, and preserve valid writes.
+DataOps|Rollback fails after migration|Check previous application compatibility with schema evolution, release risk, and BCDR geo-failover RPO lag.|Test rollback planning, IAM write-fencing against split-brain, forward repair, and preserve valid writes.
 DataOps|Build differs across environments|Compare dependency locks, Key Vault config, and DABs build identifiers.|Build once and promote the same artifact during regulated cutover ownership. Verify digest.
 Platform|Job waits for compute|Compare provisioning events with first task time and FinOps trade-offs.|Review regional capacity, SLA ownership, and test an approved node type.
-Platform|Job identity lacks access|Compare run identity, Unity Catalog governance, tenant/RBAC metadata filtering, and RAG data prep permissions.|Grant narrowly scoped access, enforce deletion propagation, and retest retrieval evals with lineage intact.
-Platform|Private endpoint unavailable|Compare expected DNS resolution from the runtime with the approved configuration.|Correct the approved network configuration and retry a health check.
+Platform|Job identity lacks access|Compare run identity, Unity Catalog governance, FastAPI/Pydantic v2 RBAC filtering, and DuckDB read-only guard.|Grant narrowly scoped access, enforce deletion propagation and Decimal(ROUND_HALF_EVEN) lineage, and retest evals.
+Platform|Private endpoint unavailable|Compare nslookup Private DNS Zone (privatelink.*) resolution, non-transitive VNet peering UDRs, and approved config.|Fix hub-to-spoke Private DNS links, verify BCDR failover RPO/RTO readiness, and retry health checks.
 Quality|Equal counts hide missing rows|Compare independent manifest IDs against data contracts in both directions.|Repair missing keys, enforce SLA observability and remove duplicate deliveries.
 Quality|Currency totals diverge|Group by currency and value date before conversion.|Apply the approved rate version and reconcile by currency.

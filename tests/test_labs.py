@@ -67,3 +67,6 @@ class LabTests(unittest.TestCase):
             self.assertIn(item['url'], readme)
         for i in range(1, len(cases) + 1):
             self.assertIn(f'(docs/{i:02}.md)', readme)
+        joined = f"{readme}\n{Path('index.html').read_text(encoding='utf-8')}"
+        for kw in ('Airflow', 'BCDR', 'Private Link', 'dbt', 'FastAPI', 'Polars'):
+            self.assertIn(kw, joined)
