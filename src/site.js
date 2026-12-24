@@ -281,7 +281,7 @@ el('roles').innerHTML = profile.roles.map(([id, title], i) => `<option value="${
 
 if (el('allResumes')) {
   el('allResumes').innerHTML = profile.roles.map(([id, title, s]) =>
-    `<a class="resume-card" href="resume/${esc(id)}.pdf" target="_blank" rel="noopener noreferrer">` +
+    `<a class="resume-card" href="resume/${esc(id)}.pdf">` +
     `<div class="resume-card-top"><strong>${esc(title)}</strong><span class="resume-badge">PDF ↗</span></div>` +
     `<small>${esc(s)}</small></a>`
   ).join('');
