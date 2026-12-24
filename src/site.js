@@ -264,7 +264,7 @@ function filter() {
   const catVal = el('category').value;
   const items = incidents.filter(r => (!catVal || r[0] === catVal) && r.join(' ').toLowerCase().includes(q));
   el('list').innerHTML = items.slice(0, expanded ? items.length : 5).map(([cat, s, ck, ans]) =>
-    `<details><summary><small>${esc(cat)}</small>${esc(s)}</summary><p><b>Check.</b> ${esc(ck)}</p><p><b>Response.</b> ${esc(ans)}</p></details>`
+    `<details><summary><small>${esc(cat)}</small>${esc(s)}</summary><p>${esc(ck)}</p><p>${esc(ans)}</p></details>`
   ).join('') || '<p class="section-desc">No matches. Try a shorter keyword or clear the technology filter.</p>';
   el('expand').hidden = items.length <= 5;
   el('expand').textContent = expanded ? 'Show fewer' : 'Show all ' + items.length + ' scenarios';

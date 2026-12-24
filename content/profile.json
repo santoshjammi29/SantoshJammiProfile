@@ -83,16 +83,16 @@
   ],
   "corePillarsSummary": [
     [
-      "Ordered CDC & Lakehouse Reliability",
-      "<b>Problem:</b> Out-of-order events, retries, and deletes corrupt banking balances.<br/><b>Pattern:</b> Replay-safe Bronze-Silver-Gold, sequence ordering, delete markers &amp; idempotent Delta MERGE.<br/><b>Proof:</b> 5TB+ Lakehouse, 100% consistency across transient failures; local replay fixture verified."
+      "Ordered CDC & Lakehouse",
+      "Out-of-order events, retries, and deletes corrupt banking balances. Solved via replay-safe Bronze-Silver-Gold pipelines with sequence ordering, delete markers, and idempotent Delta MERGE — 5TB+ Lakehouse at 100% consistency."
     ],
     [
-      "SQL, Spark & Fabric Performance",
-      "<b>Problem:</b> Skew, small files, and fan-out joins inflate latency and BI costs.<br/><b>Pattern:</b> Photon/AQE tuning, Liquid Clustering, exact-grain Kimball models &amp; Direct Lake over OneLake.<br/><b>Proof:</b> 40% latency cut (TCS), 40% query / 25% report speed gain (LTI), 15% T-SQL efficiency (Infosys)."
+      "SQL, Spark & Fabric Speed",
+      "Skew, small files, and fan-out joins inflate latency and BI costs. Solved via Photon/AQE tuning, Liquid Clustering, exact-grain Kimball models, and Direct Lake over OneLake — 40% latency cut (TCS), 40% query / 25% report gain (LTI), and 15% T-SQL efficiency (Infosys)."
     ],
     [
-      "Governance, Releases & AI Data Prep",
-      "<b>Problem:</b> Uncontrolled drift, missing data, and leaky retrieval break trust.<br/><b>Pattern:</b> Immutable YAML promotions, PR/schema gates, Unity Catalog, RLS/CLS &amp; Key Vault.<br/><b>Proof:</b> Zero cutover slippage; local RAG lab enforces pre-retrieval tenant/RBAC filtering &amp; deletion propagation."
+      "Governance, Releases & AI Data",
+      "Uncontrolled drift, missing data, and leaky retrieval break trust. Solved via immutable YAML promotions, PR/schema gates, Unity Catalog, RLS/CLS, and Key Vault — zero cutover slippage, plus local RAG lab enforcing tenant/RBAC filtering and deletion propagation."
     ]
   ],
   "experience": [

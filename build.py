@@ -364,12 +364,12 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     story.append(Spacer(1, 3))
     summary_lines = list(p['summaryBullets'])
     if idx > 1:
-        summary_lines[0] = f'<b>Target Role Alignment ({escape(title)}):</b> {escape(focus)}'
+        summary_lines[0] = escape(focus)
     else:
         summary_lines[0] = escape(summary_lines[0])
     for s_idx, line_txt in enumerate(summary_lines):
-        txt = line_txt if s_idx == 0 else escape(line_txt)
-        story.append(Paragraph(f'<font color="#0f766e">•</font>&nbsp;{txt}', S_BULLET))
+        txt = line_txt
+        story.append(Paragraph(f'<font color="#94a3b8">•</font>&nbsp;&nbsp;{txt}', S_BULLET))
 
     # Professional Experience
     story.append(Spacer(1, 3))
@@ -380,9 +380,9 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
             left = f'<b>{escape(job["role"])}</b>, <i>{escape(job["org"])}</i>'
             story.append(role_header_row(left, job['dates'], job['location']))
             bullets = list(job['bullets'])
-            for lead, detail in bullets:
+            for _lead, detail in bullets:
                 story.append(Paragraph(
-                    f'<font color="#0f766e">•</font>&nbsp;<b>{escape(lead)}:</b> {escape(detail)}',
+                    f'<font color="#94a3b8">•</font>&nbsp;&nbsp;{escape(detail)}',
                     S_BULLET,
                 ))
             story.append(Spacer(1, 3))
@@ -393,9 +393,9 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
             inner_w = USABLE_W - 12
             for sr in job['subroles']:
                 sub_flows.append(role_header_row(escape(sr['role']), sr['dates'], sr['location'], style=S_SUBROLE, width=inner_w))
-                for lead, detail in sr['bullets']:
+                for _lead, detail in sr['bullets']:
                     sub_flows.append(Paragraph(
-                        f'<font color="#0f766e">•</font>&nbsp;<b>{escape(lead)}:</b> {escape(detail)}',
+                        f'<font color="#94a3b8">•</font>&nbsp;&nbsp;{escape(detail)}',
                         S_SUBBULLET,
                     ))
                 sub_flows.append(Spacer(1, 1.5))
@@ -446,41 +446,40 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         USABLE_W, gap_x=6, gap_y=5.5,
     ))
 
-    # Architecture-to-Outcome Highlights (3-col Rounded Cards — zero repetition)
+    # Architecture & Delivery Highlights (3-col calm cards — no bold inline prefixes)
     if p.get('corePillarsSummary'):
         story.append(Spacer(1, 5.5))
-        story.append(section_bar('Architecture & Delivery Highlights (Problem → Pattern → Proof)'))
+        story.append(section_bar('Selected Outcomes'))
         story.append(Spacer(1, 4.5))
         col_w3d = (USABLE_W - 12) / 3.0
         deep_cards = [
             RoundedCard(
-                [Paragraph(escape(d_title), S_CARD_TITLE), Spacer(1, 1.5), Paragraph(d_body, S_CARD_BODY)],
-                width=col_w3d, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=8, pad_y=6.0,
+                [Paragraph(escape(d_title), S_CARD_TITLE), Spacer(1, 1.5), Paragraph(escape(d_body), S_CARD_BODY)],
+                width=col_w3d, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=8, pad_y=6.5,
                 accent=None, valign='top',
             )
             for d_title, d_body in p['corePillarsSummary']
         ]
         story.append(RoundedGrid([deep_cards], USABLE_W, gap_x=6, gap_y=5.5))
 
-    # Role Focus & Independent Architecture Proof (Rounded Highlight Box)
-    story.append(Spacer(1, 5.5))
-    story.append(section_bar('Role Focus & Independent Project (Synthetic Data)'))
+    # Role Focus & Independent Architecture Proof (calm, scannable prose — no bold side labels)
+    story.append(Spacer(1, 6))
+    story.append(section_bar('Featured Case Study (Synthetic Data)'))
     story.append(Spacer(1, 4.5))
     cat, c_title, c_tech, c_res, c_prob, _, c_choice, c_test, c_limit = cases[i]
     proof_content = [
-        Paragraph(f'<b>Core Focus ({escape(title)}):</b> {escape(focuses[idx][0])}.', S_CARD_BODY),
-        Spacer(1, 2),
-        Paragraph(f'<b>Role Proof / Focus Highlight:</b> {escape(focuses[idx][1])}', S_CARD_BODY),
-        Spacer(1, 3),
         Paragraph(
-            f'<b>{escape(c_title)}</b> &nbsp;<font color="#0f766e"><i>({escape(cat)} · {escape(c_tech)} · {escape(c_res)})</i></font>',
+            f'<b>{escape(c_title)}</b> &nbsp;<font color="#475569"><i>{escape(cat)} · {escape(c_tech)} · {escape(c_res)}</i></font>',
             S_CARD_TITLE,
         ),
-        Paragraph(f'<b>Design Decision:</b> {escape(c_choice)}', S_CARD_BODY),
         Spacer(1, 2),
-        Paragraph(f'<b>Synthetic Fixture Verification:</b> {escape(c_test)} <i>(Local synthetic demonstration; not a client deployment.)</i>', S_CARD_BODY),
+        Paragraph(escape(focuses[idx][1]), S_CARD_BODY),
+        Spacer(1, 2.5),
+        Paragraph(escape(c_choice), S_CARD_BODY),
+        Spacer(1, 2.5),
+        Paragraph(f'<font color="#475569">{escape(c_test)} <i>(Local synthetic fixture; not a client deployment.)</i></font>', S_CARD_BODY),
         Spacer(1, 2),
-        Paragraph(f'<b>Production Validation:</b> {escape(c_limit)}', S_CARD_BODY),
+        Paragraph(f'<font color="#475569">Next validation: {escape(c_limit)}</font>', S_CARD_BODY),
     ]
     story.append(RoundedCard(
         proof_content, width=USABLE_W, bg=CALLOUT_BG, border=CARD_BORDER, radius=7.5,
