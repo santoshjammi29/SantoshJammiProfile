@@ -356,7 +356,7 @@ def role_header_row(left_markup, dates, location, style=S_ROLE, width=USABLE_W):
     ]))
     return t
 
-def make_canvas_cls(footer_left, footer_mid):
+def make_canvas_cls(footer_left, footer_mid, footer_url):
     class NumberedCanvas(Canvas):
         def __init__(self, *args, **kwargs):
             kwargs['invariant'] = 1
@@ -364,6 +364,13 @@ def make_canvas_cls(footer_left, footer_mid):
             self._saved_page_states = []
 
         def showPage(self):
+            from reportlab.pdfbase.pdfmetrics import stringWidth
+            mid_w = stringWidth(footer_mid, 'Helvetica', 7.8)
+            self.linkURL(
+                footer_url,
+                (PAGE_W / 2 - mid_w / 2 - 2, 12, PAGE_W / 2 + mid_w / 2 + 2, 24),
+                relative=0,
+            )
             self._saved_page_states.append(dict(self.__dict__))
             self._startPage()
 
@@ -383,7 +390,9 @@ def make_canvas_cls(footer_left, footer_mid):
             self.setFont('Helvetica', 7.8)
             self.setFillColor(MUTED)
             self.drawString(MARGIN_X, 15, footer_left)
+            self.setFillColor(TEAL)
             self.drawCentredString(PAGE_W / 2, 15, footer_mid)
+            self.setFillColor(MUTED)
             self.drawRightString(PAGE_W - MARGIN_X, 15, f'{self._pageNumber} / {page_count}')
             self.restoreState()
     return NumberedCanvas
@@ -411,13 +420,13 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     ))
     story.append(Spacer(1, 2))
     contact_html = (
-        f'<a href="{escape(p["linkedin"])}" color="#0f766e">linkedin.com/in/santoshjammi29</a>'
+        f'<a href="{escape(p["linkedin"])}" color="#0f766e">LinkedIn</a>'
         f'&nbsp;&nbsp;•&nbsp;&nbsp;'
-        f'<a href="{escape(p["github"])}" color="#0f766e">github.com/santoshjammi29</a>'
+        f'<a href="{escape(p["github"])}" color="#0f766e">GitHub</a>'
         f'&nbsp;&nbsp;•&nbsp;&nbsp;'
-        f'<a href="{escape(p["pagesUrl"])}" color="#0f766e">Live Portfolio</a>'
+        f'<a href="{escape(p["pagesUrl"])}" color="#0f766e">Portfolio</a>'
         f'&nbsp;&nbsp;•&nbsp;&nbsp;'
-        f'<a href="{escape(p["writing"])}" color="#0f766e">moderndataengineer.uk</a>'
+        f'<a href="{escape(p["writing"])}" color="#0f766e">Modern Data Engineer</a>'
         f'&nbsp;&nbsp;•&nbsp;&nbsp;'
         f'<font color="#1e293b">{escape(p["location"])}</font>'
     )
@@ -537,9 +546,11 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     story.append(section_bar('Featured Case Study (Synthetic Data)'))
     story.append(Spacer(1, 4.5))
     cat, c_title, c_tech, c_res, c_prob, _, c_choice, c_test, c_limit = cases[i]
+    case_doc_url = f'{p["github"].rstrip("/")}/SantoshJammiProfile/blob/main/docs/{i+1:02}.md'
     proof_content = [
         Paragraph(
-            f'<b>{escape(c_title)}</b> &nbsp;<font color="#475569"><i>{escape(cat)} · {escape(c_tech)} · {escape(c_res)}</i></font>',
+            f'<a href="{escape(case_doc_url)}" color="#0f766e"><b>{escape(c_title)}</b></a>'
+            f' &nbsp;<font color="#475569"><i>{escape(cat)} · {escape(c_tech)} · {escape(c_res)}</i></font>',
             S_CARD_TITLE,
         ),
         Spacer(1, 2),
@@ -595,7 +606,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         S_CARD_BODY,
     ))
 
-    canvas_cls = make_canvas_cls(f"{p['name']} · {role_subtitle}", 'santoshjammi29.github.io/SantoshJammiProfile')
+    canvas_cls = make_canvas_cls(f"{p['name']} · {role_subtitle}", 'Portfolio', p['pagesUrl'])
     doc.build(story, canvasmaker=canvas_cls)
     assert doc.page == 2, f'{slug}.pdf rendered {doc.page} pages (expected 2)'
 
