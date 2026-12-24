@@ -52,14 +52,84 @@ DIVIDER_SOFT = HexColor('#e2e8f0')
 
 ROLE_SKILL_ORDER = {
     'general': ['lakehouse', 'compute', 'azure', 'dataops', 'analytics', 'finops'],
-    'senior-data-engineer': ['lakehouse', 'compute', 'azure', 'analytics', 'dataops', 'finops'],
-    'devops-engineer': ['dataops', 'azure', 'lakehouse', 'compute', 'analytics', 'finops'],
+    'senior-data-engineer': ['lakehouse', 'compute', 'analytics', 'azure', 'dataops', 'finops'],
+    'devops-engineer': ['dataops', 'azure', 'compute', 'lakehouse', 'finops', 'analytics'],
     'databricks-engineer': ['compute', 'lakehouse', 'dataops', 'azure', 'analytics', 'finops'],
     'ai-data-engineer': ['finops', 'compute', 'lakehouse', 'dataops', 'analytics', 'azure'],
     'azure-data-engineer': ['azure', 'lakehouse', 'compute', 'dataops', 'analytics', 'finops'],
-    'data-platform-engineer': ['dataops', 'azure', 'lakehouse', 'compute', 'analytics', 'finops'],
+    'data-platform-engineer': ['dataops', 'lakehouse', 'azure', 'analytics', 'compute', 'finops'],
     'analytics-engineer': ['analytics', 'lakehouse', 'compute', 'azure', 'dataops', 'finops'],
-    'data-architect': ['lakehouse', 'dataops', 'azure', 'analytics', 'compute', 'finops'],
+    'data-architect': ['lakehouse', 'dataops', 'analytics', 'azure', 'compute', 'finops'],
+}
+
+# Verified role-specific ordering & KPI strips (100% grounded in profile.json, cases.json, ecosystem — zero fabricated stats)
+# TCS bullet indices: 0=Onsite Leadership, 1=Lakehouse/CDC, 2=Cloud FinOps/ADF, 3=Fabric/Power BI, 4=DevOps/YAML
+# Cert indices: 0=DP-600, 1=DP-203, 2=PL-300, 3=AI-900, 4=DP-900, 5=AZ-900
+# Outcomes indices: 0=Ordered CDC & Lakehouse, 1=SQL/Spark/Fabric Speed, 2=Governance/Releases/AI Data
+ROLE_PROFILES = {
+    'general': {
+        'tcs_order': [0, 1, 2, 3, 4],
+        'cert_order': [0, 1, 2, 3, 4, 5],
+        'summary_order': [0, 1, 2, 3],
+        'outcomes_order': [0, 1, 2],
+        'metrics': [['8+ Yrs', 'Regulated BFSI'], ['5TB+', 'Lakehouse Scale'], ['40%', 'Latency Cut'], ['100%', 'CDC Consistency'], ['0', 'Cutover Slippage'], ['6', 'Microsoft Certs']],
+    },
+    'senior-data-engineer': {
+        'tcs_order': [1, 0, 2, 4, 3],
+        'cert_order': [1, 0, 2, 4, 3, 5],
+        'summary_order': [0, 1, 2, 3],
+        'outcomes_order': [0, 1, 2],
+        'metrics': [['8+ Yrs', 'Regulated BFSI'], ['5TB+', 'Medallion Scale'], ['100%', 'CDC Consistency'], ['40%', 'Latency Cut'], ['0', 'Cutover Slippage'], ['6', 'Microsoft Certs']],
+    },
+    'devops-engineer': {
+        'tcs_order': [4, 0, 1, 2, 3],
+        'cert_order': [5, 1, 0, 4, 3, 2],
+        'summary_order': [0, 2, 1, 3],
+        'outcomes_order': [2, 0, 1],
+        'metrics': [['4 Envs', 'Dev-QA-UAT-Prod'], ['0', 'Cutover Slippage'], ['152', 'SDLC Controls'], ['30', 'Incident Playbooks'], ['100%', 'Idempotent Runs'], ['AZ-900', 'Cloud Certified']],
+    },
+    'databricks-engineer': {
+        'tcs_order': [1, 2, 4, 0, 3],
+        'cert_order': [1, 0, 4, 2, 3, 5],
+        'summary_order': [0, 1, 2, 3],
+        'outcomes_order': [1, 0, 2],
+        'metrics': [['5TB+', 'Delta Lakehouse'], ['40%', 'Latency Cut'], ['40%', 'Query Gain (LTI)'], ['100%', 'MERGE Integrity'], ['95', 'Arch Whiteboards'], ['DP-203', 'Azure DE Cert']],
+    },
+    'ai-data-engineer': {
+        'tcs_order': [1, 4, 0, 2, 3],
+        'cert_order': [3, 0, 1, 4, 2, 5],
+        'summary_order': [0, 3, 1, 2],
+        'outcomes_order': [2, 0, 1],
+        'metrics': [['AI-900', 'Azure AI Cert'], ['14,300', 'Indexed Items'], ['5TB+', 'Governed Data'], ['8', 'Verified Fixtures'], ['100%', 'Tenant Isolation'], ['8+ Yrs', 'Regulated BFSI']],
+    },
+    'azure-data-engineer': {
+        'tcs_order': [2, 1, 4, 0, 3],
+        'cert_order': [1, 0, 5, 4, 2, 3],
+        'summary_order': [0, 2, 1, 3],
+        'outcomes_order': [1, 0, 2],
+        'metrics': [['DP-203', 'Azure DE Cert'], ['40%', 'ADF/Lat Cut'], ['40%', 'Query Gain (LTI)'], ['5TB+', 'ADLS Gen2'], ['0', 'Cutover Slippage'], ['6', 'Microsoft Certs']],
+    },
+    'data-platform-engineer': {
+        'tcs_order': [0, 4, 1, 2, 3],
+        'cert_order': [1, 5, 0, 4, 3, 2],
+        'summary_order': [0, 2, 3, 1],
+        'outcomes_order': [2, 0, 1],
+        'metrics': [['5+ Eng', 'Offshore Delivery'], ['0', 'Cutover Slippage'], ['30', 'Incident Playbooks'], ['152', 'SDLC Controls'], ['100%', 'CDC Consistency'], ['11', 'Lab Calculators']],
+    },
+    'analytics-engineer': {
+        'tcs_order': [3, 1, 2, 0, 4],
+        'cert_order': [0, 2, 1, 4, 3, 5],
+        'summary_order': [0, 1, 3, 2],
+        'outcomes_order': [1, 0, 2],
+        'metrics': [['DP-600', 'Fabric Cert'], ['PL-300', 'Power BI Cert'], ['25%', 'Report Speed'], ['15%', 'T-SQL Gain'], ['20%', 'Model Accuracy'], ['0', 'Refresh Failures']],
+    },
+    'data-architect': {
+        'tcs_order': [0, 1, 3, 4, 2],
+        'cert_order': [0, 1, 2, 3, 4, 5],
+        'summary_order': [0, 1, 2, 3],
+        'outcomes_order': [0, 2, 1],
+        'metrics': [['8+ Yrs', 'Regulated BFSI'], ['5+ Eng', 'Team Led'], ['0', 'Cutover Slippage'], ['3,591', 'Arch Scenarios'], ['95', 'Whiteboards'], ['6', 'Microsoft Certs']],
+    },
 }
 
 class PillBadge(Flowable):
@@ -354,22 +424,20 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     story.append(Paragraph(contact_html, S_CONTACT))
     story.append(Spacer(1, 5))
 
-    # Executive Impact Strip (Rounded KPI Pill Bar)
-    if p.get('keyMetrics'):
-        story.append(RoundedMetricStrip(p['keyMetrics'], USABLE_W, radius=7.5))
-        story.append(Spacer(1, 5))
+    rp = ROLE_PROFILES.get(slug, ROLE_PROFILES['general'])
+    # Executive Impact Strip (Role-Tailored Rounded KPI Pill Bar)
+    story.append(RoundedMetricStrip(rp['metrics'], USABLE_W, radius=7.5))
+    story.append(Spacer(1, 5))
 
     # Professional Summary
     story.append(section_bar('Professional Summary'))
     story.append(Spacer(1, 3))
-    summary_lines = list(p['summaryBullets'])
+    base_summary = list(p['summaryBullets'])
     if idx > 1:
-        summary_lines[0] = escape(focus)
-    else:
-        summary_lines[0] = escape(summary_lines[0])
-    for s_idx, line_txt in enumerate(summary_lines):
-        txt = line_txt
-        story.append(Paragraph(f'<font color="#94a3b8">•</font>&nbsp;&nbsp;{txt}', S_BULLET))
+        base_summary[0] = focus
+    summary_lines = [base_summary[si] for si in rp['summary_order']]
+    for line_txt in summary_lines:
+        story.append(Paragraph(f'<font color="#94a3b8">•</font>&nbsp;&nbsp;{escape(line_txt)}', S_BULLET))
 
     # Professional Experience
     story.append(Spacer(1, 3))
@@ -379,7 +447,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         if 'subroles' not in job:
             left = f'<b>{escape(job["role"])}</b>, <i>{escape(job["org"])}</i>'
             story.append(role_header_row(left, job['dates'], job['location']))
-            bullets = list(job['bullets'])
+            bullets = [job['bullets'][bi] for bi in rp['tcs_order']] if exp_idx == 0 else list(job['bullets'])
             for _lead, detail in bullets:
                 story.append(Paragraph(
                     f'<font color="#94a3b8">•</font>&nbsp;&nbsp;{escape(detail)}',
@@ -412,6 +480,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     story.append(Spacer(1, 4))
     story.append(section_bar('Certifications'))
     story.append(Spacer(1, 5))
+    ordered_certs = [p['certifications'][ci] for ci in rp['cert_order']]
     cert_cards = [
         RoundedCard(
             [Paragraph(escape(cert_name), S_CERT_TITLE), Spacer(1, 3.0), PillBadge(cert_code)],
@@ -419,7 +488,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
             bg=CARD_BG, border=CARD_BORDER, radius=6.0, pad_x=8, pad_y=5.0,
             accent=None, valign='middle', min_height=40,
         )
-        for cert_name, cert_code in p['certifications']
+        for cert_name, cert_code in ordered_certs
     ]
     story.append(RoundedGrid([cert_cards[0:3], cert_cards[3:6]], USABLE_W, gap_x=6, gap_y=5))
 
@@ -452,13 +521,14 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         story.append(section_bar('Selected Outcomes'))
         story.append(Spacer(1, 4.5))
         col_w3d = (USABLE_W - 12) / 3.0
+        ordered_outcomes = [p['corePillarsSummary'][oi] for oi in rp['outcomes_order']]
         deep_cards = [
             RoundedCard(
                 [Paragraph(escape(d_title), S_CARD_TITLE), Spacer(1, 1.5), Paragraph(escape(d_body), S_CARD_BODY)],
                 width=col_w3d, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=8, pad_y=6.5,
                 accent=None, valign='top',
             )
-            for d_title, d_body in p['corePillarsSummary']
+            for d_title, d_body in ordered_outcomes
         ]
         story.append(RoundedGrid([deep_cards], USABLE_W, gap_x=6, gap_y=5.5))
 
