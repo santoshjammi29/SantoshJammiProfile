@@ -6,7 +6,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor
 from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak, KeepTogether, Flowable
 
 def read(f): return Path(f).read_text(encoding='utf-8')
 def load(f): return json.loads(read(f))
@@ -42,14 +42,183 @@ INK = HexColor('#0f172a')
 BODY = HexColor('#1e293b')
 MUTED = HexColor('#475569')
 TEAL = HexColor('#0f766e')
+TEAL_SOFT = HexColor('#ccfbf1')
+TEAL_BORDER = HexColor('#99f6e4')
 CARD_BG = HexColor('#f8fafc')
 CALLOUT_BG = HexColor('#f0fdfa')
 BORDER = HexColor('#cbd5e1')
-CARD_BORDER = HexColor('#e2e8f0')
+CARD_BORDER = HexColor('#dbe4ee')
+DIVIDER_SOFT = HexColor('#e2e8f0')
 
 PAGE_W, PAGE_H = A4
 MARGIN_X = 34
 USABLE_W = PAGE_W - 2 * MARGIN_X
+
+class RoundedSectionBar(Flowable):
+    def __init__(self, title, width=USABLE_W):
+        super().__init__()
+        self.title = title.upper()
+        self.width = width
+        self.height = 14
+
+    def draw(self):
+        c = self.canv
+        c.saveState()
+        c.setFont('Helvetica-Bold', 9.0)
+        c.setFillColor(INK)
+        c.drawString(0, 5.2, self.title)
+        # Subtle full-width hairline track
+        c.setFillColor(DIVIDER_SOFT)
+        c.roundRect(0, 0.8, self.width, 1.4, 0.7, stroke=0, fill=1)
+        # Crisp rounded teal accent pill
+        c.setFillColor(TEAL)
+        c.roundRect(0, 0.2, 54, 2.6, 1.3, stroke=0, fill=1)
+        c.restoreState()
+
+
+def section_bar(title):
+    return RoundedSectionBar(title, USABLE_W)
+
+
+def _measure_flowables(flowables, inner_w):
+    heights = []
+    for f in flowables:
+        _, h = f.wrap(inner_w, 10000)
+        heights.append(h)
+    return heights, sum(heights)
+
+
+class RoundedCard(Flowable):
+    def __init__(self, flowables, width, bg=CARD_BG, border=CARD_BORDER, radius=6.5,
+                 pad_x=9, pad_y=6, accent=None, accent_pos='top', valign='top', min_height=0,
+                 stroke_w=0.6):
+        super().__init__()
+        self.flowables = flowables
+        self.width = width
+        self.bg = bg
+        self.border = border
+        self.radius = radius
+        self.pad_x = pad_x
+        self.pad_y = pad_y
+        self.accent = accent
+        self.accent_pos = accent_pos
+        self.valign = valign
+        self.min_height = min_height
+        self.stroke_w = stroke_w
+        self._heights = []
+        self._content_h = 0
+        self.height = min_height
+
+    def wrap(self, availWidth, availHeight):
+        extra_left = 3.0 if (self.accent and self.accent_pos == 'left') else 0.0
+        extra_top = 2.0 if (self.accent and self.accent_pos == 'top') else 0.0
+        inner_w = max(10, self.width - 2 * self.pad_x - extra_left)
+        self._heights, self._content_h = _measure_flowables(self.flowables, inner_w)
+        self.height = max(self.min_height, self._content_h + 2 * self.pad_y + extra_top)
+        return self.width, self.height
+
+    def draw(self):
+        c = self.canv
+        w, h, r = self.width, self.height, self.radius
+        c.saveState()
+        # Rounded card body
+        c.setFillColor(self.bg)
+        c.setStrokeColor(self.border)
+        c.setLineWidth(self.stroke_w)
+        c.roundRect(0, 0, w, h, r, stroke=1, fill=1)
+        # Clean rounded inset accent pill (never juts past corner radius)
+        if self.accent:
+            c.setFillColor(self.accent)
+            if self.accent_pos == 'top':
+                c.roundRect(r + 2, h - 2.6, max(12, w - 2 * (r + 2)), 2.0, 1.0, stroke=0, fill=1)
+            elif self.accent_pos == 'left':
+                c.roundRect(3.2, r + 1.5, 2.2, max(8, h - 2 * (r + 1.5)), 1.1, stroke=0, fill=1)
+        # Draw inner flowables
+        extra_left = 3.0 if (self.accent and self.accent_pos == 'left') else 0.0
+        extra_top = 2.0 if (self.accent and self.accent_pos == 'top') else 0.0
+        inner_x = self.pad_x + extra_left
+        if self.valign == 'middle':
+            cur_y = (h - extra_top + self._content_h) / 2.0
+        else:
+            cur_y = h - self.pad_y - extra_top
+        for f, fh in zip(self.flowables, self._heights):
+            cur_y -= fh
+            f.drawOn(c, inner_x, cur_y)
+        c.restoreState()
+
+
+class RoundedGrid(Flowable):
+    def __init__(self, rows, total_width=USABLE_W, gap_x=6, gap_y=6):
+        super().__init__()
+        self.rows = rows
+        self.width = total_width
+        self.gap_x = gap_x
+        self.gap_y = gap_y
+        self._row_heights = []
+        self.height = 0
+
+    def wrap(self, availWidth, availHeight):
+        self._row_heights = []
+        for row in self.rows:
+            cols = len(row)
+            card_w = (self.width - self.gap_x * (cols - 1)) / float(cols)
+            max_h = 0
+            for card in row:
+                card.width = card_w
+                _, ch = card.wrap(card_w, availHeight)
+                max_h = max(max_h, ch)
+            for card in row:
+                card.height = max_h
+            self._row_heights.append(max_h)
+        self.height = sum(self._row_heights) + self.gap_y * max(0, len(self.rows) - 1)
+        return self.width, self.height
+
+    def draw(self):
+        c = self.canv
+        cur_y = self.height
+        for row, rh in zip(self.rows, self._row_heights):
+            cur_y -= rh
+            cols = len(row)
+            card_w = (self.width - self.gap_x * (cols - 1)) / float(cols)
+            for j, card in enumerate(row):
+                card.drawOn(c, j * (card_w + self.gap_x), cur_y)
+            cur_y -= self.gap_y
+
+
+class RoundedMetricStrip(Flowable):
+    def __init__(self, items, total_width=USABLE_W, radius=7.5):
+        super().__init__()
+        self.items = items
+        self.width = total_width
+        self.radius = radius
+        self.height = 36
+
+    def draw(self):
+        c = self.canv
+        w, h, r = self.width, self.height, self.radius
+        n = len(self.items)
+        col_w = w / float(n)
+        c.saveState()
+        c.setFillColor(CARD_BG)
+        c.setStrokeColor(CARD_BORDER)
+        c.setLineWidth(0.7)
+        c.roundRect(0, 0, w, h, r, stroke=1, fill=1)
+        # Subtle top teal pill spanning nicely inside corners
+        c.setFillColor(TEAL)
+        c.roundRect(r + 4, h - 2.6, w - 2 * (r + 4), 2.0, 1.0, stroke=0, fill=1)
+        for i, (val, lbl) in enumerate(self.items):
+            cx = i * col_w + col_w / 2.0
+            if i > 0:
+                c.setStrokeColor(DIVIDER_SOFT)
+                c.setLineWidth(0.6)
+                c.line(i * col_w, 8, i * col_w, h - 9)
+            c.setFont('Helvetica-Bold', 10.6)
+            c.setFillColor(TEAL)
+            c.drawCentredString(cx, 17.5, val)
+            c.setFont('Helvetica-Bold', 6.4)
+            c.setFillColor(MUTED)
+            c.drawCentredString(cx, 8.0, lbl.upper())
+        c.restoreState()
 
 S_TITLE = ParagraphStyle('title', fontName='Helvetica', fontSize=11, leading=24, alignment=TA_CENTER, textColor=INK)
 S_CONTACT = ParagraphStyle('contact', fontName='Helvetica', fontSize=7.7, leading=10.5, alignment=TA_CENTER, textColor=MUTED)
@@ -60,29 +229,13 @@ S_DATE = ParagraphStyle('date', fontName='Helvetica', fontSize=8.0, leading=10.4
 S_BULLET = ParagraphStyle('bullet', fontName='Helvetica', fontSize=8.1, leading=10.8, textColor=BODY, leftIndent=9, firstLineIndent=-7, spaceAfter=1.8)
 S_SUBBULLET = ParagraphStyle('subbullet', fontName='Helvetica', fontSize=7.9, leading=10.5, textColor=BODY, leftIndent=9, firstLineIndent=-7, spaceAfter=1.4)
 S_CARD_TITLE = ParagraphStyle('ctitle', fontName='Helvetica-Bold', fontSize=8.0, leading=10.2, textColor=INK, spaceAfter=1.8)
-S_CARD_BODY = ParagraphStyle('cbody', fontName='Helvetica', fontSize=7.3, leading=9.7, textColor=BODY)
+S_CARD_BODY = ParagraphStyle('cbody', fontName='Helvetica', fontSize=7.25, leading=9.35, textColor=BODY)
 S_METRIC_VAL = ParagraphStyle('mval', fontName='Helvetica-Bold', fontSize=11.0, leading=12.8, alignment=TA_CENTER, textColor=TEAL)
 S_METRIC_LBL = ParagraphStyle('mlbl', fontName='Helvetica', fontSize=6.6, leading=8.0, alignment=TA_CENTER, textColor=MUTED)
 S_CERT_TITLE = ParagraphStyle('certt', fontName='Helvetica-Bold', fontSize=7.9, leading=10.0, textColor=INK)
 S_CERT_CODE = ParagraphStyle('certc', fontName='Helvetica-BoldOblique', fontSize=7.5, leading=9.5, textColor=TEAL)
 
-def section_bar(title):
-    t = Table(
-        [[Paragraph(escape(title.upper()), S_SEC), ''], ['', '']],
-        colWidths=[72, USABLE_W - 72],
-        rowHeights=[14, 2],
-    )
-    t.setStyle(TableStyle([
-        ('SPAN', (0, 0), (1, 0)),
-        ('LEFTPADDING', (0, 0), (-1, -1), 0),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 0),
-        ('TOPPADDING', (0, 0), (-1, -1), 0),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 0),
-        ('VALIGN', (0, 0), (-1, 0), 'BOTTOM'),
-        ('LINEBELOW', (0, 1), (0, 1), 1.8, TEAL),
-        ('LINEBELOW', (1, 1), (1, 1), 0.75, INK),
-    ]))
-    return t
+# (section_bar is defined via RoundedSectionBar above)
 
 def role_header_row(left_markup, dates, location, style=S_ROLE, width=USABLE_W):
     right_markup = f'<b>{escape(dates)}</b><br/>{escape(location)}' if location else f'<b>{escape(dates)}</b>'
@@ -136,8 +289,8 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         pagesize=A4,
         leftMargin=MARGIN_X,
         rightMargin=MARGIN_X,
-        topMargin=24,
-        bottomMargin=34,
+        topMargin=22,
+        bottomMargin=30,
         title=f"{p['name']} | {title}",
         author=p['name'],
     )
@@ -164,27 +317,9 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     story.append(Paragraph(contact_html, S_CONTACT))
     story.append(Spacer(1, 5))
 
-    # Executive Impact Strip
+    # Executive Impact Strip (Rounded KPI Pill Bar)
     if p.get('keyMetrics'):
-        m_items = p['keyMetrics']
-        m_col_w = USABLE_W / float(len(m_items))
-        m_row = [
-            [Paragraph(escape(val), S_METRIC_VAL), Paragraph(escape(lbl.upper()), S_METRIC_LBL)]
-            for val, lbl in m_items
-        ]
-        m_tbl = Table([m_row], colWidths=[m_col_w] * len(m_items))
-        m_tbl.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (-1, -1), CARD_BG),
-            ('BOX', (0, 0), (-1, -1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0, 0), (-1, -1), 0.4, CARD_BORDER),
-            ('LINEABOVE', (0, 0), (-1, 0), 1.6, TEAL),
-            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-            ('TOPPADDING', (0, 0), (-1, -1), 4),
-            ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
-            ('LEFTPADDING', (0, 0), (-1, -1), 2),
-            ('RIGHTPADDING', (0, 0), (-1, -1), 2),
-        ]))
-        story.append(m_tbl)
+        story.append(RoundedMetricStrip(p['keyMetrics'], USABLE_W, radius=7.5))
         story.append(Spacer(1, 5))
 
     # Professional Summary
@@ -239,122 +374,61 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
             ]))
             story.append(bar_tbl)
 
-    # Certifications (3x2 grid on Page 1)
-    story.append(Spacer(1, 3))
-    story.append(section_bar('Certifications'))
+    # Certifications (3x2 Rounded Card Grid on Page 1)
     story.append(Spacer(1, 4))
-    cert_cells = []
-    for cert_name, cert_code in p['certifications']:
-        cert_cells.append([
-            Paragraph(escape(cert_name), S_CERT_TITLE),
-            Paragraph(escape(cert_code), S_CERT_CODE),
-        ])
-    cert_rows = [cert_cells[0:3], cert_cells[3:6]]
-    col_w3 = (USABLE_W - 12) / 3.0
-    cert_grid_rows = []
-    for row in cert_rows:
-        styled_row = []
-        for cell_content in row:
-            card = Table([[cell_content]], colWidths=[col_w3], rowHeights=[38])
-            card.setStyle(TableStyle([
-                ('BACKGROUND', (0, 0), (0, 0), CARD_BG),
-                ('BOX', (0, 0), (0, 0), 0.5, CARD_BORDER),
-                ('LINEBEFORE', (0, 0), (0, 0), 2.0, TEAL),
-                ('VALIGN', (0, 0), (0, 0), 'MIDDLE'),
-                ('LEFTPADDING', (0, 0), (0, 0), 7),
-                ('RIGHTPADDING', (0, 0), (0, 0), 5),
-                ('TOPPADDING', (0, 0), (0, 0), 4),
-                ('BOTTOMPADDING', (0, 0), (0, 0), 4),
-            ]))
-            styled_row.append(card)
-        cert_grid_rows.append(styled_row)
-    cert_tbl = Table(cert_grid_rows, colWidths=[col_w3 + 4, col_w3 + 4, col_w3 + 4])
-    cert_tbl.setStyle(TableStyle([
-        ('LEFTPADDING', (0, 0), (-1, -1), 0),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 4),
-        ('TOPPADDING', (0, 0), (-1, -1), 0),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-    ]))
-    story.append(cert_tbl)
+    story.append(section_bar('Certifications'))
+    story.append(Spacer(1, 5))
+    cert_cards = [
+        RoundedCard(
+            [Paragraph(escape(cert_name), S_CERT_TITLE), Spacer(1, 1.5), Paragraph(escape(cert_code), S_CERT_CODE)],
+            width=(USABLE_W - 12) / 3.0,
+            bg=CARD_BG, border=CARD_BORDER, radius=6.0, pad_x=8, pad_y=4.5,
+            accent=TEAL, accent_pos='left', valign='middle', min_height=36,
+        )
+        for cert_name, cert_code in p['certifications']
+    ]
+    story.append(RoundedGrid([cert_cards[0:3], cert_cards[3:6]], USABLE_W, gap_x=6, gap_y=5))
 
     # Page 2
     story.append(PageBreak())
 
-    # Technical Competencies (2x3 pillar grid — 72 skills across DE, Spark, Azure, DataOps, SQL & AI/FDE)
+    # Technical Competencies (2x3 Rounded Pillar Grid — 72 skills, auto-sized, zero clipping)
     story.append(section_bar('Technical Skills & Architecture Matrix (72 Core Capabilities)'))
-    story.append(Spacer(1, 5))
-    col_w2 = (USABLE_W - 8) / 2.0
-    skill_cards = []
-    for pillar in p['skills']:
-        items_str = ' · '.join(pillar['items'])
-        card = Table(
-            [[[Paragraph(escape(pillar['title']), S_CARD_TITLE), Paragraph(escape(items_str), S_CARD_BODY)]]],
-            colWidths=[col_w2],
-            rowHeights=[76],
+    story.append(Spacer(1, 4.5))
+    col_w2 = (USABLE_W - 6) / 2.0
+    skill_cards = [
+        RoundedCard(
+            [Paragraph(escape(pillar['title']), S_CARD_TITLE), Paragraph(escape(' · '.join(pillar['items'])), S_CARD_BODY)],
+            width=col_w2, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=9, pad_y=5.5,
+            accent=TEAL, accent_pos='top', valign='top',
         )
-        card.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (0, 0), CARD_BG),
-            ('BOX', (0, 0), (0, 0), 0.5, CARD_BORDER),
-            ('LINEABOVE', (0, 0), (0, 0), 1.8, TEAL),
-            ('VALIGN', (0, 0), (0, 0), 'TOP'),
-            ('LEFTPADDING', (0, 0), (0, 0), 8),
-            ('RIGHTPADDING', (0, 0), (0, 0), 8),
-            ('TOPPADDING', (0, 0), (0, 0), 6),
-            ('BOTTOMPADDING', (0, 0), (0, 0), 5),
-        ]))
-        skill_cards.append(card)
-    skill_grid = Table(
+        for pillar in p['skills']
+    ]
+    story.append(RoundedGrid(
         [[skill_cards[r], skill_cards[r + 1]] for r in range(0, len(skill_cards), 2)],
-        colWidths=[col_w2 + 4, col_w2 + 4],
-    )
-    skill_grid.setStyle(TableStyle([
-        ('LEFTPADDING', (0, 0), (-1, -1), 0),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 4),
-        ('TOPPADDING', (0, 0), (-1, -1), 0),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-    ]))
-    story.append(skill_grid)
+        USABLE_W, gap_x=6, gap_y=5.5,
+    ))
 
-    # Deep Technical Coverage (DE · SQL · AI & FDE)
+    # Deep Technical Coverage (3-col Rounded Cards: DE · SQL · AI & FDE)
     if p.get('corePillarsSummary'):
-        story.append(Spacer(1, 4))
-        story.append(section_bar('Comprehensive Domain Coverage (Data Engineering · SQL · AI & FDE)'))
         story.append(Spacer(1, 5))
+        story.append(section_bar('Comprehensive Domain Coverage (Data Engineering · SQL · AI & FDE)'))
+        story.append(Spacer(1, 4.5))
         col_w3d = (USABLE_W - 12) / 3.0
-        deep_cards = []
-        for d_title, d_body in p['corePillarsSummary']:
-            dc = Table(
-                [[[Paragraph(escape(d_title), S_CARD_TITLE), Paragraph(escape(d_body), S_CARD_BODY)]]],
-                colWidths=[col_w3d],
-                rowHeights=[134],
+        deep_cards = [
+            RoundedCard(
+                [Paragraph(escape(d_title), S_CARD_TITLE), Paragraph(escape(d_body), S_CARD_BODY)],
+                width=col_w3d, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=8, pad_y=5.5,
+                accent=TEAL, accent_pos='left', valign='top',
             )
-            dc.setStyle(TableStyle([
-                ('BACKGROUND', (0, 0), (0, 0), CARD_BG),
-                ('BOX', (0, 0), (0, 0), 0.5, CARD_BORDER),
-                ('LINEBEFORE', (0, 0), (0, 0), 2.0, TEAL),
-                ('VALIGN', (0, 0), (0, 0), 'TOP'),
-                ('LEFTPADDING', (0, 0), (0, 0), 7),
-                ('RIGHTPADDING', (0, 0), (0, 0), 7),
-                ('TOPPADDING', (0, 0), (0, 0), 6),
-                ('BOTTOMPADDING', (0, 0), (0, 0), 6),
-            ]))
-            deep_cards.append(dc)
-        deep_grid = Table([[deep_cards[0], deep_cards[1], deep_cards[2]]], colWidths=[col_w3d + 4, col_w3d + 4, col_w3d + 4])
-        deep_grid.setStyle(TableStyle([
-            ('LEFTPADDING', (0, 0), (-1, -1), 0),
-            ('RIGHTPADDING', (0, 0), (-1, -1), 4),
-            ('TOPPADDING', (0, 0), (-1, -1), 0),
-            ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
-            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-        ]))
-        story.append(deep_grid)
+            for d_title, d_body in p['corePillarsSummary']
+        ]
+        story.append(RoundedGrid([deep_cards], USABLE_W, gap_x=6, gap_y=5.5))
 
-    # Role Focus & Independent Architecture Proof (Synthetic Data)
-    story.append(Spacer(1, 6))
+    # Role Focus & Independent Architecture Proof (Rounded Highlight Box)
+    story.append(Spacer(1, 5.5))
     story.append(section_bar('Role Focus & Independent Project (Synthetic Data)'))
-    story.append(Spacer(1, 5))
+    story.append(Spacer(1, 4.5))
     cat, c_title, c_tech, c_res, c_prob, _, c_choice, c_test, c_limit = cases[i]
     proof_content = [
         Paragraph(f'<b>Core Focus ({escape(title)}):</b> {escape(focuses[idx][0])}.', S_CARD_BODY),
@@ -369,58 +443,31 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         Spacer(1, 2),
         Paragraph(f'<b>Production Validation:</b> {escape(c_limit)}', S_CARD_BODY),
     ]
-    proof_box = Table([[proof_content]], colWidths=[USABLE_W])
-    proof_box.setStyle(TableStyle([
-        ('BACKGROUND', (0, 0), (0, 0), CALLOUT_BG),
-        ('BOX', (0, 0), (0, 0), 0.5, CARD_BORDER),
-        ('LINEBEFORE', (0, 0), (0, 0), 2.5, TEAL),
-        ('LEFTPADDING', (0, 0), (0, 0), 10),
-        ('RIGHTPADDING', (0, 0), (0, 0), 10),
-        ('TOPPADDING', (0, 0), (0, 0), 6),
-        ('BOTTOMPADDING', (0, 0), (0, 0), 6),
-    ]))
-    story.append(proof_box)
+    story.append(RoundedCard(
+        proof_content, width=USABLE_W, bg=CALLOUT_BG, border=TEAL_BORDER, radius=7.5,
+        pad_x=10, pad_y=7, accent=TEAL, accent_pos='left', valign='top', stroke_w=0.75,
+    ))
 
-    # Public Engineering Ecosystem
-    story.append(Spacer(1, 6))
+    # Public Engineering Ecosystem (2x2 Rounded Card Grid)
+    story.append(Spacer(1, 5.5))
     story.append(section_bar('Public Engineering Ecosystem'))
-    story.append(Spacer(1, 5))
-    eco_cards = []
-    for item in p['ecosystem']:
-        ec = Table(
-            [[[
+    story.append(Spacer(1, 4.5))
+    eco_cards = [
+        RoundedCard(
+            [
                 Paragraph(
                     f'<a href="{escape(item["url"])}" color="#0f172a"><b>{escape(item["title"])}</b></a>'
                     f' &nbsp;<font color="#0f766e"><b>[{escape(item["badge"])}]</b></font>',
                     S_CARD_TITLE,
                 ),
                 Paragraph(escape(item['description']), S_CARD_BODY),
-            ]]],
-            colWidths=[col_w2],
-            rowHeights=[52],
+            ],
+            width=col_w2, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=9, pad_y=5.5,
+            valign='top',
         )
-        ec.setStyle(TableStyle([
-            ('BACKGROUND', (0, 0), (0, 0), CARD_BG),
-            ('BOX', (0, 0), (0, 0), 0.5, CARD_BORDER),
-            ('VALIGN', (0, 0), (0, 0), 'TOP'),
-            ('LEFTPADDING', (0, 0), (0, 0), 8),
-            ('RIGHTPADDING', (0, 0), (0, 0), 8),
-            ('TOPPADDING', (0, 0), (0, 0), 6),
-            ('BOTTOMPADDING', (0, 0), (0, 0), 6),
-        ]))
-        eco_cards.append(ec)
-    eco_grid = Table(
-        [[eco_cards[0], eco_cards[1]], [eco_cards[2], eco_cards[3]]],
-        colWidths=[col_w2 + 4, col_w2 + 4],
-    )
-    eco_grid.setStyle(TableStyle([
-        ('LEFTPADDING', (0, 0), (-1, -1), 0),
-        ('RIGHTPADDING', (0, 0), (-1, -1), 4),
-        ('TOPPADDING', (0, 0), (-1, -1), 0),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
-        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-    ]))
-    story.append(eco_grid)
+        for item in p['ecosystem']
+    ]
+    story.append(RoundedGrid([[eco_cards[0], eco_cards[1]], [eco_cards[2], eco_cards[3]]], USABLE_W, gap_x=6, gap_y=5.5))
 
     # Education & Languages
     story.append(Spacer(1, 6))
