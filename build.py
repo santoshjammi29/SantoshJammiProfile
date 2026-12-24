@@ -42,13 +42,56 @@ INK = HexColor('#0f172a')
 BODY = HexColor('#1e293b')
 MUTED = HexColor('#475569')
 TEAL = HexColor('#0f766e')
-TEAL_SOFT = HexColor('#ccfbf1')
-TEAL_BORDER = HexColor('#99f6e4')
+PILL_BG = HexColor('#eef2f6')
+PILL_TEXT = HexColor('#334155')
 CARD_BG = HexColor('#f8fafc')
-CALLOUT_BG = HexColor('#f0fdfa')
+CALLOUT_BG = HexColor('#f8fafc')
 BORDER = HexColor('#cbd5e1')
 CARD_BORDER = HexColor('#dbe4ee')
 DIVIDER_SOFT = HexColor('#e2e8f0')
+
+ROLE_SKILL_ORDER = {
+    'general': ['lakehouse', 'compute', 'azure', 'dataops', 'analytics', 'finops'],
+    'senior-data-engineer': ['lakehouse', 'compute', 'azure', 'analytics', 'dataops', 'finops'],
+    'devops-engineer': ['dataops', 'azure', 'lakehouse', 'compute', 'analytics', 'finops'],
+    'databricks-engineer': ['compute', 'lakehouse', 'dataops', 'azure', 'analytics', 'finops'],
+    'ai-data-engineer': ['finops', 'compute', 'lakehouse', 'dataops', 'analytics', 'azure'],
+    'azure-data-engineer': ['azure', 'lakehouse', 'compute', 'dataops', 'analytics', 'finops'],
+    'data-platform-engineer': ['dataops', 'azure', 'lakehouse', 'compute', 'analytics', 'finops'],
+    'analytics-engineer': ['analytics', 'lakehouse', 'compute', 'azure', 'dataops', 'finops'],
+    'data-architect': ['lakehouse', 'dataops', 'azure', 'analytics', 'compute', 'finops'],
+}
+
+class PillBadge(Flowable):
+    def __init__(self, text, bg=PILL_BG, border=CARD_BORDER, fg=PILL_TEXT, font_size=6.7, pad_x=5.5, pad_y=2.2):
+        super().__init__()
+        self.text = text
+        self.bg = bg
+        self.border = border
+        self.fg = fg
+        self.font_size = font_size
+        self.pad_x = pad_x
+        self.pad_y = pad_y
+        self.height = font_size + 2 * pad_y + 1.0
+        self.width = 40
+
+    def wrap(self, availWidth, availHeight):
+        from reportlab.pdfbase.pdfmetrics import stringWidth
+        tw = stringWidth(self.text, 'Helvetica-Bold', self.font_size)
+        self.width = tw + 2 * self.pad_x
+        return self.width, self.height
+
+    def draw(self):
+        c = self.canv
+        c.saveState()
+        c.setFillColor(self.bg)
+        c.setStrokeColor(self.border)
+        c.setLineWidth(0.5)
+        c.roundRect(0, 0, self.width, self.height, self.height / 2.0, stroke=1, fill=1)
+        c.setFont('Helvetica-Bold', self.font_size)
+        c.setFillColor(self.fg)
+        c.drawCentredString(self.width / 2.0, self.pad_y + 1.1, self.text)
+        c.restoreState()
 
 PAGE_W, PAGE_H = A4
 MARGIN_X = 34
@@ -321,7 +364,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     story.append(Spacer(1, 3))
     summary_lines = list(p['summaryBullets'])
     if idx > 1:
-        summary_lines[0] = f'<b>Target Role Alignment ({escape(title)}):</b> {escape(focus)} ({escape(focuses[idx][0])}).'
+        summary_lines[0] = f'<b>Target Role Alignment ({escape(title)}):</b> {escape(focus)}'
     else:
         summary_lines[0] = escape(summary_lines[0])
     for s_idx, line_txt in enumerate(summary_lines):
@@ -337,8 +380,6 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
             left = f'<b>{escape(job["role"])}</b>, <i>{escape(job["org"])}</i>'
             story.append(role_header_row(left, job['dates'], job['location']))
             bullets = list(job['bullets'])
-            if exp_idx == 0 and idx > 0:
-                bullets.append(['Role Highlight', focuses[idx][1]])
             for lead, detail in bullets:
                 story.append(Paragraph(
                     f'<font color="#0f766e">•</font>&nbsp;<b>{escape(lead)}:</b> {escape(detail)}',
@@ -373,10 +414,10 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     story.append(Spacer(1, 5))
     cert_cards = [
         RoundedCard(
-            [Paragraph(escape(cert_name), S_CERT_TITLE), Spacer(1, 1.5), Paragraph(escape(cert_code), S_CERT_CODE)],
+            [Paragraph(escape(cert_name), S_CERT_TITLE), Spacer(1, 3.0), PillBadge(cert_code)],
             width=(USABLE_W - 12) / 3.0,
-            bg=CARD_BG, border=CARD_BORDER, radius=6.0, pad_x=8, pad_y=4.5,
-            accent=None, valign='middle', min_height=36,
+            bg=CARD_BG, border=CARD_BORDER, radius=6.0, pad_x=8, pad_y=5.0,
+            accent=None, valign='middle', min_height=40,
         )
         for cert_name, cert_code in p['certifications']
     ]
@@ -385,33 +426,36 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     # Page 2
     story.append(PageBreak())
 
-    # Technical Competencies (2x3 Rounded Pillar Grid — 72 skills, auto-sized, zero clipping)
+    # Technical Competencies (2x3 Rounded Pillar Grid — sorted per role so top 2 pillars lead Row 1)
     story.append(section_bar('Technical Skills & Architecture Matrix (72 Core Capabilities)'))
     story.append(Spacer(1, 4.5))
     col_w2 = (USABLE_W - 6) / 2.0
+    skill_map = {pillar['id']: pillar for pillar in p['skills']}
+    ordered_ids = ROLE_SKILL_ORDER.get(slug, [pl['id'] for pl in p['skills']])
+    ordered_pillars = [skill_map[pid] for pid in ordered_ids if pid in skill_map]
     skill_cards = [
         RoundedCard(
             [Paragraph(escape(pillar['title']), S_CARD_TITLE), Paragraph(escape(' · '.join(pillar['items'])), S_CARD_BODY)],
             width=col_w2, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=9, pad_y=5.5,
             accent=None, valign='top',
         )
-        for pillar in p['skills']
+        for pillar in ordered_pillars
     ]
     story.append(RoundedGrid(
         [[skill_cards[r], skill_cards[r + 1]] for r in range(0, len(skill_cards), 2)],
         USABLE_W, gap_x=6, gap_y=5.5,
     ))
 
-    # Deep Technical Coverage (3-col Rounded Cards: DE · SQL · AI & FDE)
+    # Architecture-to-Outcome Highlights (3-col Rounded Cards — zero repetition)
     if p.get('corePillarsSummary'):
-        story.append(Spacer(1, 5))
-        story.append(section_bar('Comprehensive Domain Coverage (Data Engineering · SQL · AI & FDE)'))
+        story.append(Spacer(1, 5.5))
+        story.append(section_bar('Architecture & Delivery Highlights (Problem → Pattern → Proof)'))
         story.append(Spacer(1, 4.5))
         col_w3d = (USABLE_W - 12) / 3.0
         deep_cards = [
             RoundedCard(
-                [Paragraph(escape(d_title), S_CARD_TITLE), Paragraph(escape(d_body), S_CARD_BODY)],
-                width=col_w3d, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=8, pad_y=5.5,
+                [Paragraph(escape(d_title), S_CARD_TITLE), Spacer(1, 1.5), Paragraph(d_body, S_CARD_BODY)],
+                width=col_w3d, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=8, pad_y=6.0,
                 accent=None, valign='top',
             )
             for d_title, d_body in p['corePillarsSummary']
@@ -425,6 +469,8 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     cat, c_title, c_tech, c_res, c_prob, _, c_choice, c_test, c_limit = cases[i]
     proof_content = [
         Paragraph(f'<b>Core Focus ({escape(title)}):</b> {escape(focuses[idx][0])}.', S_CARD_BODY),
+        Spacer(1, 2),
+        Paragraph(f'<b>Role Proof / Focus Highlight:</b> {escape(focuses[idx][1])}', S_CARD_BODY),
         Spacer(1, 3),
         Paragraph(
             f'<b>{escape(c_title)}</b> &nbsp;<font color="#0f766e"><i>({escape(cat)} · {escape(c_tech)} · {escape(c_res)})</i></font>',
@@ -449,13 +495,14 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         RoundedCard(
             [
                 Paragraph(
-                    f'<a href="{escape(item["url"])}" color="#0f172a"><b>{escape(item["title"])}</b></a>'
-                    f' &nbsp;<font color="#0f766e"><b>[{escape(item["badge"])}]</b></font>',
+                    f'<a href="{escape(item["url"])}" color="#0f172a"><b>{escape(item["title"])}</b></a>',
                     S_CARD_TITLE,
                 ),
+                PillBadge(item['badge'], font_size=6.3, pad_x=5.0, pad_y=1.8),
+                Spacer(1, 2.5),
                 Paragraph(escape(item['description']), S_CARD_BODY),
             ],
-            width=col_w2, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=9, pad_y=5.5,
+            width=col_w2, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=9, pad_y=6.0,
             valign='top',
         )
         for item in p['ecosystem']

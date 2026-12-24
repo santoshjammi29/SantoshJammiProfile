@@ -83,16 +83,16 @@
   ],
   "corePillarsSummary": [
     [
-      "Data Engineering & Distributed Compute",
-      "End-to-end Bronze-Silver-Gold pipelines: incremental ETL, ordered CDC with delete markers, idempotent Delta MERGE, SCD Type 2, schema evolution, BCDR Deep Clone & RPO/RTO playbooks, Spark 3.5+/4.0 internals (Catalyst, Tungsten, AQE, Photon), skew/spill triage, Structured Streaming (Event Hubs, Kafka, Debezium, watermarks, RocksDB state), ADF DIU/IR tuning, Auto Loader, Apache Airflow (deferrable ops & backfills), reusable ingestion frameworks, and DBU/CU FinOps."
+      "Ordered CDC & Lakehouse Reliability",
+      "<b>Problem:</b> Out-of-order events, retries, and deletes corrupt banking balances.<br/><b>Pattern:</b> Replay-safe Bronze-Silver-Gold, sequence ordering, delete markers &amp; idempotent Delta MERGE.<br/><b>Proof:</b> 5TB+ Lakehouse, 100% consistency across transient failures; local replay fixture verified."
     ],
     [
-      "SQL, Data Modeling & Analytics",
-      "Deep SQL fluency across ANSI SQL, CTEs, recursive queries, window functions, T-SQL/SQL Server, Azure SQL, Spark SQL, Databricks SQL, and DuckDB. Query plan analysis (EXPLAIN ANALYZE), indexing (B-Tree, GIN, BRIN, Columnstore), MVCC & lock contention, partitioning/clustering, Kimball star schemas, dbt Core/Mesh/Slim CI/contracts, Power BI (DAX, VertiPaq, aggregations), Direct Lake over OneLake, exact-grain semantic models, and control-total reconciliation."
+      "SQL, Spark & Fabric Performance",
+      "<b>Problem:</b> Skew, small files, and fan-out joins inflate latency and BI costs.<br/><b>Pattern:</b> Photon/AQE tuning, Liquid Clustering, exact-grain Kimball models &amp; Direct Lake over OneLake.<br/><b>Proof:</b> 40% latency cut (TCS), 40% query / 25% report speed gain (LTI), 15% T-SQL efficiency (Infosys)."
     ],
     [
-      "AI Data Foundations, Python, Security & FDE",
-      "Intermediate AI literacy (AI-900) applied to data reliability: RAG ingestion & chunking prep, embedding/vector metadata hygiene, pre-retrieval tenant/RBAC filtering, deletion propagation, lineage & revision-pinned citations, frozen-corpus retrieval evals, and agentic/prompt workflows (local labs). Paired with Python Full-Stack (FastAPI, Pydantic v2, Polars, DuckDB, Next.js 16), Zero Trust (Key Vault, Private Link DNS, OIDC/WIF, RLS/CLS, Unity Catalog, Purview), Terraform/Bicep IaC, and beginner FDE scoping."
+      "Governance, Releases & AI Data Prep",
+      "<b>Problem:</b> Uncontrolled drift, missing data, and leaky retrieval break trust.<br/><b>Pattern:</b> Immutable YAML promotions, PR/schema gates, Unity Catalog, RLS/CLS &amp; Key Vault.<br/><b>Proof:</b> Zero cutover slippage; local RAG lab enforces pre-retrieval tenant/RBAC filtering &amp; deletion propagation."
     ]
   ],
   "experience": [
@@ -104,23 +104,23 @@
       "bullets": [
         [
           "Onsite Leadership",
-          "Primary technical point of contact for Product Owners and Architects during a Netherlands regulated cutover ownership window; led forward-deployed scoping, platform integration, release risk controls, data contracts, reusable ingestion frameworks, SLA ownership, observability, and offshore delivery of 5+ engineers with zero schedule slippage."
+          "Primary technical POC for Product Owners and Architects on a Netherlands banking cutover; led scoping, SLA controls, and a 5+ engineer offshore team with zero schedule slippage."
         ],
         [
           "Lakehouse & Idempotency",
-          "Designed a robust Medallion Architecture (Bronze/Silver/Gold) on ADLS Gen2 managing 5TB+ data via incremental ETL, Auto Loader incremental ingestion, PySpark, ordered CDC, Liquid Clustering, Unity Catalog lineage, deletion propagation, and idempotent Delta MERGE for 100% consistency."
+          "Designed a 5TB+ Bronze-Silver-Gold Lakehouse on ADLS Gen2 and Databricks using PySpark, ordered CDC, Liquid Clustering, Unity Catalog, and idempotent Delta MERGE for 100% consistency."
         ],
         [
           "Cloud FinOps",
-          "Led compute optimization (ADF DIUs, Integration Runtime parallelism) and Photon/AQE tuning to resolve bottlenecks, reducing data pipeline latency by 40% and delivering recurring cloud cost savings."
+          "Tuned ADF DIUs, Integration Runtime parallelism, and Spark Photon/AQE to eliminate bottlenecks—cutting pipeline latency by 40% with recurring cloud savings."
         ],
         [
           "Fabric & Power BI",
-          "Architected resilient Microsoft Fabric semantic models using Direct Lake over OneLake with Kimball grain and aggregation tables, eliminating scheduled refresh failures for C-level dashboards."
+          "Architected Direct Lake semantic models over OneLake using exact-grain Kimball tables and aggregations, eliminating scheduled refresh failures for C-level dashboards."
         ],
         [
           "DevOps & Schema Evolution",
-          "Automated CI/CD via Azure DevOps YAML across Dev, QA, UAT, and Production with PR gates, approval checks, immutable artifact promotion, Key Vault secrets, Databricks Asset Bundles (DABs), rollback planning, and controlled schema evolution."
+          "Automated Dev-QA-UAT-Prod releases via Azure DevOps YAML with PR gates, Key Vault secrets, DABs, immutable promotion, rollback planning, and controlled schema evolution."
         ]
       ]
     },
