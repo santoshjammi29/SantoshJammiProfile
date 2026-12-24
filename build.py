@@ -67,12 +67,9 @@ class RoundedSectionBar(Flowable):
         c.setFont('Helvetica-Bold', 9.0)
         c.setFillColor(INK)
         c.drawString(0, 5.2, self.title)
-        # Subtle full-width hairline track
+        # Subtle full-width hairline track only (no green/teal accent bar)
         c.setFillColor(DIVIDER_SOFT)
-        c.roundRect(0, 0.8, self.width, 1.4, 0.7, stroke=0, fill=1)
-        # Crisp rounded teal accent pill
-        c.setFillColor(TEAL)
-        c.roundRect(0, 0.2, 54, 2.6, 1.3, stroke=0, fill=1)
+        c.roundRect(0, 0.8, self.width, 0.9, 0.45, stroke=0, fill=1)
         c.restoreState()
 
 
@@ -203,9 +200,6 @@ class RoundedMetricStrip(Flowable):
         c.setStrokeColor(CARD_BORDER)
         c.setLineWidth(0.7)
         c.roundRect(0, 0, w, h, r, stroke=1, fill=1)
-        # Subtle top teal pill spanning nicely inside corners
-        c.setFillColor(TEAL)
-        c.roundRect(r + 4, h - 2.6, w - 2 * (r + 4), 2.0, 1.0, stroke=0, fill=1)
         for i, (val, lbl) in enumerate(self.items):
             cx = i * col_w + col_w / 2.0
             if i > 0:
@@ -366,7 +360,6 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
                 sub_flows.append(Spacer(1, 1.5))
             bar_tbl = Table([[sub_flows]], colWidths=[USABLE_W])
             bar_tbl.setStyle(TableStyle([
-                ('LINEBEFORE', (0, 0), (0, 0), 1.8, TEAL),
                 ('LEFTPADDING', (0, 0), (0, 0), 10),
                 ('RIGHTPADDING', (0, 0), (0, 0), 0),
                 ('TOPPADDING', (0, 0), (0, 0), 0),
@@ -383,7 +376,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
             [Paragraph(escape(cert_name), S_CERT_TITLE), Spacer(1, 1.5), Paragraph(escape(cert_code), S_CERT_CODE)],
             width=(USABLE_W - 12) / 3.0,
             bg=CARD_BG, border=CARD_BORDER, radius=6.0, pad_x=8, pad_y=4.5,
-            accent=TEAL, accent_pos='left', valign='middle', min_height=36,
+            accent=None, valign='middle', min_height=36,
         )
         for cert_name, cert_code in p['certifications']
     ]
@@ -400,7 +393,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         RoundedCard(
             [Paragraph(escape(pillar['title']), S_CARD_TITLE), Paragraph(escape(' · '.join(pillar['items'])), S_CARD_BODY)],
             width=col_w2, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=9, pad_y=5.5,
-            accent=TEAL, accent_pos='top', valign='top',
+            accent=None, valign='top',
         )
         for pillar in p['skills']
     ]
@@ -419,7 +412,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
             RoundedCard(
                 [Paragraph(escape(d_title), S_CARD_TITLE), Paragraph(escape(d_body), S_CARD_BODY)],
                 width=col_w3d, bg=CARD_BG, border=CARD_BORDER, radius=6.5, pad_x=8, pad_y=5.5,
-                accent=TEAL, accent_pos='left', valign='top',
+                accent=None, valign='top',
             )
             for d_title, d_body in p['corePillarsSummary']
         ]
@@ -444,8 +437,8 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         Paragraph(f'<b>Production Validation:</b> {escape(c_limit)}', S_CARD_BODY),
     ]
     story.append(RoundedCard(
-        proof_content, width=USABLE_W, bg=CALLOUT_BG, border=TEAL_BORDER, radius=7.5,
-        pad_x=10, pad_y=7, accent=TEAL, accent_pos='left', valign='top', stroke_w=0.75,
+        proof_content, width=USABLE_W, bg=CALLOUT_BG, border=CARD_BORDER, radius=7.5,
+        pad_x=10, pad_y=7, accent=None, valign='top', stroke_w=0.7,
     ))
 
     # Public Engineering Ecosystem (2x2 Rounded Card Grid)
