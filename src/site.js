@@ -279,6 +279,14 @@ el('jobs').innerHTML = profile.history.map(([org, date, title, s]) =>
 
 el('roles').innerHTML = profile.roles.map(([id, title], i) => `<option value="${i}">${esc(title)}</option>`).join('');
 
+if (el('allResumes')) {
+  el('allResumes').innerHTML = profile.roles.map(([id, title, s]) =>
+    `<a class="resume-card" href="resume/${esc(id)}.pdf" target="_blank" rel="noopener noreferrer">` +
+    `<div class="resume-card-top"><strong>${esc(title)}</strong><span class="resume-badge">PDF ↗</span></div>` +
+    `<small>${esc(s)}</small></a>`
+  ).join('');
+}
+
 function role() {
   const [id, title, s, i] = profile.roles[+el('roles').value || 0];
   el('brief').innerHTML = `<h3>${esc(title)}</h3><p>${esc(s)}</p><div class="buttons"><a class="primary" href="resume/${esc(id)}.pdf">Open PDF ↗</a><button id="related" type="button" class="outline">${esc(cases[i][1])} ↗</button></div>`;

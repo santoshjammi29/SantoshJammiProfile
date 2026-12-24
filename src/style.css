@@ -1024,6 +1024,59 @@ pre {
   border-radius: 12px;
   padding: 14px 18px;
 }
+
+.resume-directory {
+  margin-top: 22px;
+  display: grid;
+  gap: 10px;
+}
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.resume-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--foreground);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+.resume-card:hover {
+  border-color: var(--accent);
+  background: var(--surface-2, var(--surface-1));
+}
+.resume-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+.resume-card small {
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.resume-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-link);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
 textarea { display: block; width: 100%; margin: 10px 0; resize: vertical; }
 
 /* Ecosystem & Contact */
