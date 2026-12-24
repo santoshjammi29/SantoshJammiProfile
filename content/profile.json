@@ -73,6 +73,28 @@
     "Drives Cloud FinOps, ADF DIU/IR parallelism, and Photon/AQE tuning (40% pipeline latency reduction), alongside Private Endpoints, Key Vault, and rollback/resilience controls.",
     "Maintains open-source handbook & web tooling across Python Full-Stack (FastAPI, Polars, DuckDB, Next.js 16), Airflow DAGs/backfills, dbt Slim CI, BCDR RPO/RTO playbooks, intermediate AI literacy (AI-900), and beginner FDE foundations."
   ],
+  "keyMetrics": [
+    ["8+ Yrs", "Regulated BFSI"],
+    ["5TB+", "Lakehouse Scale"],
+    ["40%", "Latency Reduction"],
+    ["100%", "CDC Consistency"],
+    ["0", "Cutover Slippage"],
+    ["6", "Microsoft Certs"]
+  ],
+  "corePillarsSummary": [
+    [
+      "Data Engineering & Distributed Compute",
+      "End-to-end Bronze-Silver-Gold pipelines: incremental ETL, ordered CDC with delete markers, idempotent Delta MERGE, SCD Type 2, schema evolution, BCDR Deep Clone & RPO/RTO playbooks, Spark 3.5+/4.0 internals (Catalyst, Tungsten, AQE, Photon), skew/spill triage, Structured Streaming (Event Hubs, Kafka, Debezium, watermarks, RocksDB state), ADF DIU/IR tuning, Auto Loader, Apache Airflow (deferrable ops & backfills), reusable ingestion frameworks, and DBU/CU FinOps."
+    ],
+    [
+      "SQL, Data Modeling & Analytics",
+      "Deep SQL fluency across ANSI SQL, CTEs, recursive queries, window functions, T-SQL/SQL Server, Azure SQL, Spark SQL, Databricks SQL, and DuckDB. Query plan analysis (EXPLAIN ANALYZE), indexing (B-Tree, GIN, BRIN, Columnstore), MVCC & lock contention, partitioning/clustering, Kimball star schemas, dbt Core/Mesh/Slim CI/contracts, Power BI (DAX, VertiPaq, aggregations), Direct Lake over OneLake, exact-grain semantic models, and control-total reconciliation."
+    ],
+    [
+      "AI Data Foundations, Python, Security & FDE",
+      "Intermediate AI literacy (AI-900) applied to data reliability: RAG ingestion & chunking prep, embedding/vector metadata hygiene, pre-retrieval tenant/RBAC filtering, deletion propagation, lineage & revision-pinned citations, frozen-corpus retrieval evals, and agentic/prompt workflows (local labs). Paired with Python Full-Stack (FastAPI, Pydantic v2, Polars, DuckDB, Next.js 16), Zero Trust (Key Vault, Private Link DNS, OIDC/WIF, RLS/CLS, Unity Catalog, Purview), Terraform/Bicep IaC, and beginner FDE scoping."
+    ]
+  ],
   "experience": [
     {
       "org": "Tata Consultancy Services",
@@ -174,13 +196,17 @@
       "refLabel": "Lakehouse Concepts",
       "items": [
         "Medallion & Ordered CDC",
-        "Delta Lake 3.x",
-        "Liquid Clustering",
-        "Deletion Vectors",
+        "Delta Lake 3.x & Deletion Vectors",
+        "Liquid Clustering & Z-Ordering",
         "Change Data Feed (CDF)",
-        "Iceberg & UniForm",
+        "Apache Iceberg & UniForm",
         "Fabric OneLake & Direct Lake",
-        "BCDR Deep Clone"
+        "BCDR Deep Clone & Time Travel",
+        "Write-Audit-Publish (WAP)",
+        "Schema Evolution & Backfills",
+        "Compaction & Small-File Hygiene",
+        "ACID Concurrency Control",
+        "Vacuum & Retention Policies"
       ]
     },
     {
@@ -190,14 +216,18 @@
       "refPath": "/code-practice",
       "refLabel": "PySpark & SQL Drills",
       "items": [
-        "Apache Spark 3.5+/4.0",
-        "PySpark & Spark SQL",
+        "Apache Spark 3.5+ / 4.0",
+        "PySpark & Arrow/Pandas UDFs",
+        "Spark SQL & Databricks SQL",
         "Databricks Photon & AQE",
-        "Skew & Spill Triage",
-        "Catalyst & Tungsten",
-        "Incremental MERGE",
+        "Skew Salting & Spill Triage",
+        "Catalyst Optimizer & Tungsten",
+        "Incremental MERGE & SCD Type 2",
+        "Broadcast & Shuffle Sizing",
+        "Memory, GC & Executor Tuning",
         "Python 3.12+ (Polars & Arrow)",
-        "FastAPI & DuckDB"
+        "FastAPI & DuckDB",
+        "Reconciliation & Data Quality"
       ]
     },
     {
@@ -207,13 +237,18 @@
       "refPath": "/resilience",
       "refLabel": "Resilience & Airflow",
       "items": [
-        "ADF (DIU/IR)",
-        "Azure Databricks",
-        "Apache Airflow (Deferrable Ops & Backfills)",
-        "Event Hubs & Auto Loader",
+        "ADF (DIU/IR Tuning)",
+        "Azure Databricks & Lakeflow",
+        "ADLS Gen2 & Azure Synapse",
+        "Apache Airflow (Deferrable & Backfills)",
+        "Event Hubs, Kafka & Debezium CDC",
+        "Structured Streaming & DLQ",
+        "Watermarking & Late Arrivals",
+        "RocksDB State Store & Checkpoints",
+        "Reusable Ingestion & Auto Loader",
         "VNet & Private Link DNS",
         "BCDR RPO/RTO Failover",
-        "Key Vault & MI"
+        "Key Vault & Managed Identity"
       ]
     },
     {
@@ -223,36 +258,44 @@
       "refPath": "/dataops",
       "refLabel": "DataOps & SDLC",
       "items": [
-        "Azure DevOps YAML",
-        "DABs",
-        "Unity Catalog & Purview",
-        "RLS/CLS",
+        "Azure DevOps YAML & GitHub Actions",
+        "Databricks Asset Bundles (DABs)",
+        "Unity Catalog 3-Level & Purview",
+        "Row & Column Security (RLS/CLS)",
         "Immutable Promotion & PR Gates",
+        "SHA-256 Artifact Provenance",
         "Terraform & Bicep IaC",
         "Rollback & DR Rehearsals",
-        "Data Contracts & SLA"
+        "Cutover & Release Risk Controls",
+        "OIDC / WIF & Secret Scanning",
+        "Zero Trust & Least Privilege",
+        "Data Contracts & SLA Ownership"
       ]
     },
     {
       "id": "analytics",
-      "title": "Analytics, dbt & Semantic BI",
+      "title": "SQL Mastery, dbt & Semantic BI",
       "accent": "purple",
       "refPath": "/dbt",
       "refLabel": "dbt & BI Tracks",
       "items": [
-        "ANSI SQL & Windows",
+        "ANSI SQL, CTEs & Window Functions",
+        "Recursive Queries & Deduplication",
+        "EXPLAIN ANALYZE & Plan Tuning",
+        "Indexing (B-Tree, GIN, BRIN, CCI)",
+        "MVCC, Transactions & Lock Triage",
+        "SQL Server, Azure SQL & T-SQL",
         "dbt Core, Mesh & Slim CI",
         "dbt Contracts & Microbatch",
-        "Kimball Star Schema",
-        "Power BI (DAX & VertiPaq)",
-        "SQL Server & T-SQL",
-        "DuckDB",
-        "Semantic Grain & SLA"
+        "Kimball Star Schema & SCDs",
+        "Power BI (DAX, VertiPaq & Aggs)",
+        "DuckDB & Analytical SQL",
+        "Semantic Grain & SLA Controls"
       ]
     },
     {
       "id": "finops",
-      "title": "Python Full-Stack, AI & FinOps",
+      "title": "Python Full-Stack, AI, FDE & FinOps",
       "accent": "amber",
       "refPath": "/python",
       "refLabel": "Python Full-Stack & AI",
@@ -260,9 +303,15 @@
         "FastAPI & Pydantic v2",
         "Next.js 16, React 19 & Cloudflare R2",
         "Polars & DuckDB Controls",
-        "AI Literacy (RAG, RBAC & Evals)",
-        "FDE Cutover Foundations",
-        "DBU & Fabric CU FinOps"
+        "AI Literacy (Intermediate · AI-900)",
+        "RAG Data Prep, Chunking & Lineage",
+        "Embeddings & Vector Metadata",
+        "Tenant/RBAC & Deletion Propagation",
+        "Revision-Pinned Citations",
+        "Retrieval Evals (Local Labs)",
+        "Agentic & Prompt Workflows",
+        "FDE Scoping & Cutover Foundations",
+        "DBU, Fabric CU & Unit-Cost FinOps"
       ]
     }
   ],

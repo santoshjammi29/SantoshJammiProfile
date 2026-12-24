@@ -59,8 +59,10 @@ S_SUBROLE = ParagraphStyle('subrole', fontName='Helvetica-Bold', fontSize=8.6, l
 S_DATE = ParagraphStyle('date', fontName='Helvetica', fontSize=8.0, leading=10.4, alignment=TA_RIGHT, textColor=MUTED)
 S_BULLET = ParagraphStyle('bullet', fontName='Helvetica', fontSize=8.1, leading=10.8, textColor=BODY, leftIndent=9, firstLineIndent=-7, spaceAfter=1.8)
 S_SUBBULLET = ParagraphStyle('subbullet', fontName='Helvetica', fontSize=7.9, leading=10.5, textColor=BODY, leftIndent=9, firstLineIndent=-7, spaceAfter=1.4)
-S_CARD_TITLE = ParagraphStyle('ctitle', fontName='Helvetica-Bold', fontSize=8.4, leading=10.8, textColor=INK, spaceAfter=2)
-S_CARD_BODY = ParagraphStyle('cbody', fontName='Helvetica', fontSize=7.9, leading=10.6, textColor=BODY)
+S_CARD_TITLE = ParagraphStyle('ctitle', fontName='Helvetica-Bold', fontSize=8.0, leading=10.2, textColor=INK, spaceAfter=1.8)
+S_CARD_BODY = ParagraphStyle('cbody', fontName='Helvetica', fontSize=7.3, leading=9.7, textColor=BODY)
+S_METRIC_VAL = ParagraphStyle('mval', fontName='Helvetica-Bold', fontSize=11.0, leading=12.8, alignment=TA_CENTER, textColor=TEAL)
+S_METRIC_LBL = ParagraphStyle('mlbl', fontName='Helvetica', fontSize=6.6, leading=8.0, alignment=TA_CENTER, textColor=MUTED)
 S_CERT_TITLE = ParagraphStyle('certt', fontName='Helvetica-Bold', fontSize=7.9, leading=10.0, textColor=INK)
 S_CERT_CODE = ParagraphStyle('certc', fontName='Helvetica-BoldOblique', fontSize=7.5, leading=9.5, textColor=TEAL)
 
@@ -160,7 +162,30 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         f'<font color="#1e293b">{escape(p["location"])}</font>'
     )
     story.append(Paragraph(contact_html, S_CONTACT))
-    story.append(Spacer(1, 4))
+    story.append(Spacer(1, 5))
+
+    # Executive Impact Strip
+    if p.get('keyMetrics'):
+        m_items = p['keyMetrics']
+        m_col_w = USABLE_W / float(len(m_items))
+        m_row = [
+            [Paragraph(escape(val), S_METRIC_VAL), Paragraph(escape(lbl.upper()), S_METRIC_LBL)]
+            for val, lbl in m_items
+        ]
+        m_tbl = Table([m_row], colWidths=[m_col_w] * len(m_items))
+        m_tbl.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, -1), CARD_BG),
+            ('BOX', (0, 0), (-1, -1), 0.5, CARD_BORDER),
+            ('INNERGRID', (0, 0), (-1, -1), 0.4, CARD_BORDER),
+            ('LINEABOVE', (0, 0), (-1, 0), 1.6, TEAL),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('TOPPADDING', (0, 0), (-1, -1), 4),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+            ('LEFTPADDING', (0, 0), (-1, -1), 2),
+            ('RIGHTPADDING', (0, 0), (-1, -1), 2),
+        ]))
+        story.append(m_tbl)
+        story.append(Spacer(1, 5))
 
     # Professional Summary
     story.append(section_bar('Professional Summary'))
@@ -256,9 +281,9 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     # Page 2
     story.append(PageBreak())
 
-    # Technical Competencies (2x3 pillar grid)
-    story.append(section_bar('Technical Skills & Architecture Matrix'))
-    story.append(Spacer(1, 6))
+    # Technical Competencies (2x3 pillar grid — 72 skills across DE, Spark, Azure, DataOps, SQL & AI/FDE)
+    story.append(section_bar('Technical Skills & Architecture Matrix (72 Core Capabilities)'))
+    story.append(Spacer(1, 5))
     col_w2 = (USABLE_W - 8) / 2.0
     skill_cards = []
     for pillar in p['skills']:
@@ -266,7 +291,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         card = Table(
             [[[Paragraph(escape(pillar['title']), S_CARD_TITLE), Paragraph(escape(items_str), S_CARD_BODY)]]],
             colWidths=[col_w2],
-            rowHeights=[62],
+            rowHeights=[76],
         )
         card.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (0, 0), CARD_BG),
@@ -276,7 +301,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
             ('LEFTPADDING', (0, 0), (0, 0), 8),
             ('RIGHTPADDING', (0, 0), (0, 0), 8),
             ('TOPPADDING', (0, 0), (0, 0), 6),
-            ('BOTTOMPADDING', (0, 0), (0, 0), 6),
+            ('BOTTOMPADDING', (0, 0), (0, 0), 5),
         ]))
         skill_cards.append(card)
     skill_grid = Table(
@@ -287,19 +312,53 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         ('LEFTPADDING', (0, 0), (-1, -1), 0),
         ('RIGHTPADDING', (0, 0), (-1, -1), 4),
         ('TOPPADDING', (0, 0), (-1, -1), 0),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
         ('VALIGN', (0, 0), (-1, -1), 'TOP'),
     ]))
     story.append(skill_grid)
 
+    # Deep Technical Coverage (DE · SQL · AI & FDE)
+    if p.get('corePillarsSummary'):
+        story.append(Spacer(1, 4))
+        story.append(section_bar('Comprehensive Domain Coverage (Data Engineering · SQL · AI & FDE)'))
+        story.append(Spacer(1, 5))
+        col_w3d = (USABLE_W - 12) / 3.0
+        deep_cards = []
+        for d_title, d_body in p['corePillarsSummary']:
+            dc = Table(
+                [[[Paragraph(escape(d_title), S_CARD_TITLE), Paragraph(escape(d_body), S_CARD_BODY)]]],
+                colWidths=[col_w3d],
+                rowHeights=[134],
+            )
+            dc.setStyle(TableStyle([
+                ('BACKGROUND', (0, 0), (0, 0), CARD_BG),
+                ('BOX', (0, 0), (0, 0), 0.5, CARD_BORDER),
+                ('LINEBEFORE', (0, 0), (0, 0), 2.0, TEAL),
+                ('VALIGN', (0, 0), (0, 0), 'TOP'),
+                ('LEFTPADDING', (0, 0), (0, 0), 7),
+                ('RIGHTPADDING', (0, 0), (0, 0), 7),
+                ('TOPPADDING', (0, 0), (0, 0), 6),
+                ('BOTTOMPADDING', (0, 0), (0, 0), 6),
+            ]))
+            deep_cards.append(dc)
+        deep_grid = Table([[deep_cards[0], deep_cards[1], deep_cards[2]]], colWidths=[col_w3d + 4, col_w3d + 4, col_w3d + 4])
+        deep_grid.setStyle(TableStyle([
+            ('LEFTPADDING', (0, 0), (-1, -1), 0),
+            ('RIGHTPADDING', (0, 0), (-1, -1), 4),
+            ('TOPPADDING', (0, 0), (-1, -1), 0),
+            ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ]))
+        story.append(deep_grid)
+
     # Role Focus & Independent Architecture Proof (Synthetic Data)
-    story.append(Spacer(1, 4))
-    story.append(section_bar('Role Focus & Independent Project (Synthetic Data)'))
     story.append(Spacer(1, 6))
-    cat, c_title, c_tech, c_res, c_prob, _, c_choice, c_test, _ = cases[i]
+    story.append(section_bar('Role Focus & Independent Project (Synthetic Data)'))
+    story.append(Spacer(1, 5))
+    cat, c_title, c_tech, c_res, c_prob, _, c_choice, c_test, c_limit = cases[i]
     proof_content = [
         Paragraph(f'<b>Core Focus ({escape(title)}):</b> {escape(focuses[idx][0])}.', S_CARD_BODY),
-        Spacer(1, 4),
+        Spacer(1, 3),
         Paragraph(
             f'<b>{escape(c_title)}</b> &nbsp;<font color="#0f766e"><i>({escape(cat)} · {escape(c_tech)} · {escape(c_res)})</i></font>',
             S_CARD_TITLE,
@@ -307,6 +366,8 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         Paragraph(f'<b>Design Decision:</b> {escape(c_choice)}', S_CARD_BODY),
         Spacer(1, 2),
         Paragraph(f'<b>Synthetic Fixture Verification:</b> {escape(c_test)} <i>(Local synthetic demonstration; not a client deployment.)</i>', S_CARD_BODY),
+        Spacer(1, 2),
+        Paragraph(f'<b>Production Validation:</b> {escape(c_limit)}', S_CARD_BODY),
     ]
     proof_box = Table([[proof_content]], colWidths=[USABLE_W])
     proof_box.setStyle(TableStyle([
@@ -315,15 +376,15 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
         ('LINEBEFORE', (0, 0), (0, 0), 2.5, TEAL),
         ('LEFTPADDING', (0, 0), (0, 0), 10),
         ('RIGHTPADDING', (0, 0), (0, 0), 10),
-        ('TOPPADDING', (0, 0), (0, 0), 7),
-        ('BOTTOMPADDING', (0, 0), (0, 0), 7),
+        ('TOPPADDING', (0, 0), (0, 0), 6),
+        ('BOTTOMPADDING', (0, 0), (0, 0), 6),
     ]))
     story.append(proof_box)
 
     # Public Engineering Ecosystem
-    story.append(Spacer(1, 8))
-    story.append(section_bar('Public Engineering Ecosystem'))
     story.append(Spacer(1, 6))
+    story.append(section_bar('Public Engineering Ecosystem'))
+    story.append(Spacer(1, 5))
     eco_cards = []
     for item in p['ecosystem']:
         ec = Table(
@@ -364,7 +425,7 @@ for idx, (slug, title, focus, i) in enumerate(p['roles']):
     # Education & Languages
     story.append(Spacer(1, 6))
     story.append(section_bar('Education & Languages'))
-    story.append(Spacer(1, 5))
+    story.append(Spacer(1, 4))
     edu = p['education']
     story.append(role_header_row(
         f'<b>{escape(edu["qualification"])}</b>, <i>{escape(edu["organization"])}</i>',
