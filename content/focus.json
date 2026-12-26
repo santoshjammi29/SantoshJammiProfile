@@ -1,11 +1,38 @@
 [
-["Lakehouse architecture, ordered CDC, FinOps, Microsoft Fabric, Airflow/dbt/BCDR, CI/CD and regulated cutover ownership","Translated ambiguous banking requirements with POs and architects into a sequenced production cutover—zero schedule slippage across a 5+ engineer team."],
-["Incremental ETL, ordered CDC sequencing, idempotent Delta MERGE, dbt contracts, Airflow/ADF backfills and PySpark","Engineered replay-safe Bronze-Silver-Gold pipelines that preserve delete markers and guarantee 100% consistency across retries and late arrivals."],
-["Azure DevOps YAML, immutable artifact promotion, PR gates, Key Vault, DABs, Private Link DNS, BCDR RPO/RTO, Airflow orchestration and rollback planning","Automated Dev-QA-UAT-Prod releases with approval gates, schema compatibility checks, and rehearsed recovery paths for regulated banking change windows."],
-["PySpark, Spark SQL, Photon, AQE, Delta MERGE, Liquid Clustering, Unity Catalog, Deep Clone DR and DABs","Diagnosed skew and small-file bottlenecks, enforced ordered CDC with idempotent Delta MERGE across Medallion layers, and cut pipeline latency by 40%."],
-["RAG data prep, FastAPI, Pydantic v2, Polars, DuckDB, tenant/RBAC metadata filtering, deletion propagation and retrieval evals","Applied banking-grade lineage, deduplication, and deletion semantics to ingestion; local lab prototype demonstrates pre-retrieval tenant filtering and revision-pinned citations."],
-["Azure Data Factory, DIU & IR tuning, ADLS Gen2, Auto Loader, Private Endpoints, Private DNS Zones, VNet peering and BCDR geo-failover","Re-architected ADF ingestion and tuned Integration Runtime parallelism to eliminate small-file overhead and cut pipeline latency by 40%."],
-["Reusable ingestion frameworks, Python/FastAPI/Polars platform tooling, Airflow DAGs, dbt Mesh contracts, BCDR resilience and SLA ownership","Standardized shared Medallion pipelines and operational runbooks across product and engineering teams for predictable banking change windows."],
-["Microsoft Fabric, OneLake, Direct Lake, dbt Core/Mesh/Slim CI, Power BI VertiPaq & DAX, Kimball grain, aggregation tables and SQL","Architected Direct Lake semantic models over OneLake with exact-grain measures, eliminating scheduled refresh failures for executive dashboards."],
-["Forward-deployed scoping, Medallion architecture, BCDR RPO/RTO, Airflow/dbt/Fabric integration, Unity Catalog governance and FinOps trade-offs","Acted as primary technical POC between product owners, architects, and offshore engineers—turning ambiguous banking requirements into sequenced cutovers with zero slippage."]
+  [
+    "Open Lakehouse architecture, Delta 3.x, Iceberg, UniForm, ordered CDC, Photon/AQE FinOps, Fabric, Unity Catalog, Purview, Airflow, dbt, BCDR, AI-native RAG data pipelines and regulated cutover leadership",
+    "Delivered a zero-slippage Netherlands banking cutover across a 5+ engineer offshore team—aligning Product Owners and Architects on scope, SLA controls, and sequenced releases."
+  ],
+  [
+    "Incremental ETL, ordered CDC sequencing, idempotent Delta MERGE, PySpark, dbt microbatch contracts, Airflow/ADF backfills, delete markers and schema evolution",
+    "Engineered replay-safe Bronze-Silver-Gold pipelines across 5TB+ that preserve delete markers and maintain 100% reconciliation consistency under retries and late arrivals."
+  ],
+  [
+    "Azure DevOps YAML, Key Vault, immutable artifact promotion, PR gates, DABs, GitHub Actions, Terraform, Bicep, Private Link DNS, BCDR RPO/RTO, OIDC/WIF, GDPR, EU AI Act and rollback planning",
+    "Automated Dev-QA-UAT-Prod releases with approval gates, immutable digests, schema compatibility checks, and rehearsed recovery paths for regulated banking change windows."
+  ],
+  [
+    "PySpark, Spark 3.5+ 4.0, Photon, AQE, Catalyst, Tungsten, Delta Lake 3.x, Iceberg UniForm, Liquid Clustering, CDF, MERGE, Deep Clone DR, Unity Catalog, DABs and DBU FinOps",
+    "Cut pipeline latency by 40% by eliminating skew and small-file bottlenecks with Photon/AQE, Liquid Clustering, and idempotent Delta MERGE across Medallion layers."
+  ],
+  [
+    "GenAI, RAG data pipelines, Agentic AI data platforms, MCP semantic layer, embeddings, vector metadata, FastAPI, Pydantic v2, Polars, DuckDB, tenant/RBAC filtering, deletion propagation and retrieval evals",
+    "Applied banking-grade lineage, deduplication, and deletion semantics to retrieval prep; local synthetic lab enforces pre-retrieval tenant filtering and revision-pinned citations."
+  ],
+  [
+    "Azure Data Factory, DIU IR tuning, ADLS Gen2, Auto Loader, Azure Synapse, Event Hubs, Structured Streaming, Private Endpoints, Private DNS Zones, VNet peering, Purview and BCDR geo-failover",
+    "Re-architected ADF ingestion and tuned Integration Runtime parallelism to remove small-file overhead—cutting query and pipeline latency by 40%."
+  ],
+  [
+    "Reusable ingestion frameworks, Python, FastAPI, Polars, DuckDB, Airflow deferrable DAGs, dbt Mesh contracts, observability, SLA ownership, data quality manifests and platform reliability",
+    "Standardized shared Medallion pipelines, manifest checks, and incident runbooks across engineering teams for predictable banking releases and clear SLA ownership."
+  ],
+  [
+    "Microsoft Fabric, OneLake, Direct Lake, dbt Core, dbt Mesh, Slim CI, semantic layer, MCP metrics, Power BI, VertiPaq, DAX, Kimball star schema, aggregation tables and SQL tuning",
+    "Architected Direct Lake semantic models over OneLake with exact-grain Kimball tables and aggregations, eliminating scheduled refresh failures for executive dashboards."
+  ],
+  [
+    "Staff Principal system design, open Lakehouse trade-offs, Delta Iceberg UniForm, GDPR, BCBS 239, EU AI Act, Unity Catalog, BCDR RPO/RTO, FinOps unit cost and forward-deployed cutover scoping",
+    "Acted as primary technical POC between Product Owners, Architects, and offshore engineers—turning ambiguous banking constraints into sequenced, zero-slippage cutovers."
+  ]
 ]

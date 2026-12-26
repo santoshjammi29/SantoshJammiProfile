@@ -2,7 +2,7 @@
   "name": "Santosh Jammi",
   "identity": "Senior Data Engineer",
   "location": "Hyderabad, India",
-  "summary": "I take high-stakes enterprise data problems from the first change event to a reconciled production cutover—across Azure Databricks, Microsoft Fabric, Airflow & ADF orchestration, dbt Core, BCDR/Private Link resilience, and open-source Python/FastAPI/Polars/Next.js tooling, with intermediate AI literacy and FDE foundations.",
+  "summary": "I build AI-resilient enterprise data platforms from raw change events to audited production cutovers—combining open Lakehouse formats (Delta 3.x, UniForm, Iceberg), distributed Spark/Photon tuning, enterprise governance (Unity Catalog, Purview, GDPR/EU AI Act patterns), Airflow & dbt orchestration, BCDR/Private Link resilience, and synthetic-tested GenAI/RAG & semantic data layers.",
   "siteUrl": "https://santosh-jammi-portfolio.pages.dev/",
   "pagesUrl": "https://santoshjammi29.github.io/SantoshJammiProfile/",
   "github": "https://github.com/santoshjammi29",
@@ -13,19 +13,19 @@
       "Tata Consultancy Services",
       "04/2022 – present",
       "Senior Data Engineer",
-      "Led technical coordination for a Netherlands banking production cutover across product owners, architects, and offshore engineering teams. Designed Azure Databricks and Medallion pipelines with ordered CDC/Delta MERGE processing and controlled Azure DevOps releases across Dev, QA, UAT, and Production."
+      "Delivered a zero-slippage Netherlands banking production cutover across a 5+ engineer offshore team by aligning Product Owners and Architects on scope, SLA controls, and sequenced releases. Built a 5TB+ Azure Databricks Medallion Lakehouse with ordered CDC, idempotent Delta MERGE, and automated Azure DevOps promotions across Dev, QA, UAT, and Prod."
     ],
     [
       "Larsen & Toubro Infotech Limited",
       "04/2021 – 04/2022",
       "Senior Data Engineer",
-      "Re-architected Azure Data Factory ingestion pipelines to eliminate small-file overhead across lakehouse storage, and redesigned Power BI semantic models with aggregation tables for faster executive reporting."
+      "Cut query execution time by 40% by re-engineering Azure Data Factory ingestion pipelines to remove small-file overhead, and improved executive report load speeds by 25% via exact-grain Power BI aggregation models."
     ],
     [
       "Infosys Limited",
       "12/2017 – 04/2021",
       "System Engineer to Technology Analyst",
-      "Promoted twice from System Engineer to Technology Analyst; engineered SQL/ETL data quality checks, reconciliation controls, and enterprise reporting workflows."
+      "Promoted twice in 3 years; improved data model accuracy by 20% via automated SQL/ETL validation frameworks, increased processing efficiency by 15% through T-SQL tuning, and enforced Power BI RLS across financial reporting."
     ]
   ],
   "education": {
@@ -68,10 +68,10 @@
     ]
   ],
   "summaryBullets": [
-    "Lead Data & Platform Engineer with 8+ years in regulated EU banking (BFSI), owning end-to-end delivery from stakeholder discovery through zero-slippage production cutovers.",
-    "Architects 5TB+ Lakehouse platforms on Azure, Databricks, and Microsoft Fabric—ordered CDC, idempotent Delta MERGE, Unity Catalog governance, Direct Lake analytics, and Kimball/dbt modeling.",
-    "Drives Cloud FinOps, ADF DIU/IR parallelism, and Photon/AQE tuning (40% pipeline latency reduction), alongside Private Endpoints, Key Vault, and rollback/resilience controls.",
-    "Maintains open-source handbook & web tooling across Python Full-Stack (FastAPI, Polars, DuckDB, Next.js 16), Airflow DAGs/backfills, dbt Slim CI, BCDR RPO/RTO playbooks, intermediate AI literacy (AI-900), and beginner FDE foundations."
+    "Senior Data Engineer with 8+ years in regulated EU banking (BFSI), delivering zero-slippage production cutovers across distributed teams.",
+    "Architects 5TB+ open Lakehouse platforms (Delta 3.x, Iceberg, UniForm, Fabric OneLake) with ordered CDC, idempotent Delta MERGE, and 100% reconciliation consistency.",
+    "Cuts pipeline latency by 40% via Spark Photon/AQE, Liquid Clustering, and ADF DIU/IR FinOps—hardened with Unity Catalog, Purview, Private Link, and BCDR RPO/RTO.",
+    "Builds AI-native data foundations (synthetic local RAG/Agentic labs, semantic/MCP layers, Python/FastAPI/Polars/DuckDB, Airflow, dbt Slim CI); AI-900 certified."
   ],
   "keyMetrics": [
     ["8+ Yrs", "Regulated BFSI"],
@@ -83,16 +83,16 @@
   ],
   "corePillarsSummary": [
     [
-      "Ordered CDC & Lakehouse",
-      "Out-of-order events, retries, and deletes corrupt banking balances. Solved via replay-safe Bronze-Silver-Gold pipelines with sequence ordering, delete markers, and idempotent Delta MERGE — 5TB+ Lakehouse at 100% consistency."
+      "Ordered CDC & Open Lakehouse",
+      "Out-of-order events, retries, and deletes corrupt ledgers. Replay-safe Bronze-Silver-Gold pipelines with sequence ordering, delete markers, and idempotent Delta MERGE hold 5TB+ at 100% consistency."
     ],
     [
-      "SQL, Spark & Fabric Speed",
-      "Skew, small files, and fan-out joins inflate latency and BI costs. Solved via Photon/AQE tuning, Liquid Clustering, exact-grain Kimball models, and Direct Lake over OneLake — 40% latency cut (TCS), 40% query / 25% report gain (LTI), and 15% T-SQL efficiency (Infosys)."
+      "Compute, Storage & BI Speed",
+      "Skew, small files, and fan-out joins inflate latency and spend. Photon/AQE, Liquid Clustering, Kimball/dbt grain, and Direct Lake deliver 40% lower latency (TCS), 40% faster queries / 25% faster reports (LTI), and 15% T-SQL gain (Infosys)."
     ],
     [
       "Governance, Releases & AI Data",
-      "Uncontrolled drift, missing data, and leaky retrieval break trust. Solved via immutable YAML promotions, PR/schema gates, Unity Catalog, RLS/CLS, and Key Vault — zero cutover slippage, plus local RAG lab enforcing tenant/RBAC filtering and deletion propagation."
+      "Schema drift, missing batches, and leaky retrieval break trust. Immutable YAML promotions, PR/schema gates, Unity Catalog, RLS/CLS, and GDPR/EU AI Act lineage controls cut risk; local synthetic RAG lab enforces tenant/RBAC filtering."
     ]
   ],
   "experience": [
@@ -104,23 +104,23 @@
       "bullets": [
         [
           "Onsite Leadership",
-          "Primary technical POC for Product Owners and Architects on a Netherlands banking cutover; led scoping, SLA controls, and a 5+ engineer offshore team with zero schedule slippage."
+          "Delivered a zero-slippage Netherlands banking cutover across a 5+ engineer offshore team by aligning Product Owners and Architects on scope, SLA controls, and sequenced release gates."
         ],
         [
           "Lakehouse & Idempotency",
-          "Designed a 5TB+ Bronze-Silver-Gold Lakehouse on ADLS Gen2 and Databricks using PySpark, ordered CDC, Liquid Clustering, Unity Catalog, and idempotent Delta MERGE for 100% consistency."
+          "Achieved 100% reconciliation consistency on a 5TB+ ADLS Gen2 and Databricks Lakehouse by building Bronze-Silver-Gold PySpark pipelines with ordered CDC, idempotent Delta MERGE, Liquid Clustering, and Unity Catalog."
         ],
         [
           "Cloud FinOps",
-          "Tuned ADF DIUs, Integration Runtime parallelism, and Spark Photon/AQE to eliminate bottlenecks—cutting pipeline latency by 40% with recurring cloud savings."
+          "Cut pipeline latency by 40% and lowered recurring cloud compute cost by tuning ADF DIUs, Integration Runtime parallelism, and Spark Photon/AQE plans to remove shuffle and small-file bottlenecks."
         ],
         [
           "Fabric & Power BI",
-          "Architected Direct Lake semantic models over OneLake using exact-grain Kimball tables and aggregations, eliminating scheduled refresh failures for C-level dashboards."
+          "Eliminated scheduled refresh failures for executive dashboards by architecting Direct Lake semantic models over OneLake with exact-grain Kimball tables and aggregation layers."
         ],
         [
           "DevOps & Schema Evolution",
-          "Automated Dev-QA-UAT-Prod releases via Azure DevOps YAML with PR gates, Key Vault secrets, DABs, immutable promotion, rollback planning, and controlled schema evolution."
+          "Prevented environment drift across Dev, QA, UAT, and Prod by automating Azure DevOps YAML pipelines with PR gates, Key Vault secrets, DABs, immutable digests, and rollback-ready schema evolution."
         ]
       ]
     },
@@ -132,11 +132,11 @@
       "bullets": [
         [
           "ETL Performance",
-          "Re-engineered legacy pipelines using Azure Data Factory; resolved small-file overhead and cut query execution times by 40%."
+          "Cut lakehouse query execution time by 40% by re-engineering Azure Data Factory ingestion pipelines to eliminate small-file overhead and optimize partitioning."
         ],
         [
           "Reporting",
-          "Redesigned Power BI semantic models with aggregation tables, improving report load speeds by 25% for high-availability executive dashboards."
+          "Improved executive report load speeds by 25% by redesigning Power BI semantic models with exact-grain aggregation tables for high-availability dashboards."
         ]
       ]
     },
@@ -150,11 +150,11 @@
           "bullets": [
             [
               "Data Quality",
-              "Improved data model accuracy by 20% via automated data cleansing and validation frameworks."
+              "Improved data model accuracy by 20% by implementing automated SQL/ETL cleansing and validation frameworks across enterprise financial feeds."
             ],
             [
               "Security",
-              "Integrated Power BI with SaaS applications, implementing Row-Level Security (RLS) for sensitive financial data."
+              "Protected sensitive financial data across SaaS integrations by enforcing Power BI Row-Level Security (RLS) and role-scoped access policies."
             ]
           ]
         },
@@ -165,11 +165,11 @@
           "bullets": [
             [
               "Data Products",
-              "Collaborated with cross-functional teams to deliver high-impact data products using SQL Server and Azure services for large-scale processing."
+              "Shipped large-scale enterprise analytics products on SQL Server and Azure by partnering with cross-functional business and platform engineering teams."
             ],
             [
               "Query Tuning",
-              "Increased data processing efficiency by 15% through advanced T-SQL query tuning and performance optimization."
+              "Increased data processing efficiency by 15% by tuning T-SQL execution plans, indexing, and join strategies under production SLA targets."
             ]
           ]
         },
@@ -180,7 +180,7 @@
           "bullets": [
             [
               "BI Governance",
-              "Implemented robust data security via RLS and role-based access controls in Power BI, managing end-to-end reporting lifecycles from modeling to deployment."
+              "Standardized end-to-end reporting security and release lifecycles by implementing Power BI RLS and RBAC from semantic modeling through production deployment."
             ]
           ]
         }
@@ -192,17 +192,17 @@
       "id": "lakehouse",
       "title": "Unified Lakehouse & Open Formats",
       "accent": "blue",
-      "refPath": "/concepts",
-      "refLabel": "Lakehouse Concepts",
+      "refPath": "/table-formats",
+      "refLabel": "Open Table Formats",
       "items": [
-        "Medallion & Ordered CDC",
         "Delta Lake 3.x & Deletion Vectors",
+        "Apache Iceberg & UniForm",
+        "Medallion & Ordered CDC",
         "Liquid Clustering & Z-Ordering",
         "Change Data Feed (CDF)",
-        "Apache Iceberg & UniForm",
         "Fabric OneLake & Direct Lake",
-        "BCDR Deep Clone & Time Travel",
         "Write-Audit-Publish (WAP)",
+        "BCDR Deep Clone & Time Travel",
         "Schema Evolution & Backfills",
         "Compaction & Small-File Hygiene",
         "ACID Concurrency Control",
@@ -213,191 +213,191 @@
       "id": "compute",
       "title": "Distributed Compute & Spark Internals",
       "accent": "cyan",
-      "refPath": "/code-practice",
-      "refLabel": "PySpark & SQL Drills",
+      "refPath": "/spark-engine",
+      "refLabel": "Spark Engine & Drills",
       "items": [
         "Apache Spark 3.5+ / 4.0",
         "PySpark & Arrow/Pandas UDFs",
-        "Spark SQL & Databricks SQL",
         "Databricks Photon & AQE",
-        "Skew Salting & Spill Triage",
-        "Catalyst Optimizer & Tungsten",
+        "Catalyst & Tungsten Memory",
+        "Skew Salting & Shuffle Sizing",
+        "Memory, GC & Executor Triage",
         "Incremental MERGE & SCD Type 2",
-        "Broadcast & Shuffle Sizing",
-        "Memory, GC & Executor Tuning",
+        "Broadcast & Join Strategy",
         "Python 3.12+ (Polars & Arrow)",
         "FastAPI & DuckDB",
+        "Spark SQL & Databricks SQL",
         "Reconciliation & Data Quality"
       ]
     },
     {
       "id": "azure",
-      "title": "Azure, Orchestration & Network Resilience",
+      "title": "Cloud, Streaming & Platform Resilience",
       "accent": "sky",
       "refPath": "/resilience",
-      "refLabel": "Resilience & Airflow",
+      "refLabel": "Streaming & BCDR",
       "items": [
-        "ADF (DIU/IR Tuning)",
+        "ADLS Gen2, ADF (DIU/IR) & Synapse",
         "Azure Databricks & Lakeflow",
-        "ADLS Gen2 & Azure Synapse",
-        "Apache Airflow (Deferrable & Backfills)",
+        "Auto Loader & Reusable Ingestion",
+        "Apache Airflow (Deferrable DAGs)",
         "Event Hubs, Kafka & Debezium CDC",
         "Structured Streaming & DLQ",
         "Watermarking & Late Arrivals",
-        "RocksDB State Store & Checkpoints",
-        "Reusable Ingestion & Auto Loader",
+        "RocksDB State & Checkpoints",
         "VNet & Private Link DNS",
-        "BCDR RPO/RTO Failover",
-        "Key Vault & Managed Identity"
+        "BCDR RPO/RTO Geo-Failover",
+        "Key Vault & Managed Identity",
+        "Staff/Principal System Design"
       ]
     },
     {
       "id": "dataops",
-      "title": "DataOps, CI/CD & Governance",
+      "title": "DataOps, Governance & Compliance",
       "accent": "emerald",
-      "refPath": "/dataops",
-      "refLabel": "DataOps & SDLC",
+      "refPath": "/governance",
+      "refLabel": "Governance & DataOps",
       "items": [
         "Azure DevOps YAML & GitHub Actions",
         "Databricks Asset Bundles (DABs)",
         "Unity Catalog 3-Level & Purview",
         "Row & Column Security (RLS/CLS)",
+        "GDPR, BCBS 239 & EU AI Act",
         "Immutable Promotion & PR Gates",
         "SHA-256 Artifact Provenance",
         "Terraform & Bicep IaC",
+        "OIDC / WIF & Zero Trust",
         "Rollback & DR Rehearsals",
-        "Cutover & Release Risk Controls",
-        "OIDC / WIF & Secret Scanning",
-        "Zero Trust & Least Privilege",
-        "Data Contracts & SLA Ownership"
+        "Data Contracts & SLA Ownership",
+        "Cutover & Release Risk Controls"
       ]
     },
     {
       "id": "analytics",
-      "title": "SQL Mastery, dbt & Semantic BI",
+      "title": "SQL Internals, dbt & Semantic Layers",
       "accent": "purple",
       "refPath": "/dbt",
-      "refLabel": "dbt & BI Tracks",
+      "refLabel": "dbt & Semantic BI",
       "items": [
-        "ANSI SQL, CTEs & Window Functions",
-        "Recursive Queries & Deduplication",
+        "ANSI SQL, CTEs & Windows",
         "EXPLAIN ANALYZE & Plan Tuning",
         "Indexing (B-Tree, GIN, BRIN, CCI)",
-        "MVCC, Transactions & Lock Triage",
+        "MVCC, Isolation & Lock Triage",
         "SQL Server, Azure SQL & T-SQL",
         "dbt Core, Mesh & Slim CI",
         "dbt Contracts & Microbatch",
+        "Semantic Layers & MCP Metrics",
         "Kimball Star Schema & SCDs",
         "Power BI (DAX, VertiPaq & Aggs)",
         "DuckDB & Analytical SQL",
-        "Semantic Grain & SLA Controls"
+        "Grain & Metric SLA Controls"
       ]
     },
     {
       "id": "finops",
-      "title": "Python Full-Stack, AI, FDE & FinOps",
+      "title": "AI-Native Data, Agentic RAG & FinOps",
       "accent": "amber",
-      "refPath": "/python",
-      "refLabel": "Python Full-Stack & AI",
+      "refPath": "/ai-rag",
+      "refLabel": "AI/RAG & FinOps",
       "items": [
-        "FastAPI & Pydantic v2",
-        "Next.js 16, React 19 & Cloudflare R2",
-        "Polars & DuckDB Controls",
-        "AI Literacy (Intermediate · AI-900)",
-        "RAG Data Prep, Chunking & Lineage",
+        "GenAI & RAG Data Pipelines",
+        "Agentic AI Data Platforms",
+        "MCP Tooling & Semantic Context",
         "Embeddings & Vector Metadata",
-        "Tenant/RBAC & Deletion Propagation",
+        "Tenant/RBAC & Deletion Sync",
         "Revision-Pinned Citations",
         "Retrieval Evals (Local Labs)",
-        "Agentic & Prompt Workflows",
-        "FDE Scoping & Cutover Foundations",
-        "DBU, Fabric CU & Unit-Cost FinOps"
+        "FastAPI, Pydantic v2 & Next.js 16",
+        "Polars & DuckDB Controls",
+        "AI Literacy (Intermediate · AI-900)",
+        "DBU, Fabric CU & Unit-Cost FinOps",
+        "Photon Break-Even & Right-Sizing"
       ]
     }
   ],
   "ecosystem": [
     {
       "title": "Modern Data Engineer Hub",
-      "badge": "14,300 items",
+      "badge": "14,395 items",
       "accent": "blue",
       "url": "https://moderndataengineer.uk/",
-      "description": "Next.js 16 + Cloudflare R2 study workspace indexing 14,300 records: 2,147 concepts, 3,591 scenarios, 95 whiteboards, and a 1,200-concept curriculum."
+      "description": "Next.js 16 + Cloudflare R2 platform indexing 14,395 records: 2,176 concepts, 3,591 scenarios, 7,611 Q&As, 481 code drills, and 116 unique architecture whiteboards."
     },
     {
       "title": "Data Engineering Handbook",
-      "badge": "6 tracks · 95 WBs",
+      "badge": "2,233 files · 6 tracks",
       "accent": "emerald",
       "url": "https://github.com/santoshjammi29/data-engineering-handbook",
-      "description": "Monorepo spanning Databricks, PySpark, sql/dbt (74 files), Airflow/BCDR, Fabric/Power BI labs, and python-fullstack-engineering (FastAPI/Polars/DuckDB)."
+      "description": "Monorepo with 2,233 tracked files across Databricks, PySpark, SQL/dbt (74 files), System Design, DataOps/BCDR, Python Full-Stack, and 256 synced whiteboard WebPs."
     },
     {
-      "title": "Architecture, BCDR & Airflow",
+      "title": "Architecture, AI/RAG & BCDR",
       "badge": "3,591 scenarios",
       "accent": "purple",
       "url": "https://moderndataengineer.uk/architecture",
-      "description": "Production trade-offs across Medallion lakehouses, Airflow deferrable DAGs & backfills, Private Link/BCDR RPO-RTO failover, and FinOps."
+      "description": "Staff/Principal trade-offs across open Lakehouse formats, Airflow deferrable DAGs, Private Link/BCDR RPO-RTO failover, AI/RAG data pipelines, and FinOps."
     },
     {
-      "title": "dbt, DataOps & Python Labs",
+      "title": "Labs, FinOps & SDLC Controls",
       "badge": "11 calculators",
       "accent": "amber",
       "url": "https://moderndataengineer.uk/labs",
-      "description": "Interactive Spark, Fabric CU, VertiPaq, RPO/RTO & dbt Slim CI labs, 152 SDLC controls, and FastAPI/Polars banking control patterns."
+      "description": "Interactive Spark, Photon break-even, Fabric CU, VertiPaq, RPO/RTO & dbt Slim CI labs, plus 152 SDLC controls and 119 incident runbooks."
     }
   ],
   "roles": [
     [
       "general",
       "Engineering overview",
-      "End-to-end regulated banking data platforms: Lakehouse reliability, Airflow/ADF orchestration, BCDR resilience, dbt & FinOps, and Python full-stack tooling.",
+      "End-to-end AI-resilient banking data platforms: open Lakehouse formats, Spark/Photon tuning, Unity Catalog governance, Airflow/dbt orchestration, BCDR, and FinOps.",
       0
     ],
     [
       "senior-data-engineer",
       "Senior Data Engineer",
-      "Production-grade incremental pipelines (PySpark, dbt microbatch, Airflow/ADF backfills) built to survive late events, deletes, retries, and schema drift.",
+      "Replay-safe incremental pipelines (PySpark, dbt microbatch, Airflow/ADF backfills) engineered for ordered CDC, deletes, late arrivals, and zero-defect cutovers.",
       0
     ],
     [
       "devops-engineer",
       "DataOps & DevOps Engineer",
-      "Immutable Azure DevOps YAML promotions, environment isolation, Key Vault secrets, Private Link DNS, BCDR RPO/RTO failover, Terraform/Bicep IaC, and rollback safety.",
+      "Immutable Azure DevOps YAML promotions, Key Vault secrets, DABs, PR/schema gates, Private Link DNS, BCDR RPO/RTO failover, Terraform/Bicep IaC, and rollback safety.",
       2
     ],
     [
       "databricks-engineer",
       "Databricks Engineer",
-      "Spark 3.5+ execution tuning, skew diagnosis, Delta Lake 3.x (Liquid Clustering, CDF, MERGE), Deep Clone DR, and cost-aware production pipelines.",
+      "Spark 3.5+ / 4.0 internals, Photon/AQE tuning, skew triage, Delta Lake 3.x (Liquid Clustering, Iceberg UniForm, CDF, MERGE), Deep Clone DR, and DBU FinOps.",
       1
     ],
     [
       "ai-data-engineer",
       "AI Data Engineer",
-      "Enterprise data foundations for AI/RAG: FastAPI & Pydantic v2 services, Polars/DuckDB prep, tenant-isolated metadata filtering, CDC updates, and retrieval evaluation.",
+      "AI-native data pipelines for GenAI/RAG and agentic workflows: FastAPI/Pydantic v2, Polars/DuckDB, semantic/MCP context, tenant/RBAC filtering, and local eval labs.",
       6
     ],
     [
       "azure-data-engineer",
       "Azure Data Engineer",
-      "High-throughput ADLS Gen2 and ADF orchestration, DIU/IR tuning, Auto Loader ingestion, Private Endpoints/DNS, and BCDR geo-failover recovery.",
+      "High-throughput ADLS Gen2 and ADF orchestration, DIU/IR tuning, Auto Loader streaming, Private Endpoints/DNS, Purview governance, and BCDR geo-failover.",
       3
     ],
     [
       "data-platform-engineer",
       "Data Platform Engineer",
-      "Reusable Python/FastAPI/Polars platform tooling, Airflow DAG scheduling, dbt Mesh contracts, BCDR resilience, observability, and SLA ownership.",
+      "Reusable Python/FastAPI/Polars platform tooling, Airflow DAG scheduling, dbt Mesh contracts, BCDR resilience, observability, FinOps guardrails, and SLA ownership.",
       4
     ],
     [
       "analytics-engineer",
       "Fabric Analytics Engineer",
-      "Microsoft Fabric OneLake and Direct Lake semantic models, dbt Core/Mesh & Slim CI, Power BI VertiPaq & DAX tuning, and exact-grain Kimball delivery.",
+      "Microsoft Fabric OneLake and Direct Lake semantic models, dbt Core/Mesh & Slim CI, semantic/MCP metric layers, Power BI VertiPaq/DAX tuning, and Kimball grain.",
       5
     ],
     [
       "data-architect",
       "Technical Data Architect",
-      "Customer-facing architecture from discovery to cutover: lakehouse & BCDR RPO/RTO design, Airflow/dbt/Fabric integration trade-offs, and Next.js/Python platforms.",
+      "Staff/Principal architecture from discovery to cutover: open Lakehouse trade-offs, GDPR/EU AI Act governance, BCDR RPO/RTO, AI data readiness, and FinOps.",
       7
     ]
   ]

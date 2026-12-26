@@ -15,6 +15,9 @@ function applyTheme(name, persist = true) {
   const isLightLike = mode === 'light' || mode === 'e-ink';
   const meta = document.querySelector('meta[name="color-scheme"]');
   if (meta) meta.content = isLightLike ? 'light' : 'dark';
+  const tc = document.querySelector('meta[name="theme-color"]');
+  const THEME_COLORS = { dark: '#0A0A0B', light: '#f8f8fc', grey: '#18191c', 'e-ink': '#f7f6f2' };
+  if (tc) tc.content = THEME_COLORS[mode] || '#0A0A0B';
   const themeBtn = el('theme');
   if (themeBtn) {
     themeBtn.textContent = mode === 'light' ? '☾' : '☼';
@@ -272,27 +275,70 @@ function filter() {
 el('category').onchange = el('search').oninput = () => { expanded = false; filter(); };
 el('expand').onclick = () => { expanded = !expanded; filter(); };
 
-/* ── 8. Career History, Role Résumés & Local JD Matcher ── */
+/* ── 8. Career History, Credentials, Role Résumés & Local JD Matcher ── */
 el('jobs').innerHTML = profile.history.map(([org, date, title, s]) =>
   `<div class="job"><small>${esc(date)}</small><div><h3>${esc(org)}</h3><b>${esc(title)}</b><p>${esc(s)}</p></div></div>`
 ).join('');
 
+if (el('credentialsGrid') && profile.certifications) {
+  el('credentialsGrid').innerHTML = profile.certifications.map(([name, code]) =>
+    `<div class="cred-card"><span class="cred-code">${esc(code)}</span><strong>${esc(name)}</strong><span class="mono-dim">Microsoft Verified</span></div>`
+  ).join('');
+}
+if (el('educationRow') && profile.education) {
+  const edu = profile.education;
+  const langs = (profile.languages || []).join(' · ');
+  el('educationRow').innerHTML =
+    `<div><small class="section-kicker">EDUCATION</small><h3>${esc(edu.qualification)}</h3><p>${esc(edu.organization)} · ${esc(edu.location)} · ${esc(edu.dates)}</p></div>` +
+    (langs ? `<div class="edu-langs"><small class="section-kicker">LANGUAGES</small><p>${esc(langs)}</p></div>` : '');
+}
+
 el('roles').innerHTML = profile.roles.map(([id, title], i) => `<option value="${i}">${esc(title)}</option>`).join('');
 
+const ROLE_GROUPS = [
+  { label: 'Overview & Core Engineering', ids: ['general', 'senior-data-engineer', 'data-platform-engineer'] },
+  { label: 'Lakehouse, Cloud & AI Data', ids: ['databricks-engineer', 'azure-data-engineer', 'ai-data-engineer'] },
+  { label: 'Architecture, DataOps & BI', ids: ['data-architect', 'devops-engineer', 'analytics-engineer'] }
+];
+
 if (el('allResumes')) {
-  el('allResumes').innerHTML = profile.roles.map(([id, title, s]) =>
-    `<a class="resume-card" href="resume/${esc(id)}.pdf">` +
-    `<div class="resume-card-top"><strong>${esc(title)}</strong><span class="resume-badge">PDF ↗</span></div>` +
+  const byId = new Map(profile.roles.map((r, idx) => [r[0], { r, idx }]));
+  const used = new Set();
+  const groupedHtml = ROLE_GROUPS.map(g => {
+    const cardsHtml = g.ids.map(id => {
+      const entry = byId.get(id);
+      if (!entry) return '';
+      used.add(id);
+      const [slug, title, s] = entry.r;
+      return `<a class="resume-card" href="resume/${esc(slug)}.pdf">` +
+        `<div class="resume-card-top"><strong>${esc(title)}</strong><span class="resume-badge">PDF</span></div>` +
+        `<small>${esc(s)}</small></a>`;
+    }).filter(Boolean).join('');
+    if (!cardsHtml) return '';
+    return `<div class="resume-group"><div class="resume-group-title">${esc(g.label)}</div><div class="resume-group-grid">${cardsHtml}</div></div>`;
+  }).join('');
+  const leftovers = profile.roles.filter(([id]) => !used.has(id)).map(([slug, title, s]) =>
+    `<a class="resume-card" href="resume/${esc(slug)}.pdf">` +
+    `<div class="resume-card-top"><strong>${esc(title)}</strong><span class="resume-badge">PDF</span></div>` +
     `<small>${esc(s)}</small></a>`
   ).join('');
+  el('allResumes').innerHTML = groupedHtml + (leftovers ? `<div class="resume-group"><div class="resume-group-title">Additional Editions</div><div class="resume-group-grid">${leftovers}</div></div>` : '');
 }
 
 function role() {
   const [id, title, s, i] = profile.roles[+el('roles').value || 0];
-  el('brief').innerHTML = `<h3>${esc(title)}</h3><p>${esc(s)}</p><div class="buttons"><a class="primary" href="resume/${esc(id)}.pdf">Open PDF ↗</a><button id="related" type="button" class="outline">${esc(cases[i][1])} ↗</button></div>`;
+  el('brief').innerHTML = `<h3>${esc(title)}</h3><p>${esc(s)}</p><div class="buttons"><a class="primary" href="resume/${esc(id)}.pdf">Open PDF</a><button id="related" type="button" class="outline">${esc(cases[i][1])}</button></div>`;
   el('related').onclick = () => study(i);
 }
 el('roles').onchange = role;
+
+if (el('heroMatcherLink')) {
+  el('heroMatcherLink').addEventListener('click', () => {
+    const m = el('matcher');
+    if (m) m.open = true;
+    setTimeout(() => { if (el('description')) el('description').focus(); }, 180);
+  });
+}
 
 el('links').innerHTML = [
   ['LinkedIn', 'linkedin'],
@@ -346,6 +392,12 @@ const searchIndex = [
     sub: p.items.join(' · '),
     run: () => { if (el('skillFilter')) { el('skillFilter').value = p.title.split(' ')[0]; renderSkills(el('skillFilter').value); } location.hash = '#skills'; }
   })),
+  ...(profile.certifications || []).map(([name, code]) => ({
+    kind: 'Certification',
+    title: code + ' — ' + name,
+    sub: 'Microsoft verified credential',
+    run: () => { location.hash = '#credentials'; }
+  })),
   ...(profile.ecosystem || []).map(e => ({
     kind: 'Ecosystem',
     title: e.title,
@@ -396,7 +448,7 @@ window.addEventListener('keydown', e => {
 /* ── 10. Scroll Progress, Back to Top & Active Nav ── */
 const progressBar = el('scrollProgress');
 const backToTop = el('backToTop');
-const navSections = ['top', 'skills', 'work', 'lab', 'operations', 'career', 'resume', 'ecosystem'];
+const navSections = ['top', 'resume', 'career', 'skills', 'work', 'lab', 'operations', 'credentials', 'ecosystem'];
 
 function onScroll() {
   const doc = document.documentElement;

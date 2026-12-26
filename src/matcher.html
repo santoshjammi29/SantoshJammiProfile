@@ -1,4 +1,10 @@
-<details><summary>Compare a job description with the nine editions</summary>
-<p>Paste requirements to highlight shared terms. This runs locally, does not save the text and estimates topic overlap only.</p>
-<textarea id="description" aria-label="Job requirements" rows="5" placeholder="For example, Azure DevOps YAML, deployment and Key Vault"></textarea>
-<button id="match" type="button" class="primary">Compare roles</button> <button id="clear" type="button" class="outline">Clear</button><p id="matches" aria-live="polite"></p></details>
+<details id="matcher" class="matcher-panel"><summary><span>Compare a job description with the 9 role editions</span><span class="matcher-privacy-tag">100% local · never saved</span></summary>
+<p class="matcher-note">Paste job requirements to highlight overlapping skills and jump to the best-fit résumé edition. Analysis runs entirely in your browser — text is never sent, logged, or stored.</p>
+<textarea id="description" aria-label="Job requirements" rows="5" placeholder="For example: Azure DevOps YAML, deployment, Key Vault, Databricks Photon, Delta Lake, Unity Catalog…"></textarea>
+<div class="matcher-actions">
+  <button id="match" type="button" class="primary">Compare roles</button>
+  <button id="clear" type="button" class="outline">Clear</button>
+  <span class="mono-dim matcher-hint">Client-side keyword overlap only</span>
+</div>
+<p id="matches" class="matcher-results" aria-live="polite"></p>
+</details>

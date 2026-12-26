@@ -1,30 +1,30 @@
-Spark|One long reducer|Compare max and median shuffle read for the same PySpark tasks under AQE.|Profile hot keys, check Photon plan, and test preaggregation. Reconcile totals.
-Spark|All reducers spill|Compare spill across tasks and inspect working memory.|Reduce row width and test smaller partitions. Record time and spill.
-Spark|Driver exits during collection|Inspect the last action and driver result size.|Aggregate remotely and bound the collected result. Check driver peak.
-Spark|Broadcast exhausts workers|Compare build size to executor headroom.|Remove forced broadcast and compare the executed plan.
-Spark|Idle scan slots|Check codec and number of input splits.|Use splittable files upstream and recheck scan concurrency.
-Spark|Unexpected repeated scans|Find separate actions rebuilding the same lineage.|Test reuse with caching, then unpersist. Include materialization time.
-Delta|Slow MERGE|Separate target scan time from file rewrite time in Lakehouse architecture.|Test Liquid Clustering layout with typical lookup keys and validate old corrections.
-Delta|Duplicate update keys|Group source events by ordered CDC sequencing key and version.|Quarantine conflicting ties and rerun incremental ETL with deterministic reconciliation.
-Delta|Historical read fails|Check both retention policies and ADLS Gen2 file availability.|Use a verified backup if the snapshot is unavailable. Test recovery.
-Delta|Too many small files|Compare file count with scan bytes and FinOps cost.|Test compaction, adjust Auto Loader write cadence, and compare read cost.
-Delta|Concurrent writes conflict|Inspect overlapping keys and Medallion architecture table history.|Reread the target and reapply only safe changes. Reconcile keys.
-Azure|Copy activity stalls|Compare source, DIU & IR tuning, and sink throughput.|Tune the limiting side and verify rows per second.
-Azure|Incremental load misses updates|Look for identical boundary timestamps in reusable ingestion frameworks.|Use a stable tie-breaker and replay the boundary with deduplication.
-Azure|New field stops ingestion|Check raw payload, dbt Slim CI state:modified+ contract checks, source evolution mode, and target schema.|Enforce dbt contract: {enforced: true}, review microbatch backfill impact, and resume with existing progress.
-Azure|Consumer starts too early|Compare Airflow/ADF producer commits, deferrable sensor Triggerer state, and consumer start.|Use explicit dataset/asset dependencies, bounded --max-active-runs backfill, and verify the published version.
-SQL|Fees are counted twice|Measure matches per order in dbt Mesh marts, Fabric OneLake Direct Lake, and Power BI VertiPaq/DAX models.|Aggregate at Kimball grain with aggregation tables, verify dbt contract enforcement, and compare control totals.
-SQL|A report regresses|Compare actual and estimated cardinality.|Check statistics and predicates. Compare logical reads.
-SQL|Long blocking chain|Identify the head transaction and duration.|Shorten transactions in a test environment and monitor lock waits.
-SQL|Dates shift at midnight|Compare source zones and reporting boundaries.|Normalize instants and test half-open date windows.
-Streaming|Backlog grows|Measure arrival and completion rates over the same interval.|Remove sink pressure and verify positive drain capacity.
-Streaming|State store grows|Check active keys and event-time progress.|Apply an agreed lateness policy and monitor excluded events.
-Streaming|A retry duplicates a batch|Compare checkpoint progress and sink commits.|Use a stable delivery key and replay the failed batch twice.
-DataOps|Release digest changed|Compare approved digest and CI/CD artifact from Azure DevOps YAML.|Stop promotion at PR gates and restore the reviewed immutable package.
-DataOps|Rollback fails after migration|Check previous application compatibility with schema evolution, release risk, and BCDR geo-failover RPO lag.|Test rollback planning, IAM write-fencing against split-brain, forward repair, and preserve valid writes.
-DataOps|Build differs across environments|Compare dependency locks, Key Vault config, and DABs build identifiers.|Build once and promote the same artifact during regulated cutover ownership. Verify digest.
-Platform|Job waits for compute|Compare provisioning events with first task time and FinOps trade-offs.|Review regional capacity, SLA ownership, and test an approved node type.
-Platform|Job identity lacks access|Compare run identity, Unity Catalog governance, FastAPI/Pydantic v2 RBAC filtering, and DuckDB read-only guard.|Grant narrowly scoped access, enforce deletion propagation and Decimal(ROUND_HALF_EVEN) lineage, and retest evals.
-Platform|Private endpoint unavailable|Compare nslookup Private DNS Zone (privatelink.*) resolution, non-transitive VNet peering UDRs, and approved config.|Fix hub-to-spoke Private DNS links, verify BCDR failover RPO/RTO readiness, and retry health checks.
-Quality|Equal counts hide missing rows|Compare independent manifest IDs against data contracts in both directions.|Repair missing keys, enforce SLA observability and remove duplicate deliveries.
-Quality|Currency totals diverge|Group by currency and value date before conversion.|Apply the approved rate version and reconcile by currency.
+Spark|One long reducer|Compare max and median shuffle read across PySpark tasks under AQE.|Salt hot keys, check Photon plan, and rewrite additive totals as two-phase aggregations.
+Spark|All reducers spill|Compare spill metrics across tasks and inspect executor working memory.|Trim row width, reduce partition size, and verify elapsed time and disk I/O drop.
+Spark|Driver exits during collection|Inspect the failing action and serialized driver result size.|Aggregate remotely, bound collect/take calls, and track driver peak memory.
+Spark|Broadcast exhausts workers|Compare hash-build size against executor memory headroom.|Remove forced broadcast hints, rely on AQE sort-merge switch, and verify the physical plan.
+Spark|Idle scan slots|Check file compression codec and input split count.|Write splittable Parquet/ORC sizes upstream and recheck scan concurrency.
+Spark|Unexpected repeated scans|Find multiple actions recomputing the same lineage DAG.|Materialize once via cache or checkpoint, unpersist after use, and count materialization cost.
+Delta|Slow MERGE|Separate target scan time from copy-on-write file rewrite cost.|Adopt Liquid Clustering on merge keys, enable deletion vectors, and verify late-update parity.
+Delta|Duplicate update keys|Group incoming CDC events by business key and source sequence version.|Quarantine conflicting ties and rerun idempotent MERGE with deterministic reconciliation.
+Delta|Historical read fails|Verify VACUUM retention settings and ADLS Gen2 blob availability.|Restore from Deep Clone DR snapshot and validate point-in-time counts.
+Delta|Too many small files|Compare file count against scanned bytes and read FinOps cost.|Run OPTIMIZE compaction, batch Auto Loader triggers, and confirm scan cost drops.
+Delta|Concurrent writes conflict|Inspect overlapping partition/key ranges in Delta transaction history.|Use row-level concurrency or isolated write windows, retry safely, and reconcile keys.
+Delta|Iceberg metadata drift|Compare UniForm/Iceberg snapshot pointer against latest Delta commit.|Verify async metadata generation, pin reader snapshot version, and alert on lag.
+Azure|Copy activity stalls|Compare source throughput, ADF DIU/IR utilization, and sink write limits.|Scale the bottleneck tier, disable unnecessary staging, and verify rows per second.
+Azure|Incremental load misses updates|Check watermark boundary for identical timestamp ties.|Add a deterministic tie-breaker key and replay the overlap boundary with deduplication.
+Azure|New field stops ingestion|Compare raw payload, Auto Loader schema evolution mode, and dbt Slim CI contracts.|Enforce dbt contract checks, stage additive fields safely, and resume from existing checkpoint.
+Azure|Consumer starts too early|Compare Airflow/ADF producer commit timestamp, deferrable sensor state, and consumer trigger.|Switch to explicit dataset/asset dependencies with bounded max-active-runs backfills.
+SQL|Fees are counted twice|Measure join cardinality per order across dbt Mesh, Fabric Direct Lake, and VertiPaq DAX.|Pre-aggregate at Kimball grain with aggregation tables and enforce dbt uniqueness contracts.
+SQL|A report regresses|Compare actual vs estimated cardinality in EXPLAIN ANALYZE.|Refresh table statistics, make predicates sargable, and confirm logical reads drop.
+SQL|Long blocking chain|Identify head blocker transaction ID, isolation level, and hold duration.|Shorten write transactions, move readers to MVCC snapshot isolation, and monitor lock waits.
+SQL|Dates shift at midnight|Compare source timezones, DST boundaries, and reporting cutoffs.|Normalize timestamps to UTC and apply half-open [start, end) date windows.
+Streaming|Backlog grows|Compare arrival rate and sink completion rate over the same window.|Clear sink backpressure, tune batching, and confirm positive net drain rate.
+Streaming|State store grows|Inspect active RocksDB key count and watermark event-time lag.|Set an agreed lateness TTL, evict expired keys, and log dropped late records.
+Streaming|Retry duplicates a batch|Compare streaming checkpoint offset against committed sink version.|Key writes on a deterministic delivery ID and test double-replay idempotency.
+DataOps|Release digest changed|Compare approved SHA-256 digest against the Azure DevOps YAML artifact.|Halt promotion at the PR gate and restore the reviewed immutable package.
+DataOps|Rollback fails after migration|Check older app compatibility with schema evolution and BCDR geo-failover RPO lag.|Use expand-contract migrations, IAM write-fencing, and forward repair to keep valid writes.
+DataOps|Build differs across environments|Diff dependency locks, Key Vault references, and DABs bundle versions.|Build once, promote the identical artifact across Dev-QA-UAT-Prod, and verify digest.
+Platform|Job waits for compute|Compare cluster provisioning latency with first task start and FinOps cost.|Use warm pools or approved alternate SKUs and document SLA start-time targets.
+Platform|Private endpoint unavailable|Verify privatelink.* DNS resolution via nslookup and non-transitive VNet peering UDRs.|Link hub-to-spoke Private DNS Zones, validate BCDR failover routing, and retest health checks.
+Quality|Equal counts hide missing rows|Diff independent source manifest IDs against target contracts in both directions.|Quarantine missing keys, alert the SLA owner, and trigger targeted replay.
+AI-RAG|Stale or leaky retrieval|Audit tenant/RBAC metadata filters, deletion propagation, and EU AI Act lineage tags.|Enforce pre-retrieval ACL checks in FastAPI/DuckDB, pin revision IDs, and rerun local evals.
