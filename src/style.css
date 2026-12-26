@@ -1189,6 +1189,7 @@ dialog::backdrop {
   border-bottom: 1px solid var(--border);
 }
 .cmdk-head input { flex: 1; border: none; background: transparent; padding: 4px; font-size: 0.9rem; }
+.cmdk-head input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .cmdk-results { max-height: 55dvh; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
 .cmdk-item {
   width: 100%;
@@ -1293,4 +1294,27 @@ dialog::backdrop {
   summary small { min-width: 0; }
   .select-label, #roles { width: 100%; }
   .select-label { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .cmdk-head input:focus-visible, :focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media print {
+  .sidebar, .mobile-header, .mobile-nav, .back-to-top, .aurora-bg, .scroll-progress {
+    display: none !important;
+  }
+  .workspace-main { padding: 0 !important; }
+  body { background: #ffffff !important; color: #111111 !important; }
 }
