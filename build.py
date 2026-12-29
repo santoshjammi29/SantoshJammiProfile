@@ -74,16 +74,129 @@ for i, (label, col) in enumerate([
     )
 svg += '</svg>'
 
-# Build index.html preserving every template placeholder contract
+# Build shared style.css + index.html (external stylesheet cuts ~40 KB from every page)
+Path('style.css').write_text(read('src/style.css'), encoding='utf-8')
 html = (
     read('src/page.html')
     .replace('<div class="role" id="brief"></div>', '<div class="role" id="brief"></div>' + read('src/matcher.html'))
+    .replace('<style>CSS_HERE</style>', '<link rel="stylesheet" href="style.css">')
     .replace('CSS_HERE', read('src/style.css'))
     .replace('SVG_HERE', svg)
     .replace('DATA_HERE', json.dumps(data).replace('</', '<\\/'))
     .replace('JS_HERE', read('src/site.js'))
 )
 Path('index.html').write_text(html, encoding='utf-8')
+
+# Emit 3 lean focused companion pages (Cases, Incidents, JD Matcher) for calm scanning
+def _subpage_shell(page_title, active, body_html, script_js=''):
+    nav_links = [
+        ('index.html', 'Overview', 'home'),
+        ('cases.html', f'Cases ({len(cases)})', 'cases'),
+        ('incidents.html', f'Incidents ({len(scenarios)})', 'incidents'),
+        ('matcher.html', 'JD Matcher', 'matcher'),
+        ('resume/general.pdf', 'General PDF', 'pdf'),
+    ]
+    nav_html = ''.join(
+        f'<a href="{href}"' + (' aria-current="page"' if key == active else '') + f'>{label}</a>'
+        for href, label, key in nav_links
+    )
+    script_tag = f'<script>{script_js}</script>' if script_js else ''
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(page_title)} · {escape(p['name'])}</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.subnav{{display:flex;flex-wrap:wrap;gap:.5rem;padding:.75rem 1.25rem;border-bottom:1px solid var(--border);background:var(--card)}}
+.subnav a{{padding:.25rem .65rem;border-radius:.375rem;text-decoration:none;color:var(--foreground);font-size:.875rem;font-weight:600;border:1px solid transparent}}
+.subnav a[aria-current="page"]{{border-color:var(--border-strong);background:var(--background)}}
+.subwrap{{max-width:74ch;margin:0 auto;padding:1.5rem 1.25rem 3rem}}
+.subcard{{border:1px solid var(--border);border-radius:.5rem;padding:1rem 1.15rem;margin-bottom:1rem;background:var(--card)}}
+.subcard h2{{margin:.25rem 0 .4rem;font-size:1.1rem;line-height:1.3}}
+.submeta{{font-size:.8rem;color:var(--muted-foreground);margin-bottom:.5rem}}
+.subfilter{{width:100%;padding:.5rem .75rem;border:1px solid var(--border-strong);border-radius:.375rem;background:var(--background);color:var(--foreground);margin:.75rem 0 1.25rem;font-size:.95rem}}
+</style>
+</head>
+<body>
+<nav class="subnav" aria-label="Portfolio sections">{nav_html}<a href="{escape(p['writing'])}">moderndataengineer.uk ↗</a></nav>
+<main class="subwrap">{body_html}</main>
+{script_tag}
+</body>
+</html>
+"""
+
+cases_body = (
+    f'<h1>Architecture Case Studies ({len(cases)})</h1>'
+    '<p class="submeta">Synthetic local fixtures demonstrating design trade-offs and verification—not client deployments.</p>'
+    + ''.join(
+        f'<article class="subcard"><div class="submeta">{escape(cat)} · {escape(tech)} · <code>{escape(result)}</code></div>'
+        f'<h2>{escape(title)}</h2><p>{escape(problem)}</p>'
+        f'<p><strong>Decision:</strong> {escape(choice)}</p>'
+        f'<p><strong>Verification:</strong> {escape(test)}</p>'
+        f'<p class="submeta"><a href="docs/{i+1:02}.md">Markdown write-up</a></p></article>'
+        for i, (cat, title, tech, result, problem, _flow, choice, test, _limit) in enumerate(cases)
+    )
+)
+Path('cases.html').write_text(_subpage_shell('Case Studies', 'cases', cases_body), encoding='utf-8')
+
+incidents_body = (
+    f'<h1>Production Incident Playbooks ({len(scenarios)})</h1>'
+    '<p class="submeta">Client-side filter across Spark, Delta, Fabric, SQL, and Azure DevOps triage patterns.</p>'
+    '<label for="incSearch" class="submeta">Filter incidents</label>'
+    '<input id="incSearch" class="subfilter" type="search" placeholder="Try: spill, skew, OOM, checkpoint…">'
+    '<div id="incList">'
+    + ''.join(
+        f'<details class="subcard" open><summary><strong>{escape(row[0])}</strong>'
+        f'{" — " + escape(row[1]) if len(row) > 1 else ""}</summary>'
+        + (f'<p>{escape(" · ".join(row[2:]))}</p>' if len(row) > 2 else '')
+        + '</details>'
+        for row in scenarios
+    )
+    + '</div>'
+)
+incidents_js = (
+    "const q=document.getElementById('incSearch'),items=[...document.querySelectorAll('#incList details')];"
+    "q.addEventListener('input',()=>{const t=q.value.trim().toLowerCase();"
+    "items.forEach(el=>{el.hidden=Boolean(t&&!el.textContent.toLowerCase().includes(t));});});"
+)
+Path('incidents.html').write_text(_subpage_shell('Incident Playbooks', 'incidents', incidents_body, incidents_js), encoding='utf-8')
+
+matcher_roles_json = json.dumps(
+    [{'slug': s, 'title': t, 'focus': f} for s, t, f, _ci in p['roles']]
+).replace('</', '<\\/')
+matcher_body = (
+    '<h1>Local Job Description Matcher</h1>'
+    '<p class="submeta">Runs 100% locally in your browser. Pasted text is never sent, logged, or saved.</p>'
+    '<textarea id="jdInput" class="subfilter" rows="6" aria-label="Job description" '
+    'placeholder="Paste job requirements (e.g. Azure DevOps YAML, Key Vault, Databricks, Delta Lake)…"></textarea>'
+    '<div style="display:flex;gap:.5rem;margin-bottom:1rem">'
+    '<button id="jdRun" type="button" class="primary">Match 9 Roles</button>'
+    '<button id="jdClear" type="button" class="outline">Clear</button></div>'
+    '<div id="jdResults" aria-live="polite"></div>'
+    '<hr style="margin:1.5rem 0;border-color:var(--border)">'
+    '<h2>All 9 Tailored 2-Page PDFs</h2><ul>'
+    + ''.join(
+        f'<li><a href="resume/{escape(slug)}.pdf"><strong>{escape(title)}</strong></a> — {escape(focus)}</li>'
+        for slug, title, focus, _ci in p['roles']
+    )
+    + '</ul>'
+)
+matcher_js = (
+    f"const roles={matcher_roles_json};"
+    "const inp=document.getElementById('jdInput'),out=document.getElementById('jdResults');"
+    "document.getElementById('jdRun').addEventListener('click',()=>{"
+    "const words=(inp.value.toLowerCase().match(/[a-z0-9+#.-]{2,}/g)||[]);"
+    "const uniq=[...new Set(words)];"
+    "const ranked=roles.map(r=>{const hay=(r.title+' '+r.focus).toLowerCase();"
+    "const hits=uniq.filter(w=>hay.includes(w));return {...r,score:hits.length,hits};})"
+    ".sort((a,b)=>b.score-a.score).slice(0,3);"
+    "out.innerHTML=ranked.map(r=>`<div class=\"subcard\"><strong>${r.title}</strong> (${r.score} overlaps) · "
+    "<a href=\"resume/${r.slug}.pdf\">Download PDF</a></div>`).join('');});"
+    "document.getElementById('jdClear').addEventListener('click',()=>{inp.value='';out.innerHTML='';});"
+)
+Path('matcher.html').write_text(_subpage_shell('JD Matcher', 'matcher', matcher_body, matcher_js), encoding='utf-8')
 
 # ==============================================================================
 # Executive 2-Page A4 PDF Generator (ATS-parsable, zero clipping, exact 2 pages)

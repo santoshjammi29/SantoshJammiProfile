@@ -25,5 +25,21 @@ assert.equal(all('.skill-card').length,6);
 get('skillFilter').value='Delta';get('skillFilter').oninput({target:get('skillFilter')});assert.ok(all('.skill-card').length>=1);
 get('cmdkBtn').click();assert.ok(get('cmdk').open);get('cmdkClose').click();assert.ok(!get('cmdk').open);
 get("description").value="Azure DevOps YAML Key Vault";get("match").click();assert.equal(get("roles").value,"2");get("clear").click();assert.equal(get("description").value,"");
+
+// Verify lean split companion pages & shared stylesheet
+assert.ok(readFileSync('style.css','utf8').length>1000);
+assert.equal((readFileSync('cases.html','utf8').match(/class="subcard"/g)||[]).length,8);
+const incHtml=readFileSync('incidents.html','utf8');
+assert.equal((incHtml.match(/<details class="subcard"/g)||[]).length,30);
+const incW=new Window({settings:{disableJavaScriptEvaluation:false}});
+incW.document.body.innerHTML=incHtml.split('<body>')[1].split('<script>')[0];
+incW.eval(incHtml.split('<script>')[1].split('</script>')[0]);
+incW.document.getElementById('incSearch').value='spill';
+incW.document.getElementById('incSearch').dispatchEvent(new incW.Event('input'));
+assert.equal([...incW.document.querySelectorAll('#incList details')].filter(el=>!el.hidden).length,1);
+await incW.happyDOM.close();
+const matHtml=readFileSync('matcher.html','utf8');
+assert.ok(matHtml.includes('resume/general.pdf') && matHtml.includes('100% locally'));
+
 console.log('Site controls passed');
 await w.happyDOM.close();

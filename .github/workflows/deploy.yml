@@ -40,7 +40,8 @@ jobs:
         run: |
           rm -rf _site
           mkdir -p _site/resume
-          cp index.html _site/index.html
+          cp index.html cases.html incidents.html matcher.html style.css _site/
+          cp _headers _site/_headers
           cp resume/*.pdf _site/resume/
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
